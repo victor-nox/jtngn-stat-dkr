@@ -1,0 +1,117 @@
+<main id="main" role="main">
+
+  {{ partial:partials/breadcrumb }}
+
+  <!-- Page Header -->
+  <div class="max-w-7xl mx-auto px-8 mt-6 mb-10">
+    <div class="bg-gradient-to-r from-primary to-primary-container rounded-2xl px-10 py-12">
+      <h1 class="font-headline text-4xl font-bold text-on-primary">{{ title }}</h1>
+      {{ if subtitle }}
+        <p class="text-on-primary/80 text-lg mt-2">{{ subtitle }}</p>
+      {{ /if }}
+    </div>
+  </div>
+
+  <!-- Content Grid -->
+  <div class="max-w-7xl mx-auto px-8 pb-16">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+
+      <!-- Left: Main Content -->
+      <div class="lg:col-span-2">
+        <div class="prose prose-lg max-w-none text-on-surface-variant leading-relaxed">
+          {{ content }}
+        </div>
+      </div>
+
+      <!-- Right Sidebar -->
+      <aside class="space-y-6">
+
+        <!-- Chiffres Cles -->
+        <div class="bg-surface-container-high rounded-xl p-6">
+          <h3 class="font-headline text-lg font-semibold text-primary mb-4">
+            <span class="material-symbols-outlined align-middle mr-1">bar_chart</span>
+            Chiffres Cles
+          </h3>
+          <dl class="space-y-3">
+            <div class="flex justify-between items-center border-b border-outline-variant pb-3">
+              <dt class="text-on-surface-variant text-sm">Population</dt>
+              <dd class="text-on-surface font-semibold">~500 hab.</dd>
+            </div>
+            <div class="flex justify-between items-center border-b border-outline-variant pb-3">
+              <dt class="text-on-surface-variant text-sm">Departement</dt>
+              <dd class="text-on-surface font-semibold">Haut-Rhin (68)</dd>
+            </div>
+            <div class="flex justify-between items-center border-b border-outline-variant pb-3">
+              <dt class="text-on-surface-variant text-sm">Region</dt>
+              <dd class="text-on-surface font-semibold">Grand Est</dd>
+            </div>
+            <div class="flex justify-between items-center border-b border-outline-variant pb-3">
+              <dt class="text-on-surface-variant text-sm">Intercommunalite</dt>
+              <dd class="text-on-surface font-semibold">CC Sundgau</dd>
+            </div>
+            <div class="flex justify-between items-center">
+              <dt class="text-on-surface-variant text-sm">Altitude</dt>
+              <dd class="text-on-surface font-semibold">330 m</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Acces -->
+        <div class="bg-surface-container-high rounded-xl p-6">
+          <h3 class="font-headline text-lg font-semibold text-primary mb-4">
+            <span class="material-symbols-outlined align-middle mr-1">directions_car</span>
+            Acces
+          </h3>
+          <ul class="space-y-2 text-sm">
+            <li class="flex justify-between text-on-surface-variant">
+              <span>Mulhouse</span>
+              <span class="font-medium text-on-surface">~25 km</span>
+            </li>
+            <li class="flex justify-between text-on-surface-variant">
+              <span>Colmar</span>
+              <span class="font-medium text-on-surface">~60 km</span>
+            </li>
+            <li class="flex justify-between text-on-surface-variant">
+              <span>Bale (Suisse)</span>
+              <span class="font-medium text-on-surface">~35 km</span>
+            </li>
+            <li class="flex justify-between text-on-surface-variant">
+              <span>Strasbourg</span>
+              <span class="font-medium text-on-surface">~120 km</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="bg-surface-container-high rounded-xl p-6">
+          <h3 class="font-headline text-lg font-semibold text-primary mb-4">
+            <span class="material-symbols-outlined align-middle mr-1">contact_phone</span>
+            Contact
+          </h3>
+          <div class="space-y-3 text-sm text-on-surface-variant">
+            {{ if {site_settings:address} }}
+              <div>
+                <p class="font-medium text-on-surface">Adresse</p>
+                <p>{{ site_settings:address | nl2br }}</p>
+              </div>
+            {{ /if }}
+            {{ if {site_settings:phone} }}
+              <div>
+                <p class="font-medium text-on-surface">Telephone</p>
+                <a href="tel:{{ site_settings:phone | replace:' ':'' }}" class="hover:text-primary transition-colors">{{ site_settings:phone }}</a>
+              </div>
+            {{ /if }}
+            {{ if {site_settings:email} }}
+              <div>
+                <p class="font-medium text-on-surface">Email</p>
+                <a href="mailto:{{ site_settings:email }}" class="hover:text-primary transition-colors break-all">{{ site_settings:email }}</a>
+              </div>
+            {{ /if }}
+          </div>
+        </div>
+
+      </aside>
+    </div>
+  </div>
+
+</main>

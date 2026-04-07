@@ -1,0 +1,37 @@
+title: Accueil
+sections:
+  main:
+    display: Contenu
+    fields:
+      -
+        handle: alert_text
+        field:
+          type: text
+          display: 'Alerte (banniere)'
+          instructions: 'Texte affiche dans la banniere d''alerte en haut de page'
+      -
+        handle: hero_image
+        field:
+          type: assets
+          display: 'Image Hero'
+          container: assets
+          max_files: 1
+      -
+        handle: hero_cta_text
+        field:
+          type: text
+          display: 'Texte du bouton Hero'
+          default: 'Decouvrir la commune'
+      -
+        handle: hero_cta_link
+        field:
+          type: entries
+          display: 'Lien du bouton Hero'
+          collections:
+            - pages
+          max_items: 1
+      -
+        handle: content
+        field:
+          type: markdown
+          display: Contenu

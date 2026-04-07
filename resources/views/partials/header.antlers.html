@@ -1,0 +1,84 @@
+<!-- Header -->
+<header class="sticky top-0 z-50 bg-surface/95 backdrop-blur-sm border-b border-outline-variant">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+
+      <!-- Logo -->
+      <a href="/" class="flex items-center gap-3 group">
+        <div>
+          <span class="block font-headline text-xl font-bold text-primary leading-tight">Jettingen</span>
+          <span class="block text-xs text-on-surface-variant font-medium tracking-wide">Village du Sundgau</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-1" aria-label="Navigation principale">
+        {{ nav:main_nav }}
+          <a
+            href="{{ url }}"
+            class="px-3 py-2 text-sm {{ if is_current || is_parent }}text-orange-700 border-b-2 border-orange-700 pb-1 font-semibold{{ else }}text-stone-600 font-medium hover:text-primary transition-colors duration-200{{ /if }}"
+          >
+            {{ title }}
+          </a>
+        {{ /nav:main_nav }}
+      </nav>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-2">
+        <!-- Search Icon -->
+        <button
+          type="button"
+          class="p-2 text-on-surface-variant hover:text-primary transition-colors duration-200 rounded-full hover:bg-surface-container"
+          aria-label="Rechercher"
+        >
+          <span class="material-symbols-outlined text-[22px]">search</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button
+          type="button"
+          class="lg:hidden p-2 text-on-surface-variant hover:text-primary transition-colors duration-200 rounded-full hover:bg-surface-container"
+          id="mobile-menu-toggle"
+          aria-label="Ouvrir le menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <span class="material-symbols-outlined text-[24px]" id="menu-icon">menu</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="hidden lg:hidden border-t border-outline-variant bg-surface">
+    <nav class="max-w-7xl mx-auto px-4 py-4 space-y-1" aria-label="Navigation mobile">
+      {{ nav:main_nav }}
+        <a
+          href="{{ url }}"
+          class="block px-4 py-3 rounded-xl text-sm {{ if is_current || is_parent }}text-orange-700 bg-orange-50 font-semibold{{ else }}text-stone-600 font-medium hover:bg-surface-container hover:text-primary transition-colors duration-200{{ /if }}"
+        >
+          {{ title }}
+        </a>
+      {{ /nav:main_nav }}
+    </nav>
+  </div>
+</header>
+
+<!-- Mobile Menu Script -->
+<script>
+  (function() {
+    const toggle = document.getElementById('mobile-menu-toggle');
+    const menu = document.getElementById('mobile-menu');
+    const icon = document.getElementById('menu-icon');
+
+    if (toggle && menu && icon) {
+      toggle.addEventListener('click', function() {
+        const isOpen = !menu.classList.contains('hidden');
+        menu.classList.toggle('hidden');
+        icon.textContent = isOpen ? 'menu' : 'close';
+        toggle.setAttribute('aria-expanded', !isOpen);
+        toggle.setAttribute('aria-label', isOpen ? 'Ouvrir le menu' : 'Fermer le menu');
+      });
+    }
+  })();
+</script>

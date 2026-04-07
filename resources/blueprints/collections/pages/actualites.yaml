@@ -1,0 +1,10 @@
+title: Actualites
+sections:
+  main:
+    display: Contenu
+    fields:
+      -
+        handle: content
+        field:
+          type: markdown
+          display: Contenu

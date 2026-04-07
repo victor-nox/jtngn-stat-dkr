@@ -1,0 +1,13 @@
+tree:
+  -
+    entry: home
+  -
+    entry: commune
+  -
+    entry: mairie
+  -
+    entry: vie-quotidienne
+  -
+    entry: actualites
+  -
+    entry: contact

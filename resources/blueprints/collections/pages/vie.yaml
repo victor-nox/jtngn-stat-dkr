@@ -1,0 +1,15 @@
+title: 'Vie Quotidienne'
+sections:
+  main:
+    display: Contenu
+    fields:
+      -
+        handle: subtitle
+        field:
+          type: text
+          display: Sous-titre
+      -
+        handle: content
+        field:
+          type: markdown
+          display: Contenu

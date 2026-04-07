@@ -1,0 +1,45 @@
+title: 'Parametres du Site'
+sections:
+  main:
+    display: 'Informations Generales'
+    fields:
+      -
+        handle: site_name
+        field:
+          type: text
+          display: 'Nom du site'
+      -
+        handle: address
+        field:
+          type: textarea
+          display: Adresse
+      -
+        handle: phone
+        field:
+          type: text
+          display: Telephone
+      -
+        handle: email
+        field:
+          type: text
+          display: Email
+          validate:
+            - email
+      -
+        handle: opening_hours
+        field:
+          type: textarea
+          display: "Horaires d'ouverture"
+  social:
+    display: 'Reseaux Sociaux'
+    fields:
+      -
+        handle: facebook_url
+        field:
+          type: text
+          display: Facebook
+      -
+        handle: instagram_url
+        field:
+          type: text
+          display: Instagram

@@ -1,0 +1,223 @@
+<main id="main" role="main">
+
+  <!-- Alert Banner -->
+  {{ if alert_text }}
+    <div id="alert-banner" class="bg-gradient-to-r from-amber-50 to-orange-50 border-l-4 border-amber-500">
+      <div class="max-w-7xl mx-auto px-8 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-amber-600">warning</span>
+          <p class="text-amber-900 font-medium">{{ alert_text }}</p>
+        </div>
+        <button onclick="document.getElementById('alert-banner').remove()" class="text-amber-600 hover:text-amber-800 transition-colors" aria-label="Fermer l'alerte">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+    </div>
+  {{ /if }}
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden rounded-2xl mx-8 mt-6">
+    {{ if hero_image }}
+      {{ hero_image }}
+        <img
+          src="{{ glide:url width="1920" height="700" fit="crop" }}"
+          alt="Vue de Jettingen"
+          class="w-full h-[500px] object-cover"
+        >
+      {{ /hero_image }}
+    {{ else }}
+      <div class="w-full h-[500px] bg-gradient-to-br from-primary to-primary-container"></div>
+    {{ /if }}
+    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent rounded-2xl"></div>
+    <div class="absolute bottom-0 left-0 right-0 p-12">
+      <h1 class="font-headline text-5xl font-bold text-white mb-3">Bienvenue a Jettingen</h1>
+      <p class="text-white/90 text-xl mb-6">Commune du Sundgau — Haut-Rhin, Alsace</p>
+      {{ if hero_cta_text }}
+        {{ hero_cta_link }}
+          <a href="{{ url }}" class="bg-primary hover:bg-surface-tint text-on-primary px-8 py-3 rounded-md font-medium inline-block transition-colors">
+            {{ hero_cta_text }}
+          </a>
+        {{ /hero_cta_link }}
+      {{ else }}
+        <a href="/commune" class="bg-primary hover:bg-surface-tint text-on-primary px-8 py-3 rounded-md font-medium inline-block transition-colors">
+          Decouvrir la commune
+        </a>
+      {{ /if }}
+    </div>
+  </section>
+
+  <!-- Quick Access -->
+  <section class="max-w-7xl mx-auto px-8 py-12">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Horaires Mairie -->
+      <a href="/mairie" class="bg-surface-container-lowest rounded-xl editorial-shadow p-6 group hover:scale-[1.02] transition-transform">
+        <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+          <span class="material-symbols-outlined text-primary">schedule</span>
+        </div>
+        <h3 class="font-headline text-lg font-semibold text-on-surface mb-1 group-hover:text-primary transition-colors">Horaires Mairie</h3>
+        <p class="text-on-surface-variant text-sm">Consultez les horaires d'ouverture</p>
+      </a>
+
+      <!-- Salle des Fetes -->
+      <a href="/vie-quotidienne" class="bg-surface-container-lowest rounded-xl editorial-shadow p-6 group hover:scale-[1.02] transition-transform">
+        <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+          <span class="material-symbols-outlined text-primary">celebration</span>
+        </div>
+        <h3 class="font-headline text-lg font-semibold text-on-surface mb-1 group-hover:text-primary transition-colors">Salle des Fetes</h3>
+        <p class="text-on-surface-variant text-sm">Reservations et informations</p>
+      </a>
+
+      <!-- Ecole Primaire -->
+      <a href="/vie-quotidienne" class="bg-surface-container-lowest rounded-xl editorial-shadow p-6 group hover:scale-[1.02] transition-transform">
+        <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+          <span class="material-symbols-outlined text-primary">school</span>
+        </div>
+        <h3 class="font-headline text-lg font-semibold text-on-surface mb-1 group-hover:text-primary transition-colors">Ecole Primaire</h3>
+        <p class="text-on-surface-variant text-sm">Informations scolaires</p>
+      </a>
+
+      <!-- Urgences -->
+      <a href="/contact" class="bg-surface-container-lowest rounded-xl editorial-shadow p-6 group hover:scale-[1.02] transition-transform">
+        <div class="w-12 h-12 rounded-lg bg-red-50 flex items-center justify-center mb-4">
+          <span class="material-symbols-outlined text-red-600">emergency</span>
+        </div>
+        <h3 class="font-headline text-lg font-semibold text-on-surface mb-1 group-hover:text-primary transition-colors">Urgences</h3>
+        <p class="text-on-surface-variant text-sm">Numeros utiles et contacts</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- Tab Bar -->
+  <section class="max-w-7xl mx-auto px-8 pb-8">
+    <div class="border-b border-outline-variant">
+      <nav class="flex gap-1" aria-label="Sections de la commune">
+        <a href="/commune" class="px-5 py-3 text-sm font-medium text-on-surface-variant hover:text-primary hover:border-b-2 hover:border-primary transition-colors">
+          <span class="material-symbols-outlined text-base align-middle mr-1">info</span>
+          La Commune
+        </a>
+        <a href="/mairie" class="px-5 py-3 text-sm font-medium text-on-surface-variant hover:text-primary hover:border-b-2 hover:border-primary transition-colors">
+          <span class="material-symbols-outlined text-base align-middle mr-1">account_balance</span>
+          Mairie
+        </a>
+        <a href="/vie-quotidienne" class="px-5 py-3 text-sm font-medium text-on-surface-variant hover:text-primary hover:border-b-2 hover:border-primary transition-colors">
+          <span class="material-symbols-outlined text-base align-middle mr-1">groups</span>
+          Vie Quotidienne
+        </a>
+        <a href="/actualites" class="px-5 py-3 text-sm font-medium text-on-surface-variant hover:text-primary hover:border-b-2 hover:border-primary transition-colors">
+          <span class="material-symbols-outlined text-base align-middle mr-1">newspaper</span>
+          Actualites
+        </a>
+        <a href="/contact" class="px-5 py-3 text-sm font-medium text-on-surface-variant hover:text-primary hover:border-b-2 hover:border-primary transition-colors">
+          <span class="material-symbols-outlined text-base align-middle mr-1">mail</span>
+          Contact
+        </a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- News + Sidebar -->
+  <section class="max-w-7xl mx-auto px-8 pb-16">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+
+      <!-- Left: Dernieres Actualites -->
+      <div class="lg:col-span-2">
+        <h2 class="font-headline text-2xl font-semibold mb-6 text-primary">Dernieres Actualites</h2>
+
+        {{ collection:articles sort="date:desc" limit="3" as="articles" }}
+          {{ if articles }}
+            <div class="space-y-6">
+              {{ articles }}
+                <article class="bg-surface-container-lowest rounded-xl editorial-shadow overflow-hidden">
+                  <div class="flex flex-col sm:flex-row">
+                    {{ if cover_image }}
+                      <div class="sm:w-64 flex-shrink-0">
+                        {{ cover_image }}
+                          <img
+                            src="{{ glide:url width="400" height="250" fit="crop" }}"
+                            alt="{{ title }}"
+                            class="w-full h-48 sm:h-full object-cover"
+                          >
+                        {{ /cover_image }}
+                      </div>
+                    {{ /if }}
+                    <div class="p-6 flex-1">
+                      <time class="text-xs text-on-surface-variant uppercase tracking-wide">{{ date format="d M Y" }}</time>
+                      <h3 class="font-headline text-lg font-semibold text-on-surface mt-1 mb-2">
+                        <a href="{{ url }}" class="hover:text-primary transition-colors">{{ title }}</a>
+                      </h3>
+                      <p class="text-on-surface-variant leading-relaxed text-sm mb-3">{{ content | strip_tags | truncate:150 }}</p>
+                      <a href="{{ url }}" class="text-primary font-medium text-sm hover:underline">
+                        Lire la suite &rarr;
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              {{ /articles }}
+            </div>
+
+            <div class="mt-8">
+              <a href="/actualites" class="bg-primary hover:bg-surface-tint text-on-primary px-8 py-3 rounded-md font-medium inline-block transition-colors">
+                Toutes les actualites
+              </a>
+            </div>
+          {{ else }}
+            <p class="text-on-surface-variant">Aucune actualite pour le moment.</p>
+          {{ /if }}
+        {{ /collection:articles }}
+      </div>
+
+      <!-- Right Sidebar -->
+      <aside class="space-y-6">
+
+        <!-- Agenda du Village -->
+        <div class="bg-surface-container-high rounded-xl p-6">
+          <h3 class="font-headline text-lg font-semibold text-primary mb-4">
+            <span class="material-symbols-outlined align-middle mr-1">event</span>
+            Agenda du Village
+          </h3>
+          <p class="text-on-surface-variant text-sm">Aucun evenement a venir.</p>
+        </div>
+
+        <!-- Informations Pratiques -->
+        <div class="bg-tertiary p-8 rounded-xl text-on-tertiary">
+          <h3 class="font-headline text-lg font-semibold mb-4">
+            <span class="material-symbols-outlined align-middle mr-1">info</span>
+            Informations Pratiques
+          </h3>
+          <div class="space-y-4 text-sm">
+            <div>
+              <p class="font-semibold">Mairie de Jettingen</p>
+              {{ if {site_settings:address} }}
+                <p class="opacity-90">{{ site_settings:address | nl2br }}</p>
+              {{ /if }}
+            </div>
+            {{ if {site_settings:phone} }}
+              <div>
+                <p class="font-semibold">Telephone</p>
+                <a href="tel:{{ site_settings:phone | replace:' ':'' }}" class="opacity-90 hover:opacity-100 underline">
+                  {{ site_settings:phone }}
+                </a>
+              </div>
+            {{ /if }}
+            {{ if {site_settings:email} }}
+              <div>
+                <p class="font-semibold">Email</p>
+                <a href="mailto:{{ site_settings:email }}" class="opacity-90 hover:opacity-100 underline break-all">
+                  {{ site_settings:email }}
+                </a>
+              </div>
+            {{ /if }}
+            {{ if {site_settings:opening_hours} }}
+              <div>
+                <p class="font-semibold">Horaires</p>
+                <p class="opacity-90">{{ site_settings:opening_hours | nl2br }}</p>
+              </div>
+            {{ /if }}
+          </div>
+        </div>
+
+      </aside>
+    </div>
+  </section>
+
+</main>

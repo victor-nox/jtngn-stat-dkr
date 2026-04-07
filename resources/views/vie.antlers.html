@@ -1,0 +1,211 @@
+<main id="main" role="main">
+
+  {{ partial:partials/breadcrumb }}
+
+  <!-- Page Header -->
+  <div class="max-w-7xl mx-auto px-8 mt-6 mb-10">
+    <div class="bg-gradient-to-r from-tertiary to-tertiary-container rounded-2xl px-10 py-12">
+      <h1 class="font-headline text-4xl font-bold text-white">{{ title }}</h1>
+      {{ if subtitle }}
+        <p class="text-white/80 text-lg mt-2">{{ subtitle }}</p>
+      {{ /if }}
+    </div>
+  </div>
+
+  <!-- Content Grid -->
+  <div class="max-w-7xl mx-auto px-8 pb-16">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+
+      <!-- Left: Main Content -->
+      <div class="lg:col-span-2 space-y-12">
+
+        <!-- Ecole Section -->
+        <section>
+          <h2 class="font-headline text-2xl font-semibold mb-4 text-primary">
+            <span class="material-symbols-outlined align-middle mr-2">school</span>
+            Ecole
+          </h2>
+          <div class="prose prose-lg max-w-none text-on-surface-variant leading-relaxed">
+            {{ content }}
+          </div>
+        </section>
+
+        <!-- Equipements Grid -->
+        <section>
+          <h2 class="font-headline text-2xl font-semibold mb-4 text-primary">
+            <span class="material-symbols-outlined align-middle mr-2">location_city</span>
+            Equipements Communaux
+          </h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="bg-surface-container-lowest rounded-xl editorial-shadow p-6">
+              <span class="material-symbols-outlined text-3xl text-primary mb-3">celebration</span>
+              <h3 class="font-headline text-lg font-semibold text-on-surface mb-2">Salle des Fetes</h3>
+              <p class="text-on-surface-variant text-sm leading-relaxed">Salle polyvalente pour les evenements communaux, fetes et reunions.</p>
+            </div>
+            <div class="bg-surface-container-lowest rounded-xl editorial-shadow p-6">
+              <span class="material-symbols-outlined text-3xl text-primary mb-3">park</span>
+              <h3 class="font-headline text-lg font-semibold text-on-surface mb-2">Aire de Jeux</h3>
+              <p class="text-on-surface-variant text-sm leading-relaxed">Espace de jeux pour les enfants, accessible librement.</p>
+            </div>
+            <div class="bg-surface-container-lowest rounded-xl editorial-shadow p-6">
+              <span class="material-symbols-outlined text-3xl text-primary mb-3">church</span>
+              <h3 class="font-headline text-lg font-semibold text-on-surface mb-2">Eglise</h3>
+              <p class="text-on-surface-variant text-sm leading-relaxed">Eglise paroissiale au coeur du village.</p>
+            </div>
+            <div class="bg-surface-container-lowest rounded-xl editorial-shadow p-6">
+              <span class="material-symbols-outlined text-3xl text-primary mb-3">forest</span>
+              <h3 class="font-headline text-lg font-semibold text-on-surface mb-2">Sentiers de Randonnee</h3>
+              <p class="text-on-surface-variant text-sm leading-relaxed">Chemins balises a travers le Sundgau et ses collines.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Associations -->
+        <section>
+          <h2 class="font-headline text-2xl font-semibold mb-4 text-primary">
+            <span class="material-symbols-outlined align-middle mr-2">diversity_3</span>
+            Associations
+          </h2>
+          <div class="bg-surface-container-lowest rounded-xl editorial-shadow divide-y divide-outline-variant">
+            <div class="p-6 flex items-center gap-4">
+              <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                <span class="material-symbols-outlined text-primary">sports_soccer</span>
+              </div>
+              <div>
+                <h3 class="font-medium text-on-surface">Club Sportif</h3>
+                <p class="text-on-surface-variant text-sm">Activites sportives pour tous les ages</p>
+              </div>
+            </div>
+            <div class="p-6 flex items-center gap-4">
+              <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                <span class="material-symbols-outlined text-primary">music_note</span>
+              </div>
+              <div>
+                <h3 class="font-medium text-on-surface">Harmonie Municipale</h3>
+                <p class="text-on-surface-variant text-sm">Ensemble musical du village</p>
+              </div>
+            </div>
+            <div class="p-6 flex items-center gap-4">
+              <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                <span class="material-symbols-outlined text-primary">local_fire_department</span>
+              </div>
+              <div>
+                <h3 class="font-medium text-on-surface">Amicale des Pompiers</h3>
+                <p class="text-on-surface-variant text-sm">Corps des sapeurs-pompiers volontaires</p>
+              </div>
+            </div>
+            <div class="p-6 flex items-center gap-4">
+              <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                <span class="material-symbols-outlined text-primary">elderly</span>
+              </div>
+              <div>
+                <h3 class="font-medium text-on-surface">Club des Aines</h3>
+                <p class="text-on-surface-variant text-sm">Activites et sorties pour les seniors</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Evenements Annuels -->
+        <section>
+          <h2 class="font-headline text-2xl font-semibold mb-4 text-primary">
+            <span class="material-symbols-outlined align-middle mr-2">event</span>
+            Evenements Annuels
+          </h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="bg-surface-container-lowest rounded-xl editorial-shadow p-6">
+              <span class="material-symbols-outlined text-2xl text-tertiary mb-2">local_bar</span>
+              <h3 class="font-medium text-on-surface mb-1">Fete du Village</h3>
+              <p class="text-on-surface-variant text-sm">Chaque ete, la fete rassemble les habitants autour de festivites conviviales.</p>
+            </div>
+            <div class="bg-surface-container-lowest rounded-xl editorial-shadow p-6">
+              <span class="material-symbols-outlined text-2xl text-tertiary mb-2">forest</span>
+              <h3 class="font-medium text-on-surface mb-1">Marche de Noel</h3>
+              <p class="text-on-surface-variant text-sm">Tradition alsacienne incontournable au coeur du village.</p>
+            </div>
+            <div class="bg-surface-container-lowest rounded-xl editorial-shadow p-6">
+              <span class="material-symbols-outlined text-2xl text-tertiary mb-2">egg</span>
+              <h3 class="font-medium text-on-surface mb-1">Chasse aux Oeufs</h3>
+              <p class="text-on-surface-variant text-sm">Animation de Paques pour les enfants du village.</p>
+            </div>
+            <div class="bg-surface-container-lowest rounded-xl editorial-shadow p-6">
+              <span class="material-symbols-outlined text-2xl text-tertiary mb-2">celebration</span>
+              <h3 class="font-medium text-on-surface mb-1">14 Juillet</h3>
+              <p class="text-on-surface-variant text-sm">Celebration de la fete nationale avec feu d'artifice.</p>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Right Sidebar -->
+      <aside class="space-y-6">
+
+        <!-- Ecole Info -->
+        <div class="bg-surface-container-high rounded-xl p-6">
+          <h3 class="font-headline text-lg font-semibold text-primary mb-4">
+            <span class="material-symbols-outlined align-middle mr-1">school</span>
+            Ecole Primaire
+          </h3>
+          <div class="space-y-3 text-sm text-on-surface-variant">
+            <div>
+              <p class="font-medium text-on-surface">RPI Jettingen</p>
+              <p>Regroupement pedagogique intercommunal</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-base text-primary">schedule</span>
+              <p>Lundi - Vendredi</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-base text-primary">restaurant</span>
+              <p>Cantine scolaire disponible</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-base text-primary">directions_bus</span>
+              <p>Transport scolaire assure</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Salle des Fetes -->
+        <div class="bg-surface-container-high rounded-xl p-6">
+          <h3 class="font-headline text-lg font-semibold text-primary mb-4">
+            <span class="material-symbols-outlined align-middle mr-1">celebration</span>
+            Salle des Fetes
+          </h3>
+          <div class="space-y-3 text-sm text-on-surface-variant">
+            <p>Disponible a la location pour vos evenements prives et associatifs.</p>
+            <a href="#" class="text-primary font-medium hover:underline flex items-center gap-1">
+              En savoir plus
+              <span class="material-symbols-outlined text-base">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Sante -->
+        <div class="bg-surface-container-high rounded-xl p-6">
+          <h3 class="font-headline text-lg font-semibold text-primary mb-4">
+            <span class="material-symbols-outlined align-middle mr-1">local_hospital</span>
+            Sante
+          </h3>
+          <div class="space-y-3 text-sm text-on-surface-variant">
+            <div>
+              <p class="font-medium text-on-surface">Medecin generaliste</p>
+              <p>Consultez les cabinets medicaux des communes voisines.</p>
+            </div>
+            <div>
+              <p class="font-medium text-on-surface">Pharmacie</p>
+              <p>Pharmacies a proximite dans le Sundgau.</p>
+            </div>
+            <div class="pt-2 border-t border-outline-variant">
+              <p class="font-medium text-on-surface">Urgences</p>
+              <p class="text-lg font-bold text-red-600">15 / 112</p>
+            </div>
+          </div>
+        </div>
+
+      </aside>
+    </div>
+  </div>
+
+</main>

@@ -1,0 +1,6 @@
+{
+  "buildCommand": "bash build.sh",
+  "outputDirectory": "storage/app/static",
+  "framework": null,
+  "installCommand": "echo 'Skip npm install'"
+}

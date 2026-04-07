@@ -1,0 +1,25 @@
+tree:
+  -
+    id: afab547d-725b-42db-b6fe-a6168a18a9bf
+    entry: home
+    title: Accueil
+  -
+    id: 0f2fd3b6-4b8e-4952-8bb4-d3bafe4b2d7f
+    entry: commune
+    title: Commune
+  -
+    id: 41c785c9-d1d8-4916-82e6-4b265401176c
+    entry: mairie
+    title: Mairie
+  -
+    id: bf82708a-1450-4189-87be-62ee554e01cc
+    entry: vie-quotidienne
+    title: 'Vie Quotidienne'
+  -
+    id: f55144ac-57f5-4918-a93c-2d7cb5d97de9
+    entry: actualites
+    title: Actualites
+  -
+    id: 5d28fa8c-f1d4-410b-898c-76ef498f358b
+    entry: contact
+    title: Contact

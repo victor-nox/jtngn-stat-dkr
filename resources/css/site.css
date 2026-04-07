@@ -1,0 +1,99 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@source "../views";
+@source "../../content";
+
+/* ============================================
+   Jettingen.fr — Custom Theme
+   ============================================ */
+
+@theme {
+  /* Color System — Material Design 3 inspired */
+  --color-surface-container-high: #e9e8e4;
+  --color-primary-fixed: #bceecf;
+  --color-tertiary: #0b3b6d;
+  --color-tertiary-fixed-dim: #a7c8ff;
+  --color-primary: #14422d;
+  --color-error-container: #ffdad6;
+  --color-primary-container: #2d5a43;
+  --color-tertiary-fixed: #d5e3ff;
+  --color-surface-container: #efeeea;
+  --color-on-primary-fixed: #002112;
+  --color-on-tertiary: #ffffff;
+  --color-inverse-on-surface: #f2f1ed;
+  --color-surface-container-highest: #e3e2df;
+  --color-surface-container-lowest: #ffffff;
+  --color-on-secondary: #ffffff;
+  --color-inverse-surface: #2f312e;
+  --color-outline-variant: #c0c9c1;
+  --color-on-surface-variant: #414943;
+  --color-tertiary-container: #2b5286;
+  --color-surface-variant: #e3e2df;
+  --color-secondary-container: #fd9a6f;
+  --color-surface: #faf9f5;
+  --color-on-tertiary-container: #a3c6ff;
+  --color-surface-dim: #dbdad6;
+  --color-inverse-primary: #a1d1b4;
+  --color-background: #faf9f5;
+  --color-on-background: #1b1c1a;
+  --color-on-secondary-container: #76300d;
+  --color-secondary: #964824;
+  --color-on-error: #ffffff;
+  --color-on-primary: #ffffff;
+  --color-on-surface: #1b1c1a;
+  --color-secondary-fixed-dim: #ffb597;
+  --color-surface-bright: #faf9f5;
+  --color-error: #ba1a1a;
+  --color-on-error-container: #93000a;
+  --color-on-primary-fixed-variant: #224f39;
+  --color-surface-container-low: #f4f4f0;
+  --color-outline: #717973;
+  --color-secondary-fixed: #ffdbcd;
+  --color-surface-tint: #3a674f;
+
+  /* Typography */
+  --font-headline: "Noto Serif", serif;
+  --font-body: "Public Sans", system-ui, sans-serif;
+  --font-label: "Public Sans", system-ui, sans-serif;
+}
+
+/* Material Symbols Outlined configuration */
+.material-symbols-outlined {
+  font-variation-settings:
+    'FILL' 0,
+    'wght' 400,
+    'GRAD' 0,
+    'opsz' 24;
+}
+
+/* Editorial shadow for cards */
+.editorial-shadow {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.02);
+}
+
+/* Prose customization */
+.prose a {
+  color: var(--color-primary);
+}
+
+.prose a:hover {
+  color: var(--color-surface-tint);
+}
+
+.prose h2,
+.prose h3,
+.prose h4 {
+  font-family: var(--font-headline);
+  color: var(--color-on-surface);
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Focus visible for accessibility */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}

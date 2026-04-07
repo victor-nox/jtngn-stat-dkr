@@ -1,0 +1,37 @@
+title: Contact
+honeypot: website
+fields:
+  -
+    handle: name
+    field:
+      type: text
+      display: 'Nom complet'
+      validate:
+        - required
+  -
+    handle: email
+    field:
+      type: text
+      display: Email
+      validate:
+        - required
+        - email
+  -
+    handle: phone
+    field:
+      type: text
+      display: Telephone
+  -
+    handle: subject
+    field:
+      type: text
+      display: Sujet
+      validate:
+        - required
+  -
+    handle: message
+    field:
+      type: textarea
+      display: Message
+      validate:
+        - required

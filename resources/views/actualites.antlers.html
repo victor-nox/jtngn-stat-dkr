@@ -1,0 +1,83 @@
+<main id="main" role="main">
+
+  {{ partial:partials/breadcrumb }}
+
+  <!-- Page Title -->
+  <div class="max-w-7xl mx-auto px-8 mt-6 mb-10">
+    <h1 class="font-headline text-4xl font-bold text-on-surface">Actualites de Jettingen</h1>
+    <p class="text-on-surface-variant text-lg mt-2">Retrouvez toutes les informations et nouvelles de la commune.</p>
+  </div>
+
+  <!-- Articles Grid -->
+  <div class="max-w-7xl mx-auto px-8 pb-16">
+    {{ collection:articles sort="date:desc" as="articles" }}
+
+      {{ if articles }}
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {{ articles }}
+            <article class="bg-surface-container-lowest rounded-xl editorial-shadow overflow-hidden group">
+              <!-- Image -->
+              {{ if cover_image }}
+                <a href="{{ url }}" class="block overflow-hidden">
+                  {{ cover_image }}
+                    <img
+                      src="{{ glide:url width="640" height="400" fit="crop" }}"
+                      alt="{{ title }}"
+                      class="w-full aspect-[16/10] object-cover group-hover:scale-105 transition-transform duration-300"
+                    >
+                  {{ /cover_image }}
+                </a>
+              {{ else }}
+                <a href="{{ url }}" class="block">
+                  <div class="w-full aspect-[16/10] bg-surface-container flex items-center justify-center">
+                    <span class="material-symbols-outlined text-5xl text-on-surface-variant/30">article</span>
+                  </div>
+                </a>
+              {{ /if }}
+
+              <!-- Content -->
+              <div class="p-6">
+                <!-- Date & Category -->
+                <div class="flex items-center gap-3 mb-3">
+                  <time class="text-xs text-on-surface-variant uppercase tracking-wide">
+                    {{ date format="d M Y" }}
+                  </time>
+                  {{ if category }}
+                    <span class="text-xs font-medium bg-primary/10 text-primary px-2 py-0.5 rounded-full">
+                      {{ category }}
+                    </span>
+                  {{ /if }}
+                </div>
+
+                <!-- Title -->
+                <h2 class="font-headline text-lg font-semibold text-on-surface mb-2">
+                  <a href="{{ url }}" class="hover:text-primary transition-colors">
+                    {{ title }}
+                  </a>
+                </h2>
+
+                <!-- Excerpt -->
+                <p class="text-on-surface-variant leading-relaxed text-sm mb-4">
+                  {{ content | strip_tags | truncate:150 }}
+                </p>
+
+                <!-- Read More -->
+                <a href="{{ url }}" class="text-primary font-medium text-sm hover:underline inline-flex items-center gap-1">
+                  Lire la suite
+                  <span class="material-symbols-outlined text-base">arrow_forward</span>
+                </a>
+              </div>
+            </article>
+          {{ /articles }}
+        </div>
+      {{ else }}
+        <div class="text-center py-16">
+          <span class="material-symbols-outlined text-6xl text-on-surface-variant/30 mb-4">newspaper</span>
+          <p class="text-on-surface-variant text-lg">Aucune actualite pour le moment.</p>
+        </div>
+      {{ /if }}
+
+    {{ /collection:articles }}
+  </div>
+
+</main>

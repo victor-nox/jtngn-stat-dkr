@@ -1,0 +1,4 @@
+name: Admin
+super: true
+id: 4f58a005-b252-4935-bd49-88f257c997ad
+password_hash: $2y$12$owfMeaifhvz7YIpib.zuP.7bcfMCH63v/pvjFZVLEuMVHuTE.5CfG

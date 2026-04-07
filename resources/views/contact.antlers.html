@@ -1,0 +1,207 @@
+<main id="main" role="main">
+
+  {{ partial:partials/breadcrumb }}
+
+  <!-- Page Title -->
+  <div class="max-w-7xl mx-auto px-8 mt-6 mb-10">
+    <h1 class="font-headline text-4xl font-bold text-on-surface">Nous Contacter</h1>
+    <p class="text-on-surface-variant text-lg mt-2">N'hesitez pas a nous ecrire pour toute question ou demande d'information.</p>
+  </div>
+
+  <!-- Content Grid -->
+  <div class="max-w-7xl mx-auto px-8 pb-16">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+
+      <!-- Left: Contact Form -->
+      <div class="lg:col-span-2">
+        <div class="bg-surface-container-lowest rounded-xl editorial-shadow p-8">
+          <h2 class="font-headline text-2xl font-semibold mb-6 text-primary">Formulaire de Contact</h2>
+
+          {{ form:create in="contact" }}
+
+            {{ if success }}
+              <div class="bg-green-50 border border-green-200 rounded-lg p-4 mb-6">
+                <p class="text-green-800 font-medium">Merci ! Votre message a bien ete envoye.</p>
+              </div>
+            {{ /if }}
+
+            {{ if errors }}
+              <div class="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
+                <ul class="text-red-800 text-sm space-y-1">
+                  {{ errors }}
+                    {{ messages }}
+                      <li>{{ message }}</li>
+                    {{ /messages }}
+                  {{ /errors }}
+                </ul>
+              </div>
+            {{ /if }}
+
+            <div class="space-y-6">
+
+              <!-- Name + Email -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div>
+                  <label for="name" class="block text-sm font-medium text-on-surface mb-2">Nom complet *</label>
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    required
+                    value="{{ old:name }}"
+                    class="w-full px-4 py-3 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface placeholder-on-surface-variant/50 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-colors"
+                    placeholder="Votre nom"
+                  >
+                </div>
+                <div>
+                  <label for="email" class="block text-sm font-medium text-on-surface mb-2">Email *</label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    required
+                    value="{{ old:email }}"
+                    class="w-full px-4 py-3 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface placeholder-on-surface-variant/50 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-colors"
+                    placeholder="votre@email.fr"
+                  >
+                </div>
+              </div>
+
+              <!-- Phone + Subject -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div>
+                  <label for="phone" class="block text-sm font-medium text-on-surface mb-2">Telephone</label>
+                  <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    value="{{ old:phone }}"
+                    class="w-full px-4 py-3 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface placeholder-on-surface-variant/50 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-colors"
+                    placeholder="06 12 34 56 78"
+                  >
+                </div>
+                <div>
+                  <label for="subject" class="block text-sm font-medium text-on-surface mb-2">Sujet *</label>
+                  <input
+                    type="text"
+                    id="subject"
+                    name="subject"
+                    required
+                    value="{{ old:subject }}"
+                    class="w-full px-4 py-3 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface placeholder-on-surface-variant/50 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-colors"
+                    placeholder="Objet de votre message"
+                  >
+                </div>
+              </div>
+
+              <!-- Message -->
+              <div>
+                <label for="message" class="block text-sm font-medium text-on-surface mb-2">Message *</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="6"
+                  required
+                  class="w-full px-4 py-3 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface placeholder-on-surface-variant/50 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-colors resize-vertical"
+                  placeholder="Votre message..."
+                >{{ old:message }}</textarea>
+              </div>
+
+              <!-- Submit -->
+              <div>
+                <button type="submit" class="bg-primary hover:bg-surface-tint text-on-primary px-8 py-3 rounded-md font-medium transition-colors inline-flex items-center gap-2">
+                  <span class="material-symbols-outlined text-base">send</span>
+                  Envoyer le message
+                </button>
+              </div>
+
+            </div>
+
+          {{ /form:create }}
+        </div>
+      </div>
+
+      <!-- Right Sidebar -->
+      <aside class="space-y-6">
+
+        <!-- Adresse -->
+        <div class="bg-surface-container-high rounded-xl p-6">
+          <h3 class="font-headline text-lg font-semibold text-primary mb-4">
+            <span class="material-symbols-outlined align-middle mr-1">location_on</span>
+            Mairie de Jettingen
+          </h3>
+          <div class="text-sm text-on-surface-variant leading-relaxed">
+            {{ if {site_settings:address} }}
+              <p>{{ site_settings:address | nl2br }}</p>
+            {{ else }}
+              <p>Mairie de Jettingen<br>68210 Jettingen</p>
+            {{ /if }}
+          </div>
+        </div>
+
+        <!-- Telephone & Email -->
+        <div class="bg-surface-container-high rounded-xl p-6">
+          <h3 class="font-headline text-lg font-semibold text-primary mb-4">
+            <span class="material-symbols-outlined align-middle mr-1">call</span>
+            Telephone &amp; Email
+          </h3>
+          <div class="space-y-3 text-sm">
+            {{ if {site_settings:phone} }}
+              <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-base text-primary">phone</span>
+                <a href="tel:{{ site_settings:phone | replace:' ':'' }}" class="text-on-surface-variant hover:text-primary transition-colors">
+                  {{ site_settings:phone }}
+                </a>
+              </div>
+            {{ /if }}
+            {{ if {site_settings:email} }}
+              <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-base text-primary">mail</span>
+                <a href="mailto:{{ site_settings:email }}" class="text-on-surface-variant hover:text-primary transition-colors break-all">
+                  {{ site_settings:email }}
+                </a>
+              </div>
+            {{ /if }}
+          </div>
+        </div>
+
+        <!-- Horaires -->
+        <div class="bg-surface-container-high rounded-xl p-6">
+          <h3 class="font-headline text-lg font-semibold text-primary mb-4">
+            <span class="material-symbols-outlined align-middle mr-1">schedule</span>
+            Horaires d'Ouverture
+          </h3>
+          <div class="text-sm text-on-surface-variant">
+            {{ if {site_settings:opening_hours} }}
+              <p class="leading-relaxed">{{ site_settings:opening_hours | nl2br }}</p>
+            {{ else }}
+              <ul class="space-y-1">
+                <li class="flex justify-between"><span>Lundi</span><span>14h - 17h</span></li>
+                <li class="flex justify-between"><span>Mardi</span><span>9h - 12h</span></li>
+                <li class="flex justify-between"><span>Jeudi</span><span>9h - 12h</span></li>
+                <li class="flex justify-between"><span>Vendredi</span><span>17h - 19h</span></li>
+              </ul>
+            {{ /if }}
+          </div>
+        </div>
+
+        <!-- Map Placeholder -->
+        <div class="bg-surface-container-high rounded-xl p-6">
+          <h3 class="font-headline text-lg font-semibold text-primary mb-4">
+            <span class="material-symbols-outlined align-middle mr-1">map</span>
+            Localisation
+          </h3>
+          <div class="w-full aspect-[4/3] bg-surface-container rounded-lg flex items-center justify-center">
+            <div class="text-center text-on-surface-variant">
+              <span class="material-symbols-outlined text-4xl mb-2">pin_drop</span>
+              <p class="text-sm">Jettingen, 68210</p>
+              <p class="text-xs mt-1">Haut-Rhin, Alsace</p>
+            </div>
+          </div>
+        </div>
+
+      </aside>
+    </div>
+  </div>
+
+</main>

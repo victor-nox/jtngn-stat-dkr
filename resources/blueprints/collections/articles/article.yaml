@@ -1,0 +1,39 @@
+title: Article
+sections:
+  main:
+    display: Contenu
+    fields:
+      -
+        handle: content
+        field:
+          type: markdown
+          display: Contenu
+  meta:
+    display: Meta
+    fields:
+      -
+        handle: date
+        field:
+          type: date
+          display: Date
+          validate:
+            - required
+      -
+        handle: category
+        field:
+          type: select
+          display: Categorie
+          options:
+            travaux: Travaux
+            education: Education
+            evenement: Evenement
+            environnement: Environnement
+            loisirs: Loisirs
+            transport: Transport
+      -
+        handle: cover_image
+        field:
+          type: assets
+          display: 'Image de couverture'
+          container: assets
+          max_files: 1
