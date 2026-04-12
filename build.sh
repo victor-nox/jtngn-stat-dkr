@@ -1,8 +1,18 @@
 #!/bin/bash
 set -e
 
-echo "==> Installing PHP and extensions..."
-dnf install -y php8.3 php8.3-mbstring php8.3-gd php8.3-bcmath php8.3-xml php8.3-intl php8.3-zip php8.3-curl php8.3-tokenizer
+echo "==> Adding Remi repository for PHP 8.3..."
+dnf install -y https://rpms.remirepo.net/enterprise/remi-release-9.rpm
+dnf config-manager --set-enabled remi
+
+echo "==> Installing PHP 8.3 and extensions..."
+dnf install -y php83-php-cli php83-php-mbstring php83-php-gd php83-php-bcmath php83-php-xml php83-php-intl php83-php-zip php83-php-curl php83-php-tokenizer php83-php-ctype php83-php-fileinfo
+
+# Remi installs to /opt/remi/php83/root/usr/bin/php — symlink it
+ln -sf /opt/remi/php83/root/usr/bin/php /usr/local/bin/php
+
+echo "==> PHP version:"
+php -v
 
 echo "==> Installing Composer..."
 php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
