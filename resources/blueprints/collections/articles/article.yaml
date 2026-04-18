@@ -4,6 +4,12 @@ sections:
     display: Contenu
     fields:
       -
+        handle: lead
+        field:
+          type: textarea
+          display: 'Chapô'
+          instructions: 'Phrase d''accroche affichée en tête d''article et sur la liste.'
+      -
         handle: content
         field:
           type: markdown
@@ -22,18 +28,25 @@ sections:
         handle: category
         field:
           type: select
-          display: Categorie
+          display: Catégorie
           options:
             travaux: Travaux
-            education: Education
-            evenement: Evenement
+            education: Éducation
+            evenement: Événement
             environnement: Environnement
             loisirs: Loisirs
             transport: Transport
       -
+        handle: cover
+        field:
+          type: text
+          display: 'Image de couverture (chemin)'
+          instructions: 'Chemin relatif, ex. /img/articles/xxx.svg'
+      -
         handle: cover_image
         field:
           type: assets
-          display: 'Image de couverture'
+          display: 'Image de couverture (asset)'
           container: assets
           max_files: 1
+          instructions: 'Surcharge le chemin ci-dessus si renseigné.'

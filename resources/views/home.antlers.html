@@ -1,226 +1,333 @@
 <main id="main" role="main">
 
-  <!-- Alert Banner -->
+  {{# ============================================
+      Alert ribbon (thin, top)
+      ============================================ #}}
   {{ if alert_text }}
-    <div id="alert-banner" class="bg-gradient-to-r from-amber-50 to-orange-50 border-l-4 border-amber-500">
-      <div class="max-w-7xl mx-auto px-8 py-4 flex items-center justify-between">
-        <div class="flex items-center gap-3">
-          <span class="material-symbols-outlined text-amber-600">warning</span>
-          <p class="text-amber-900 font-medium">{{ alert_text }}</p>
-        </div>
-        <button onclick="document.getElementById('alert-banner').remove()" class="text-amber-600 hover:text-amber-800 transition-colors" aria-label="Fermer l'alerte">
-          <span class="material-symbols-outlined">close</span>
-        </button>
+    <div class="bg-rust/10 border-b border-rust/30">
+      <div class="max-w-7xl mx-auto px-6 lg:px-10 py-2.5 flex items-center justify-between gap-4 text-sm text-ink">
+        <p class="flex items-center gap-3">
+          <svg width="16" height="16" fill="none" stroke="#964824" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+          <span class="overline text-rust">Avis à la population</span>
+          <span class="text-ink-soft">{{ alert_text }}</span>
+        </p>
       </div>
     </div>
   {{ /if }}
 
-  <!-- Hero Section -->
-  <section class="relative overflow-hidden rounded-2xl mx-8 mt-6">
-    {{ if hero_image }}
-      {{ hero_image }}
-        <img
-          src="{{ glide:url width="1920" height="700" fit="crop" }}"
-          alt="Vue de Jettingen"
-          class="w-full h-[500px] object-cover"
-        >
-      {{ /hero_image }}
-    {{ else }}
-      <img
-        src="/img/jettingen.jpg"
-        alt="Vue de Jettingen"
-        class="w-full h-[500px] object-cover"
-      >
-    {{ /if }}
-    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent rounded-2xl"></div>
-    <div class="absolute bottom-0 left-0 right-0 p-12">
-      <h1 class="font-headline text-5xl font-bold text-white mb-3">Bienvenue a Jettingen</h1>
-      <p class="text-white/90 text-xl mb-6">Commune du Sundgau — Haut-Rhin, Alsace</p>
-      {{ if hero_cta_text }}
-        {{ hero_cta_link }}
-          <a href="{{ url }}" class="bg-primary hover:bg-surface-tint text-on-primary px-8 py-3 rounded-md font-medium inline-block transition-colors">
-            {{ hero_cta_text }}
-          </a>
-        {{ /hero_cta_link }}
-      {{ else }}
-        <a href="/commune" class="bg-primary hover:bg-surface-tint text-on-primary px-8 py-3 rounded-md font-medium inline-block transition-colors">
-          Decouvrir la commune
-        </a>
-      {{ /if }}
-    </div>
-  </section>
+  {{# ============================================
+      Hero — asymmetric: cream panel (title, stats)
+      + full-bleed village photo on the right
+      ============================================ #}}
+  <section class="relative overflow-hidden">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-0 lg:gap-0">
 
-  <!-- Quick Access -->
-  <section class="max-w-7xl mx-auto px-8 py-12">
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-      <!-- Horaires Mairie -->
-      <a href="/mairie" class="bg-surface-container-lowest rounded-xl editorial-shadow p-6 group hover:scale-[1.02] transition-transform">
-        <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-          <span class="material-symbols-outlined text-primary">schedule</span>
-        </div>
-        <h3 class="font-headline text-lg font-semibold text-on-surface mb-1 group-hover:text-primary transition-colors">Horaires Mairie</h3>
-        <p class="text-on-surface-variant text-sm">Consultez les horaires d'ouverture</p>
-      </a>
+      {{# Left: editorial panel #}}
+      <div class="lg:col-span-6 px-6 lg:px-10 pt-16 lg:pt-24 pb-10 lg:pb-20 flex flex-col justify-between relative">
 
-      <!-- Salle des Fetes -->
-      <a href="/vie-quotidienne" class="bg-surface-container-lowest rounded-xl editorial-shadow p-6 group hover:scale-[1.02] transition-transform">
-        <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-          <span class="material-symbols-outlined text-primary">celebration</span>
-        </div>
-        <h3 class="font-headline text-lg font-semibold text-on-surface mb-1 group-hover:text-primary transition-colors">Salle des Fetes</h3>
-        <p class="text-on-surface-variant text-sm">Reservations et informations</p>
-      </a>
-
-      <!-- Ecole Primaire -->
-      <a href="/vie-quotidienne" class="bg-surface-container-lowest rounded-xl editorial-shadow p-6 group hover:scale-[1.02] transition-transform">
-        <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-          <span class="material-symbols-outlined text-primary">school</span>
-        </div>
-        <h3 class="font-headline text-lg font-semibold text-on-surface mb-1 group-hover:text-primary transition-colors">Ecole Primaire</h3>
-        <p class="text-on-surface-variant text-sm">Informations scolaires</p>
-      </a>
-
-      <!-- Urgences -->
-      <a href="/contact" class="bg-surface-container-lowest rounded-xl editorial-shadow p-6 group hover:scale-[1.02] transition-transform">
-        <div class="w-12 h-12 rounded-lg bg-red-50 flex items-center justify-center mb-4">
-          <span class="material-symbols-outlined text-red-600">emergency</span>
-        </div>
-        <h3 class="font-headline text-lg font-semibold text-on-surface mb-1 group-hover:text-primary transition-colors">Urgences</h3>
-        <p class="text-on-surface-variant text-sm">Numeros utiles et contacts</p>
-      </a>
-    </div>
-  </section>
-
-  <!-- Tab Bar -->
-  <section class="max-w-7xl mx-auto px-8 pb-8">
-    <div class="border-b border-outline-variant">
-      <nav class="flex gap-1" aria-label="Sections de la commune">
-        <a href="/commune" class="px-5 py-3 text-sm font-medium text-on-surface-variant hover:text-primary hover:border-b-2 hover:border-primary transition-colors">
-          <span class="material-symbols-outlined text-base align-middle mr-1">info</span>
-          La Commune
-        </a>
-        <a href="/mairie" class="px-5 py-3 text-sm font-medium text-on-surface-variant hover:text-primary hover:border-b-2 hover:border-primary transition-colors">
-          <span class="material-symbols-outlined text-base align-middle mr-1">account_balance</span>
-          Mairie
-        </a>
-        <a href="/vie-quotidienne" class="px-5 py-3 text-sm font-medium text-on-surface-variant hover:text-primary hover:border-b-2 hover:border-primary transition-colors">
-          <span class="material-symbols-outlined text-base align-middle mr-1">groups</span>
-          Vie Quotidienne
-        </a>
-        <a href="/actualites" class="px-5 py-3 text-sm font-medium text-on-surface-variant hover:text-primary hover:border-b-2 hover:border-primary transition-colors">
-          <span class="material-symbols-outlined text-base align-middle mr-1">newspaper</span>
-          Actualites
-        </a>
-        <a href="/contact" class="px-5 py-3 text-sm font-medium text-on-surface-variant hover:text-primary hover:border-b-2 hover:border-primary transition-colors">
-          <span class="material-symbols-outlined text-base align-middle mr-1">mail</span>
-          Contact
-        </a>
-      </nav>
-    </div>
-  </section>
-
-  <!-- News + Sidebar -->
-  <section class="max-w-7xl mx-auto px-8 pb-16">
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
-
-      <!-- Left: Dernieres Actualites -->
-      <div class="lg:col-span-2">
-        <h2 class="font-headline text-2xl font-semibold mb-6 text-primary">Dernieres Actualites</h2>
-
-        {{ collection:articles sort="date:desc" limit="3" as="articles" }}
-          {{ if articles }}
-            <div class="space-y-6">
-              {{ articles }}
-                <article class="bg-surface-container-lowest rounded-xl editorial-shadow overflow-hidden">
-                  <div class="flex flex-col sm:flex-row">
-                    {{ if cover_image }}
-                      <div class="sm:w-64 flex-shrink-0">
-                        {{ cover_image }}
-                          <img
-                            src="{{ glide:url width="400" height="250" fit="crop" }}"
-                            alt="{{ title }}"
-                            class="w-full h-48 sm:h-full object-cover"
-                          >
-                        {{ /cover_image }}
-                      </div>
-                    {{ /if }}
-                    <div class="p-6 flex-1">
-                      <time class="text-xs text-on-surface-variant uppercase tracking-wide">{{ date format="d M Y" }}</time>
-                      <h3 class="font-headline text-lg font-semibold text-on-surface mt-1 mb-2">
-                        <a href="{{ url }}" class="hover:text-primary transition-colors">{{ title }}</a>
-                      </h3>
-                      <p class="text-on-surface-variant leading-relaxed text-sm mb-3">{{ content | strip_tags | truncate:150 }}</p>
-                      <a href="{{ url }}" class="text-primary font-medium text-sm hover:underline">
-                        Lire la suite &rarr;
-                      </a>
-                    </div>
-                  </div>
-                </article>
-              {{ /articles }}
-            </div>
-
-            <div class="mt-8">
-              <a href="/actualites" class="bg-primary hover:bg-surface-tint text-on-primary px-8 py-3 rounded-md font-medium inline-block transition-colors">
-                Toutes les actualites
-              </a>
-            </div>
-          {{ else }}
-            <p class="text-on-surface-variant">Aucune actualite pour le moment.</p>
-          {{ /if }}
-        {{ /collection:articles }}
-      </div>
-
-      <!-- Right Sidebar -->
-      <aside class="space-y-6">
-
-        <!-- Agenda du Village -->
-        <div class="bg-surface-container-high rounded-xl p-6">
-          <h3 class="font-headline text-lg font-semibold text-primary mb-4">
-            <span class="material-symbols-outlined align-middle mr-1">event</span>
-            Agenda du Village
-          </h3>
-          <p class="text-on-surface-variant text-sm">Aucun evenement a venir.</p>
+        {{# Overline / stamp #}}
+        <div class="flex items-center gap-3 overline">
+          <span>Sundgau · Haut-Rhin</span>
+          <span class="opacity-40">·</span>
+          <span>N° 48.0 · 26.0 · 7.3°E</span>
         </div>
 
-        <!-- Informations Pratiques -->
-        <div class="bg-tertiary p-8 rounded-xl text-on-tertiary">
-          <h3 class="font-headline text-lg font-semibold mb-4">
-            <span class="material-symbols-outlined align-middle mr-1">info</span>
-            Informations Pratiques
-          </h3>
-          <div class="space-y-4 text-sm">
-            <div>
-              <p class="font-semibold">Mairie de Jettingen</p>
-              {{ if {site_settings:address} }}
-                <p class="opacity-90">{{ site_settings:address | nl2br }}</p>
-              {{ /if }}
-            </div>
-            {{ if {site_settings:phone} }}
-              <div>
-                <p class="font-semibold">Telephone</p>
-                <a href="tel:{{ site_settings:phone | replace:' ':'' }}" class="opacity-90 hover:opacity-100 underline">
-                  {{ site_settings:phone }}
-                </a>
-              </div>
-            {{ /if }}
-            {{ if {site_settings:email} }}
-              <div>
-                <p class="font-semibold">Email</p>
-                <a href="mailto:{{ site_settings:email }}" class="opacity-90 hover:opacity-100 underline break-all">
-                  {{ site_settings:email }}
-                </a>
-              </div>
-            {{ /if }}
-            {{ if {site_settings:opening_hours} }}
-              <div>
-                <p class="font-semibold">Horaires</p>
-                <p class="opacity-90">{{ site_settings:opening_hours | nl2br }}</p>
-              </div>
-            {{ /if }}
+        {{# Huge serif title #}}
+        <div class="mt-10">
+          <h1 class="display-xl text-ink">
+            <span class="block">Jettingen,</span>
+            <span class="block italic text-forest headline-italic" style="font-variation-settings:'SOFT' 70,'opsz' 144;">au cœur du Sundgau.</span>
+          </h1>
+          <p class="mt-8 text-lg lg:text-xl text-ink-soft leading-relaxed max-w-lg">
+            Un village alsacien de collines et d'étangs, entre forêts anciennes, maisons à colombages et traditions vivantes.
+          </p>
+          <p class="headline-italic text-rust mt-4 text-lg">« Willkomme z'Jettinge. »</p>
+
+          <div class="mt-10 flex flex-wrap items-center gap-4">
+            <a href="/commune" class="btn-ink">
+              Découvrir le village
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+            <a href="/actualites" class="btn-ghost">Lire la gazette</a>
           </div>
         </div>
 
-      </aside>
+        {{# Typographic stamp at bottom #}}
+        <dl class="mt-16 grid grid-cols-3 gap-8 border-t border-stone pt-8 max-w-lg">
+          <div>
+            <dt class="overline text-ink-mute">Habitants</dt>
+            <dd class="stat-number">{{ site_settings:population ?? '2 163' }}</dd>
+          </div>
+          <div>
+            <dt class="overline text-ink-mute">Altitude</dt>
+            <dd class="stat-number">{{ site_settings:altitude ?? '403' }}<span class="text-lg text-ink-soft ml-1">m</span></dd>
+          </div>
+          <div>
+            <dt class="overline text-ink-mute">Fondée</dt>
+            <dd class="stat-number">{{ site_settings:founded ?? '1274' }}</dd>
+          </div>
+        </dl>
+      </div>
+
+      {{# Right: image #}}
+      <div class="lg:col-span-6 relative min-h-[340px] lg:min-h-[720px]">
+        {{ if hero_image }}
+          {{ hero_image }}
+            <img src="{{ glide:url width="1200" height="1400" fit="crop" }}" alt="Vue de Jettingen"
+                 class="absolute inset-0 w-full h-full object-cover">
+          {{ /hero_image }}
+        {{ else }}
+          <img src="/img/jettingen.jpg" alt="Fontaine du village de Jettingen"
+               class="absolute inset-0 w-full h-full object-cover">
+        {{ /if }}
+        {{# subtle warm overlay for unity with the cream panel #}}
+        <div class="absolute inset-0 bg-linen/10 mix-blend-multiply"></div>
+        {{# caption bottom-right, newspaper style #}}
+        <div class="absolute bottom-4 right-4 bg-linen/90 px-3 py-1.5 text-[10px] tracking-[0.2em] uppercase text-ink-soft backdrop-blur-sm">
+          Photographie · Fontaine communale
+        </div>
+      </div>
+    </div>
+
+    {{# landscape silhouette strip — connective tissue to next section #}}
+    <div class="mt-0 border-t border-b border-stone/60 bg-paper">
+      <img src="/img/sundgau-landscape.svg" alt="" class="w-full h-24 object-cover opacity-90" aria-hidden="true">
+    </div>
+  </section>
+
+  {{# ============================================
+      Chapeau / standfirst — large editorial quote
+      ============================================ #}}
+  <section class="max-w-4xl mx-auto px-6 lg:px-10 py-24 text-center">
+    <p class="ornament text-xl mb-6">✦ · ✦</p>
+    <p class="font-display text-2xl lg:text-[1.85rem] leading-snug text-ink" style="font-variation-settings:'SOFT' 60,'opsz' 48;">
+      Entre les étangs cisterciens et les lisières de forêt,
+      Jettingen veille sur un art de vivre patiemment tissé
+      <em class="headline-italic text-rust">par huit siècles d'histoires partagées.</em>
+    </p>
+  </section>
+
+  {{# ============================================
+      Three-up feature grid — editorial navigation
+      ============================================ #}}
+  <section class="max-w-7xl mx-auto px-6 lg:px-10 pb-24">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-0 border-t border-b border-ink">
+
+      <a href="/commune" class="group block p-8 lg:p-10 border-r-0 md:border-r border-b md:border-b-0 border-ink last:border-r-0 hover:bg-paper transition-colors">
+        <div class="overline text-ink-mute mb-4">I</div>
+        <h3 class="font-display text-3xl font-medium text-ink mb-3 tracking-tight" style="font-variation-settings:'SOFT' 50,'opsz' 72;">La commune</h3>
+        <p class="text-ink-soft leading-relaxed mb-6">Histoire, patrimoine, cadre de vie et géographie du Sundgau sundgauvien.</p>
+        <span class="link-underline text-sm font-medium text-forest group-hover:text-rust transition-colors">Lire &rarr;</span>
+      </a>
+
+      <a href="/mairie" class="group block p-8 lg:p-10 border-r-0 md:border-r border-b md:border-b-0 border-ink hover:bg-paper transition-colors">
+        <div class="overline text-ink-mute mb-4">II</div>
+        <h3 class="font-display text-3xl font-medium text-ink mb-3 tracking-tight" style="font-variation-settings:'SOFT' 50,'opsz' 72;">Mairie &amp; démarches</h3>
+        <p class="text-ink-soft leading-relaxed mb-6">État civil, urbanisme, horaires et services de proximité.</p>
+        <span class="link-underline text-sm font-medium text-forest group-hover:text-rust transition-colors">Accéder &rarr;</span>
+      </a>
+
+      <a href="/vie-quotidienne" class="group block p-8 lg:p-10 hover:bg-paper transition-colors">
+        <div class="overline text-ink-mute mb-4">III</div>
+        <h3 class="font-display text-3xl font-medium text-ink mb-3 tracking-tight" style="font-variation-settings:'SOFT' 50,'opsz' 72;">Vie quotidienne</h3>
+        <p class="text-ink-soft leading-relaxed mb-6">École, associations, équipements et rendez-vous du village.</p>
+        <span class="link-underline text-sm font-medium text-forest group-hover:text-rust transition-colors">Découvrir &rarr;</span>
+      </a>
+    </div>
+  </section>
+
+  {{# ============================================
+      Gazette — latest articles, newspaper layout
+      ============================================ #}}
+  <section class="max-w-7xl mx-auto px-6 lg:px-10 pb-28">
+
+    <header class="flex items-end justify-between mb-12 border-b border-ink pb-5">
+      <div>
+        <p class="overline text-ink-mute">Gazette de Jettingen</p>
+        <h2 class="font-display text-5xl font-medium text-ink mt-2 tracking-tight" style="font-variation-settings:'SOFT' 50,'opsz' 96;">Actualités</h2>
+      </div>
+      <a href="/actualites" class="hidden sm:inline-flex items-center gap-2 text-sm link-underline text-ink font-medium">
+        Toutes les actualités
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+    </header>
+
+    {{ collection:articles sort="date:desc" limit="5" as="articles" }}
+      {{ if articles }}
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
+
+          {{# Lead article (first) — large #}}
+          {{ articles limit="1" }}
+            <article class="lg:col-span-7">
+              <a href="{{ url }}" class="block group">
+                {{ if cover }}
+                  <img src="{{ cover }}" alt="{{ title }}" class="w-full aspect-[16/10] object-cover bg-paper mb-6">
+                {{ elseif cover_image }}
+                  {{ cover_image }}
+                    <img src="{{ glide:url width="1000" height="625" fit="crop" }}" alt="{{ title }}" class="w-full aspect-[16/10] object-cover mb-6">
+                  {{ /cover_image }}
+                {{ /if }}
+                <p class="dateline mb-3">
+                  <time>{{ date format="d F Y" }}</time>
+                  {{ if category }}<span class="opacity-40 mx-2">·</span><span class="text-rust">{{ category }}</span>{{ /if }}
+                </p>
+                <h3 class="font-display text-4xl lg:text-5xl font-medium text-ink leading-[1.05] tracking-tight group-hover:text-forest transition-colors" style="font-variation-settings:'SOFT' 50,'opsz' 96;">
+                  {{ title }}
+                </h3>
+                {{ if lead }}
+                  <p class="mt-5 text-lg text-ink-soft leading-relaxed max-w-2xl">{{ lead }}</p>
+                {{ else }}
+                  <p class="mt-5 text-lg text-ink-soft leading-relaxed max-w-2xl">{{ content | strip_tags | truncate:200 }}</p>
+                {{ /if }}
+                <span class="mt-5 inline-block link-underline text-sm font-medium text-forest">Lire la suite →</span>
+              </a>
+            </article>
+          {{ /articles }}
+
+          {{# Secondary articles (items 2-5) — compact list #}}
+          <div class="lg:col-span-5 space-y-8">
+            {{ articles offset="1" limit="4" }}
+              <article class="border-b border-stone pb-8 last:border-b-0 last:pb-0">
+                <a href="{{ url }}" class="group flex gap-5 items-start">
+                  {{ if cover }}
+                    <img src="{{ cover }}" alt="" class="w-28 h-20 object-cover flex-shrink-0 bg-paper" aria-hidden="true">
+                  {{ elseif cover_image }}
+                    {{ cover_image }}
+                      <img src="{{ glide:url width="224" height="160" fit="crop" }}" alt="" class="w-28 h-20 object-cover flex-shrink-0">
+                    {{ /cover_image }}
+                  {{ /if }}
+                  <div class="flex-1 min-w-0">
+                    <p class="dateline mb-1.5">
+                      <time>{{ date format="d M" }}</time>
+                      {{ if category }}<span class="opacity-40 mx-1.5">·</span><span class="text-rust">{{ category }}</span>{{ /if }}
+                    </p>
+                    <h3 class="font-display text-xl font-medium text-ink leading-snug tracking-tight group-hover:text-forest transition-colors" style="font-variation-settings:'SOFT' 50,'opsz' 48;">
+                      {{ title }}
+                    </h3>
+                    {{ if lead }}
+                      <p class="mt-2 text-sm text-ink-soft leading-relaxed line-clamp-2">{{ lead }}</p>
+                    {{ /if }}
+                  </div>
+                </a>
+              </article>
+            {{ /articles }}
+          </div>
+
+        </div>
+
+        <div class="mt-10 sm:hidden">
+          <a href="/actualites" class="btn-ghost w-full justify-center">Toutes les actualités</a>
+        </div>
+      {{ else }}
+        <p class="text-ink-mute">Aucune actualité pour le moment.</p>
+      {{ /if }}
+    {{ /collection:articles }}
+  </section>
+
+  {{# ============================================
+      Chiffres + informations pratiques
+      ============================================ #}}
+  <section class="border-t border-stone bg-paper/60 paper-grain">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 py-24 grid grid-cols-1 lg:grid-cols-12 gap-14">
+
+      <div class="lg:col-span-5">
+        <p class="overline text-ink-mute">Repères</p>
+        <h2 class="font-display text-4xl font-medium text-ink mt-3 mb-8 tracking-tight" style="font-variation-settings:'SOFT' 50,'opsz' 72;">
+          Le village<br><em class="headline-italic text-rust">en quelques chiffres.</em>
+        </h2>
+
+        <dl class="space-y-0 divide-y divide-stone">
+          <div class="flex items-baseline justify-between py-4">
+            <dt class="text-ink-soft">Superficie</dt>
+            <dd class="font-display text-2xl text-ink" style="font-variation-settings:'SOFT' 40,'opsz' 72;">6,12 km²</dd>
+          </div>
+          <div class="flex items-baseline justify-between py-4">
+            <dt class="text-ink-soft">Densité</dt>
+            <dd class="font-display text-2xl text-ink" style="font-variation-settings:'SOFT' 40,'opsz' 72;">353 hab/km²</dd>
+          </div>
+          <div class="flex items-baseline justify-between py-4">
+            <dt class="text-ink-soft">Intercommunalité</dt>
+            <dd class="font-display text-2xl text-ink" style="font-variation-settings:'SOFT' 40,'opsz' 72;">CC Sundgau</dd>
+          </div>
+          <div class="flex items-baseline justify-between py-4">
+            <dt class="text-ink-soft">Gentilé</dt>
+            <dd class="font-display text-2xl text-ink italic" style="font-variation-settings:'SOFT' 70,'opsz' 72;">Jettingeois</dd>
+          </div>
+          <div class="flex items-baseline justify-between py-4">
+            <dt class="text-ink-soft">Mairie depuis</dt>
+            <dd class="font-display text-2xl text-ink" style="font-variation-settings:'SOFT' 40,'opsz' 72;">1842</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-10">
+
+        {{# Agenda #}}
+        <div>
+          <p class="overline text-ink-mute mb-3">Agenda du village</p>
+          <h3 class="font-display text-2xl font-medium text-ink mb-6 tracking-tight" style="font-variation-settings:'SOFT' 50,'opsz' 72;">Prochains rendez-vous</h3>
+          <ol class="space-y-5">
+            <li class="flex gap-5">
+              <div class="flex-shrink-0 w-16 text-center border border-ink px-2 py-1.5 bg-linen">
+                <div class="overline text-ink-mute">Avr</div>
+                <div class="font-display text-2xl text-ink leading-none" style="font-variation-settings:'SOFT' 40,'opsz' 72;">15</div>
+              </div>
+              <div class="flex-1">
+                <p class="font-headline text-lg text-ink font-medium leading-snug">Conseil municipal</p>
+                <p class="text-sm text-ink-soft">20h00 · Salle des fêtes · Séance publique</p>
+              </div>
+            </li>
+            <li class="flex gap-5">
+              <div class="flex-shrink-0 w-16 text-center border border-ink px-2 py-1.5 bg-linen">
+                <div class="overline text-ink-mute">Avr</div>
+                <div class="font-display text-2xl text-ink leading-none" style="font-variation-settings:'SOFT' 40,'opsz' 72;">25</div>
+              </div>
+              <div class="flex-1">
+                <p class="font-headline text-lg text-ink font-medium leading-snug">Nettoyage de printemps</p>
+                <p class="text-sm text-ink-soft">9h00 · Rendez-vous à la mairie</p>
+              </div>
+            </li>
+            <li class="flex gap-5">
+              <div class="flex-shrink-0 w-16 text-center border border-ink px-2 py-1.5 bg-linen">
+                <div class="overline text-ink-mute">Juin</div>
+                <div class="font-display text-2xl text-ink leading-none" style="font-variation-settings:'SOFT' 40,'opsz' 72;">21</div>
+              </div>
+              <div class="flex-1">
+                <p class="font-headline text-lg text-ink font-medium leading-snug">Fête de la musique</p>
+                <p class="text-sm text-ink-soft">Dès 17h · Place centrale · Entrée libre</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        {{# Mairie contact — typographic #}}
+        <div>
+          <p class="overline text-ink-mute mb-3">Mairie</p>
+          <h3 class="font-display text-2xl font-medium text-ink mb-6 tracking-tight" style="font-variation-settings:'SOFT' 50,'opsz' 72;">Nous joindre</h3>
+          <div class="space-y-5 text-[0.95rem]">
+            <div>
+              <p class="overline text-ink-mute mb-1">Adresse</p>
+              <address class="not-italic text-ink-soft leading-relaxed">
+                {{ if {site_settings:address} }}{{ site_settings:address | nl2br }}{{ else }}Mairie de Jettingen<br>1, rue de la Mairie<br>68130 Jettingen{{ /if }}
+              </address>
+            </div>
+            <div>
+              <p class="overline text-ink-mute mb-1">Téléphone</p>
+              {{ phone = {site_settings:phone} ?? '03 89 40 60 20' }}
+              <a href="tel:{{ phone | replace:' ':'' }}" class="font-display text-xl text-ink link-underline" style="font-variation-settings:'SOFT' 40,'opsz' 48;">{{ phone }}</a>
+            </div>
+            <div>
+              <p class="overline text-ink-mute mb-1">Email</p>
+              {{ email = {site_settings:email} ?? 'mairie@jettingen.fr' }}
+              <a href="mailto:{{ email }}" class="text-ink link-underline break-all">{{ email }}</a>
+            </div>
+            <div>
+              <p class="overline text-ink-mute mb-1">Horaires</p>
+              <p class="text-ink-soft leading-relaxed whitespace-pre-line">{{ site_settings:opening_hours ?? 'Lun 14h–17h · Mar 9h–12h · Jeu 9h–12h · Ven 17h–19h' }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 

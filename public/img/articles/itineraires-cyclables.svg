@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Itinéraires cyclables">
+  <rect width="800" height="500" fill="#f5f0e6"/>
+  <!-- rolling hills (sundgau collines) -->
+  <g fill="none" stroke="#14422d" stroke-width="1.5">
+    <path d="M-20 350 Q 150 260 320 320 T 800 280"/>
+    <path d="M-20 380 Q 200 320 400 360 T 820 330"/>
+  </g>
+  <g fill="#14422d" opacity="0.08">
+    <path d="M-20 350 Q 150 260 320 320 T 800 280 L800 500 L-20 500 Z"/>
+  </g>
+  <!-- winding path -->
+  <path d="M 40 460 Q 200 400 350 430 T 760 360" fill="none" stroke="#b8803a" stroke-width="4" stroke-dasharray="8 10" stroke-linecap="round"/>
+  <!-- bicycle -->
+  <g fill="none" stroke="#14422d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="340" cy="290" r="45"/>
+    <circle cx="500" cy="290" r="45"/>
+    <!-- frame -->
+    <path d="M340 290 L420 200 L500 290"/>
+    <path d="M420 200 L450 290"/>
+    <path d="M420 200 L400 180"/>
+    <!-- seat + handlebar -->
+    <line x1="395" y1="180" x2="415" y2="180"/>
+    <line x1="450" y1="210" x2="470" y2="210"/>
+    <!-- pedal -->
+    <circle cx="450" cy="290" r="6" fill="#964824" stroke="none"/>
+  </g>
+  <!-- rust sun -->
+  <circle cx="120" cy="110" r="26" fill="none" stroke="#964824" stroke-width="2"/>
+  <g stroke="#964824" stroke-width="2" stroke-linecap="round">
+    <line x1="120" y1="66" x2="120" y2="78"/>
+    <line x1="120" y1="142" x2="120" y2="154"/>
+    <line x1="76" y1="110" x2="88" y2="110"/>
+    <line x1="152" y1="110" x2="164" y2="110"/>
+    <line x1="88" y1="78" x2="96" y2="86"/>
+    <line x1="144" y1="134" x2="152" y2="142"/>
+    <line x1="152" y1="78" x2="144" y2="86"/>
+    <line x1="96" y1="134" x2="88" y2="142"/>
+  </g>
+  <!-- tiny pine trees -->
+  <g fill="#14422d">
+    <path d="M60 340 L70 310 L80 340 Z"/>
+    <path d="M660 280 L672 245 L684 280 Z"/>
+    <path d="M700 295 L710 268 L720 295 Z"/>
+  </g>
+</svg>

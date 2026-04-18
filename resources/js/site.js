@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded', function() {
   // ========================================
   // Intersection Observer for card animations
   // ========================================
-  var animatedElements = document.querySelectorAll('.article-card, .event-card, .quick-link-card, .team-card');
+  var animatedElements = document.querySelectorAll('.article-card, .event-card, .quick-link-card, .team-card, .reveal');
   if (animatedElements.length > 0 && 'IntersectionObserver' in window) {
     var observer = new IntersectionObserver(function(entries) {
       entries.forEach(function(entry) {
@@ -42,8 +42,8 @@ document.addEventListener('DOMContentLoaded', function() {
   // Back to Top Button
   // ========================================
   var backToTop = document.createElement('button');
-  backToTop.innerHTML = '<span class="material-symbols-outlined">arrow_upward</span>';
-  backToTop.className = 'fixed bottom-6 right-6 z-40 w-12 h-12 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 hover:bg-surface-tint';
+  backToTop.innerHTML = '<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+  backToTop.className = 'fixed bottom-6 right-6 z-40 w-11 h-11 bg-ink text-linen flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 hover:bg-forest';
   backToTop.setAttribute('aria-label', 'Retour en haut');
   document.body.appendChild(backToTop);
 

@@ -2,82 +2,106 @@
 
   {{ partial:partials/breadcrumb }}
 
-  <!-- Page Title -->
-  <div class="max-w-7xl mx-auto px-8 mt-6 mb-10">
-    <h1 class="font-headline text-4xl font-bold text-on-surface">Actualites de Jettingen</h1>
-    <p class="text-on-surface-variant text-lg mt-2">Retrouvez toutes les informations et nouvelles de la commune.</p>
-  </div>
+  {{# Masthead #}}
+  <header class="max-w-7xl mx-auto px-6 lg:px-10 pt-10 pb-12 border-b border-ink">
+    <p class="overline text-ink-mute mb-4">Gazette de Jettingen</p>
+    <h1 class="display-lg text-ink">Actualités</h1>
+    <p class="mt-6 text-lg text-ink-soft max-w-2xl">
+      Informations municipales, projets en cours, événements du village et rendez-vous à venir — toute la vie de Jettingen, au fil des saisons du Sundgau.
+    </p>
+  </header>
 
-  <!-- Articles Grid -->
-  <div class="max-w-7xl mx-auto px-8 pb-16">
+  {{# Articles — editorial list with thin dividers #}}
+  <section class="max-w-7xl mx-auto px-6 lg:px-10 py-12">
     {{ collection:articles sort="date:desc" as="articles" }}
 
       {{ if articles }}
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {{ articles }}
-            <article class="bg-surface-container-lowest rounded-xl editorial-shadow overflow-hidden group">
-              <!-- Image -->
-              {{ if cover_image }}
-                <a href="{{ url }}" class="block overflow-hidden">
-                  {{ cover_image }}
-                    <img
-                      src="{{ glide:url width="640" height="400" fit="crop" }}"
-                      alt="{{ title }}"
-                      class="w-full aspect-[16/10] object-cover group-hover:scale-105 transition-transform duration-300"
-                    >
-                  {{ /cover_image }}
-                </a>
-              {{ else }}
-                <a href="{{ url }}" class="block">
-                  <div class="w-full aspect-[16/10] bg-surface-container flex items-center justify-center">
-                    <span class="material-symbols-outlined text-5xl text-on-surface-variant/30">article</span>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+
+          {{# Main article stream #}}
+          <div class="lg:col-span-8 divide-y divide-stone">
+            {{ articles }}
+              <article class="py-10 first:pt-0 last:pb-0">
+                <a href="{{ url }}" class="group grid grid-cols-1 sm:grid-cols-12 gap-6 items-start">
+                  {{ if cover }}
+                    <img src="{{ cover }}" alt="{{ title }}" class="sm:col-span-5 w-full aspect-[16/11] object-cover bg-paper">
+                  {{ elseif cover_image }}
+                    <div class="sm:col-span-5">
+                      {{ cover_image }}
+                        <img src="{{ glide:url width="600" height="413" fit="crop" }}" alt="{{ title }}" class="w-full aspect-[16/11] object-cover">
+                      {{ /cover_image }}
+                    </div>
+                  {{ else }}
+                    <div class="sm:col-span-5 w-full aspect-[16/11] bg-paper border border-stone flex items-center justify-center">
+                      <span class="ornament text-rust text-2xl">✦</span>
+                    </div>
+                  {{ /if }}
+
+                  <div class="sm:col-span-7">
+                    <p class="dateline mb-2.5">
+                      <time>{{ date format="d F Y" }}</time>
+                      {{ if category }}<span class="opacity-40 mx-2">·</span><span class="text-rust">{{ category }}</span>{{ /if }}
+                    </p>
+                    <h2 class="font-display text-3xl font-medium text-ink leading-[1.1] tracking-tight group-hover:text-forest transition-colors" style="font-variation-settings:'SOFT' 50,'opsz' 72;">
+                      {{ title }}
+                    </h2>
+                    {{ if lead }}
+                      <p class="mt-3 text-ink-soft leading-relaxed">{{ lead }}</p>
+                    {{ else }}
+                      <p class="mt-3 text-ink-soft leading-relaxed">{{ content | strip_tags | truncate:200 }}</p>
+                    {{ /if }}
+                    <span class="mt-4 inline-block link-underline text-sm font-medium text-forest">Lire la suite →</span>
                   </div>
                 </a>
-              {{ /if }}
+              </article>
+            {{ /articles }}
+          </div>
 
-              <!-- Content -->
-              <div class="p-6">
-                <!-- Date & Category -->
-                <div class="flex items-center gap-3 mb-3">
-                  <time class="text-xs text-on-surface-variant uppercase tracking-wide">
-                    {{ date format="d M Y" }}
-                  </time>
-                  {{ if category }}
-                    <span class="text-xs font-medium bg-primary/10 text-primary px-2 py-0.5 rounded-full">
-                      {{ category }}
-                    </span>
-                  {{ /if }}
-                </div>
+          {{# Sidebar — categories + recent #}}
+          <aside class="lg:col-span-4 lg:pl-10 lg:border-l lg:border-stone space-y-12">
 
-                <!-- Title -->
-                <h2 class="font-headline text-lg font-semibold text-on-surface mb-2">
-                  <a href="{{ url }}" class="hover:text-primary transition-colors">
-                    {{ title }}
-                  </a>
-                </h2>
+            <div>
+              <p class="overline text-ink-mute mb-3">Catégories</p>
+              <ul class="space-y-2 text-[0.95rem]">
+                <li><a href="#" class="text-ink-soft hover:text-ink link-underline">Travaux</a></li>
+                <li><a href="#" class="text-ink-soft hover:text-ink link-underline">Événement</a></li>
+                <li><a href="#" class="text-ink-soft hover:text-ink link-underline">Environnement</a></li>
+                <li><a href="#" class="text-ink-soft hover:text-ink link-underline">Transport</a></li>
+                <li><a href="#" class="text-ink-soft hover:text-ink link-underline">Éducation</a></li>
+                <li><a href="#" class="text-ink-soft hover:text-ink link-underline">Loisirs</a></li>
+              </ul>
+            </div>
 
-                <!-- Excerpt -->
-                <p class="text-on-surface-variant leading-relaxed text-sm mb-4">
-                  {{ content | strip_tags | truncate:150 }}
-                </p>
+            <div class="border-t border-stone pt-8">
+              <p class="overline text-ink-mute mb-3">Contact rédaction</p>
+              <p class="text-ink-soft text-sm leading-relaxed">
+                Une information à partager, un événement à annoncer ?
+                Écrivez à la mairie —
+                <a href="mailto:mairie@jettingen.fr" class="text-ink link-underline">mairie@jettingen.fr</a>
+              </p>
+            </div>
 
-                <!-- Read More -->
-                <a href="{{ url }}" class="text-primary font-medium text-sm hover:underline inline-flex items-center gap-1">
-                  Lire la suite
-                  <span class="material-symbols-outlined text-base">arrow_forward</span>
-                </a>
-              </div>
-            </article>
-          {{ /articles }}
+            <div class="border-t border-stone pt-8">
+              <p class="overline text-ink-mute mb-3">S'abonner</p>
+              <p class="text-ink-soft text-sm leading-relaxed mb-4">
+                Recevez la gazette mensuelle du village par e-mail.
+              </p>
+              <form class="flex gap-0 border border-ink" onsubmit="event.preventDefault();">
+                <input type="email" placeholder="votre@email.fr" class="flex-1 px-4 py-3 bg-transparent text-sm focus:outline-none" aria-label="Votre email">
+                <button type="submit" class="bg-ink text-linen px-5 text-sm font-medium hover:bg-forest transition-colors">S'inscrire</button>
+              </form>
+            </div>
+
+          </aside>
         </div>
       {{ else }}
-        <div class="text-center py-16">
-          <span class="material-symbols-outlined text-6xl text-on-surface-variant/30 mb-4">newspaper</span>
-          <p class="text-on-surface-variant text-lg">Aucune actualite pour le moment.</p>
+        <div class="text-center py-24">
+          <p class="ornament text-rust text-2xl mb-4">✦</p>
+          <p class="text-ink-mute text-lg">Aucune actualité pour le moment.</p>
         </div>
       {{ /if }}
 
     {{ /collection:articles }}
-  </div>
+  </section>
 
 </main>
