@@ -1,94 +1,126 @@
-<main id="main" role="main">
+<main id="main" role="main" class="max-w-[1400px] mx-auto px-5 lg:px-10">
 
   {{ partial:partials/breadcrumb }}
 
-  {{# Article header — editorial #}}
-  <article class="max-w-7xl mx-auto px-6 lg:px-10 pt-10 pb-20">
+  <article class="pt-8 pb-14">
 
-    <header class="max-w-3xl mx-auto text-center mb-12">
-      <p class="dateline mb-6">
-        <time>{{ date format="d F Y" }}</time>
-        {{ if category }}<span class="opacity-40 mx-2">·</span><span class="text-rust">{{ category }}</span>{{ /if }}
-      </p>
-      <h1 class="display-lg text-ink mb-6">{{ title }}</h1>
-      {{ if lead }}
-        <p class="font-display text-xl lg:text-2xl leading-snug text-ink-soft italic" style="font-variation-settings:'SOFT' 70,'opsz' 48;">
-          {{ lead }}
+    {{# ═══ Article masthead ═══════════════════════════════════════ #}}
+    <header class="grid grid-cols-1 md:grid-cols-[1fr_200px] gap-8 items-start pb-8 border-b-[3px] border-ink">
+
+      <div>
+        <p class="alm-sc text-rubric mb-4">
+          Dépêche · {{ if category }}{{ category }}{{ /if }}
+          <span class="text-ink-mute mx-2">·</span>
+          <time>{{ date format="d F Y" }}</time>
         </p>
-      {{ /if }}
-      <div class="mt-8 flex items-center justify-center gap-6">
-        <span class="h-px w-16 bg-ink"></span>
-        <span class="ornament text-rust">✦</span>
-        <span class="h-px w-16 bg-ink"></span>
+
+        <h1 class="alm-display text-ink text-[clamp(2.25rem,5vw,4.5rem)] leading-[1.02] tracking-[-0.015em]">
+          {{ title }}
+        </h1>
+
+        {{ if lead }}
+          <p class="alm-display-italic text-ink-soft text-xl md:text-2xl leading-snug mt-5 max-w-3xl">
+            {{ lead }}
+          </p>
+        {{ /if }}
+
+        <div class="alm-byline italic mt-5">
+          par la rédaction · publié le <time class="tnum">{{ date format="j F Y" }}</time>
+        </div>
       </div>
+
+      {{# Side data panel #}}
+      <aside class="border border-ink-mute p-4 space-y-3 alm-meta">
+        <div>
+          <p class="alm-sc text-ink-mute">Rubrique</p>
+          <p class="alm-display-italic text-ink text-lg leading-tight mt-1">{{ if category }}{{ category }}{{ else }}Commune{{ /if }}</p>
+        </div>
+        <hr class="rule-mute">
+        <div>
+          <p class="alm-sc text-ink-mute">Publiée</p>
+          <p class="text-ink"><time class="tnum">{{ date format="j.m.Y" }}</time></p>
+        </div>
+        <hr class="rule-mute">
+        <div>
+          <p class="alm-sc text-ink-mute">Folio</p>
+          <p class="text-ink alm-rubric">N°{{ date format="z" }}</p>
+        </div>
+      </aside>
     </header>
 
-    {{# Cover (full-bleed within container) #}}
+    {{# ═══ Cover figure ═══════════════════════════════════════════ #}}
     {{ if cover }}
-      <figure class="mb-14">
-        <img src="{{ cover }}" alt="{{ title }}" class="w-full aspect-[21/9] object-cover bg-paper border border-stone">
+      <figure class="my-10">
+        <div class="relative border border-ink overflow-hidden">
+          <img src="{{ cover }}" alt="{{ title }}" class="block w-full aspect-[21/9] object-cover">
+          {{# corner marks #}}
+          <div class="absolute top-2 left-2 w-4 h-4 border-t border-l border-paper-warm"></div>
+          <div class="absolute top-2 right-2 w-4 h-4 border-t border-r border-paper-warm"></div>
+          <div class="absolute bottom-2 left-2 w-4 h-4 border-b border-l border-paper-warm"></div>
+          <div class="absolute bottom-2 right-2 w-4 h-4 border-b border-r border-paper-warm"></div>
+        </div>
+        <figcaption class="alm-meta text-ink-mute mt-2 italic">Fig. — illustration en rapport avec la dépêche.</figcaption>
       </figure>
     {{ elseif cover_image }}
-      <figure class="mb-14">
-        {{ cover_image }}
-          <img src="{{ glide:url width="1600" height="685" fit="crop" }}" alt="{{ title }}" class="w-full aspect-[21/9] object-cover">
-        {{ /cover_image }}
+      <figure class="my-10">
+        <div class="relative border border-ink overflow-hidden">
+          {{ cover_image }}
+            <img src="{{ glide:url width='1600' height='685' fit='crop' }}" alt="{{ title }}" class="block w-full aspect-[21/9] object-cover">
+          {{ /cover_image }}
+        </div>
       </figure>
     {{ /if }}
 
-    {{# Article body — narrow column with drop cap #}}
-    <div class="max-w-3xl mx-auto">
-      <div class="prose prose-lg max-w-none drop-cap">
+    {{# ═══ Body - wide columns ═══════════════════════════════════ #}}
+    <div class="grid grid-cols-1 lg:grid-cols-[1fr_240px] gap-10 lg:gap-14 my-10">
+
+      <div class="initial prose">
         {{ content }}
       </div>
 
-      {{# Back link #}}
-      <div class="mt-16 pt-8 border-t border-stone flex items-center justify-between">
-        <a href="/actualites" class="inline-flex items-center gap-2 link-underline text-sm font-medium text-ink">
-          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-          Retour à la gazette
-        </a>
-        <span class="overline text-ink-mute hidden sm:inline">Commune de Jettingen</span>
-      </div>
+      {{# Marginalia column (right rail) #}}
+      <aside class="lg:border-l lg:border-ink-mute lg:pl-8 space-y-8">
+        <div>
+          <p class="alm-sc text-rubric mb-2">À savoir</p>
+          <p class="alm-byline italic leading-relaxed">
+            Les comptes-rendus, arrêtés et délibérations sont consultables à la mairie pendant les heures d&rsquo;ouverture, ou sur demande écrite.
+          </p>
+        </div>
+
+        <hr class="rule-mute">
+
+        <div>
+          <p class="alm-sc text-rubric mb-2">Dans la même rubrique</p>
+          {{ collection:articles sort="date:desc" filter="slug:not:{{ slug }}" limit="3" as="related" }}
+            <ul class="space-y-4">
+              {{ related }}
+                <li>
+                  <a href="{{ url }}" class="block group">
+                    <p class="alm-meta text-ink-mute mb-1"><time>{{ date format="j M" }}</time></p>
+                    <p class="alm-display-italic text-ink leading-tight group-hover:text-rubric transition-colors">{{ title }}</p>
+                  </a>
+                </li>
+              {{ /related }}
+            </ul>
+          {{ /collection:articles }}
+        </div>
+
+        <hr class="rule-mute">
+
+        <div>
+          <p class="alm-sc text-rubric mb-2">Partager</p>
+          <p class="alm-byline italic">L&rsquo;information au village se transmet encore mieux de vive voix. Mais si vous tenez au courriel :</p>
+          <a href="mailto:?subject={{ title }}&body=Une%20d%C3%A9p%C3%AAche%20de%20la%20commune%20de%20Jettingen%3A%20" class="btn mt-3 text-xs">Transmettre →</a>
+        </div>
+      </aside>
+    </div>
+
+    {{# ═══ Bottom pagination ═══════════════════════════════════════ #}}
+    <div class="fleuron"><span>⁂</span></div>
+
+    <div class="flex items-center justify-between border-t-[3px] border-ink pt-6 flex-wrap gap-4">
+      <a href="/actualites" class="btn">← Retour à la Gazette</a>
+      <span class="alm-meta text-ink-mute italic">Dépêche n°{{ date format="z" }} · année MMXXVI</span>
     </div>
   </article>
-
-  {{# Related / other news #}}
-  <section class="border-t border-stone bg-paper/60 paper-grain">
-    <div class="max-w-7xl mx-auto px-6 lg:px-10 py-20">
-      <header class="flex items-end justify-between mb-10 border-b border-ink pb-4">
-        <div>
-          <p class="overline text-ink-mute">Continuer la lecture</p>
-          <h2 class="font-display text-3xl font-medium text-ink mt-2 tracking-tight" style="font-variation-settings:'SOFT' 50,'opsz' 72;">Dans la gazette</h2>
-        </div>
-        <a href="/actualites" class="hidden sm:inline link-underline text-sm font-medium text-ink">Voir tout →</a>
-      </header>
-
-      {{ collection:articles sort="date:desc" limit="3" filter="slug:not:{{ slug }}" as="others" }}
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
-          {{ others }}
-            <article>
-              <a href="{{ url }}" class="group block">
-                {{ if cover }}
-                  <img src="{{ cover }}" alt="{{ title }}" class="w-full aspect-[16/10] object-cover bg-linen mb-4">
-                {{ elseif cover_image }}
-                  {{ cover_image }}
-                    <img src="{{ glide:url width="500" height="313" fit="crop" }}" alt="{{ title }}" class="w-full aspect-[16/10] object-cover mb-4">
-                  {{ /cover_image }}
-                {{ /if }}
-                <p class="dateline mb-2">
-                  <time>{{ date format="d F Y" }}</time>
-                  {{ if category }}<span class="opacity-40 mx-2">·</span><span class="text-rust">{{ category }}</span>{{ /if }}
-                </p>
-                <h3 class="font-display text-xl font-medium text-ink leading-snug tracking-tight group-hover:text-forest transition-colors" style="font-variation-settings:'SOFT' 50,'opsz' 48;">
-                  {{ title }}
-                </h3>
-              </a>
-            </article>
-          {{ /others }}
-        </div>
-      {{ /collection:articles }}
-    </div>
-  </section>
-
 </main>

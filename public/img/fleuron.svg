@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 40" role="img" aria-label="ornement">
+  <g fill="#7a6a4e">
+    <path d="M60 8 C 58 14 62 14 60 20 C 62 26 58 26 60 32 C 62 26 58 26 60 20 C 58 14 62 14 60 8 Z"/>
+    <circle cx="60" cy="20" r="2"/>
+    <path d="M40 20 Q 50 18 55 20 Q 50 22 40 20 Z"/>
+    <path d="M80 20 Q 70 18 65 20 Q 70 22 80 20 Z"/>
+    <circle cx="38" cy="20" r="1.2"/>
+    <circle cx="82" cy="20" r="1.2"/>
+    <path d="M25 20 L 33 20" stroke="#7a6a4e" stroke-width="0.6" fill="none"/>
+    <path d="M87 20 L 95 20" stroke="#7a6a4e" stroke-width="0.6" fill="none"/>
+  </g>
+</svg>

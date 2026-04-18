@@ -1,107 +1,149 @@
-{{# Editorial header — thin ribbon + serif wordmark + typographic nav #}}
-<div class="bg-ink text-linen/90">
-  <div class="max-w-7xl mx-auto px-6 lg:px-10 py-1.5 flex flex-wrap items-center justify-between text-[11px] tracking-[0.15em] uppercase font-medium">
-    <div class="flex items-center gap-3">
-      <span>Sundgau · Haut-Rhin · 68130</span>
-      <span class="opacity-40">·</span>
-      <span class="headline-italic normal-case tracking-normal text-linen/80">Willkomme z'Jettinge</span>
-    </div>
-    <div class="hidden md:flex items-center gap-4">
-      <span>{{ now format="l d F Y" }}</span>
-      <span class="opacity-40">·</span>
-      <span>{{ site_settings:population ?? '2 163' }} habitants</span>
-    </div>
+{{# ════════════════════════════════════════════════════════════════
+    L'Almanach de Jettingen — Header
+    Ephemeris ribbon + printed masthead + broadsheet navigation
+    ════════════════════════════════════════════════════════════════ #}}
+
+{{# ── Ephemeris ribbon (Ink, typewriter) ────────────────────────── #}}
+<div class="bg-ink text-paper-warm">
+  <div class="max-w-[1400px] mx-auto px-5 lg:px-10 py-2 flex flex-wrap items-center gap-x-5 gap-y-1 alm-running">
+    <span id="eph-date" class="whitespace-nowrap">&nbsp;</span>
+    <span class="opacity-30">·</span>
+    <span id="eph-saint" class="whitespace-nowrap text-rubric-soft">&nbsp;</span>
+    <span class="opacity-30">·</span>
+    <span id="eph-sun" class="whitespace-nowrap">&nbsp;</span>
+    <span class="opacity-30">·</span>
+    <span id="eph-moon" class="whitespace-nowrap">&nbsp;</span>
+    <span class="ml-auto whitespace-nowrap opacity-70">MMXXVI · Folio Un · N°{{ now format="z" }}</span>
   </div>
 </div>
 
-<header class="sticky top-0 z-50 bg-linen/95 backdrop-blur border-b border-stone">
-  <div class="max-w-7xl mx-auto px-6 lg:px-10">
-    <div class="flex items-center justify-between h-20">
+{{# ── Masthead (Bodoni Moda, colossal) ──────────────────────────── #}}
+<div class="border-b border-ink">
+  <div class="border-b-[3px] border-t border-ink h-[10px]"></div>
 
-      {{# Wordmark #}}
-      <a href="/" class="flex items-center gap-4 group">
-        <img src="/img/sundgau-crest.svg" alt="" class="w-9 h-11" aria-hidden="true">
-        <div class="leading-tight">
-          <span class="block font-display text-[1.9rem] font-medium text-ink tracking-tight" style="font-variation-settings:'SOFT' 40,'opsz' 96;">Jettingen</span>
-          <span class="overline text-ink-mute">Commune du Sundgau</span>
-        </div>
-      </a>
+  <div class="max-w-[1400px] mx-auto px-5 lg:px-10 pt-7 pb-5">
 
-      {{# Desktop navigation #}}
-      <nav class="hidden lg:flex items-center gap-8" aria-label="Navigation principale">
-        {{ nav:main_nav }}
-          <a
-            href="{{ url }}"
-            class="relative text-[0.95rem] font-medium transition-colors duration-200 {{ if is_current || is_parent }}text-ink{{ else }}text-ink-soft hover:text-ink{{ /if }}"
-          >
-            {{ title }}
-            {{ if is_current || is_parent }}
-              <span class="absolute -bottom-2 left-0 right-0 h-[2px] bg-rust"></span>
-            {{ /if }}
-          </a>
-        {{ /nav:main_nav }}
-      </nav>
-
-      {{# Right actions #}}
-      <div class="flex items-center gap-1">
-        <button
-          type="button"
-          class="p-2 text-ink-soft hover:text-ink transition-colors"
-          aria-label="Rechercher"
-        >
-          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/>
-          </svg>
-        </button>
-        <button
-          type="button"
-          class="lg:hidden p-2 text-ink-soft hover:text-ink transition-colors"
-          id="mobile-menu-toggle"
-          aria-label="Ouvrir le menu"
-          aria-expanded="false"
-          aria-controls="mobile-menu"
-        >
-          <svg id="menu-icon-open" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 7h16M4 12h16M4 17h16"/>
-          </svg>
-          <svg id="menu-icon-close" class="hidden" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M6 6l12 12M6 18L18 6"/>
-          </svg>
-        </button>
+    {{# Dateline strip - left/right -------------------------- #}}
+    <div class="grid grid-cols-3 items-end alm-meta mb-4">
+      <div class="text-left">
+        <span class="alm-sc">Année</span>
+        <span class="alm-rubric ml-2">MMXXVI</span>
+        <span class="ml-2 opacity-70">— N°4</span>
+      </div>
+      <div class="text-center alm-sc text-ink-mute">
+        Almanach &amp; Gazette de la Commune
+      </div>
+      <div class="text-right">
+        <span class="opacity-70">Dépôt légal</span>
+        <span class="ml-2 alm-rubric">ISSN 2745-3910</span>
       </div>
     </div>
+
+    {{# The Masthead Word ----------------------------------- #}}
+    <a href="/" class="block text-center group" aria-label="Retour à l'accueil">
+      <h1 class="alm-masthead text-ink leading-[0.78] tracking-[-0.05em] text-[clamp(4rem,15vw,14rem)] group-hover:text-rubric transition-colors duration-500">
+        Jettingen
+      </h1>
+    </a>
+
+    {{# Sub-dateline with Alsatian bilingual touch ----------- #}}
+    <div class="text-center alm-display-italic text-ink-soft text-base lg:text-lg mt-3 tracking-wide">
+      <em>S&rsquo;Rothüs im Sundgau</em>
+      <span class="mx-3 text-ink-faint">—</span>
+      Mairie de la commune de Jettingen
+      <span class="mx-3 text-ink-faint">—</span>
+      <span class="alm-meta">68130 · Haut-Rhin</span>
+    </div>
+
   </div>
 
-  {{# Mobile menu #}}
-  <div id="mobile-menu" class="hidden lg:hidden border-t border-stone bg-linen">
-    <nav class="max-w-7xl mx-auto px-6 py-4" aria-label="Navigation mobile">
-      {{ nav:main_nav }}
-        <a
-          href="{{ url }}"
-          class="flex items-center justify-between py-3 border-b border-stone/60 text-[0.95rem] {{ if is_current || is_parent }}text-ink font-semibold{{ else }}text-ink-soft hover:text-ink{{ /if }}"
-        >
-          <span>{{ title }}</span>
-          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
-        </a>
-      {{ /nav:main_nav }}
+  {{# ── Navigation (broadsheet columns, small caps) ─────────────── #}}
+  <div class="border-t border-ink">
+    <nav class="max-w-[1400px] mx-auto" aria-label="Navigation principale">
+      <ul class="grid grid-cols-2 md:grid-cols-5 text-center border-l border-r border-ink divide-y md:divide-y-0 md:divide-x divide-ink">
+        {{ nav:main_nav }}
+          <li>
+            <a
+              href="{{ url }}"
+              class="block py-4 px-3 alm-sc text-ink transition-colors duration-200 relative
+                {{ if is_current || is_parent }}bg-rubric text-paper-warm{{ else }}hover:bg-paper-deep{{ /if }}"
+            >
+              <span class="block">{{ title }}</span>
+              {{ if is_current || is_parent }}
+                <span class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1 text-paper-warm text-[10px] alm-rubric">▼</span>
+              {{ /if }}
+            </a>
+          </li>
+        {{ /nav:main_nav }}
+      </ul>
     </nav>
   </div>
-</header>
+</div>
 
+{{# ── Dynamic ephemeris script ─────────────────────────────────── #}}
 <script>
   (function() {
-    const toggle = document.getElementById('mobile-menu-toggle');
-    const menu = document.getElementById('mobile-menu');
-    const open = document.getElementById('menu-icon-open');
-    const close = document.getElementById('menu-icon-close');
-    if (!toggle || !menu) return;
-    toggle.addEventListener('click', function() {
-      const isHidden = menu.classList.contains('hidden');
-      menu.classList.toggle('hidden');
-      open.classList.toggle('hidden', isHidden);
-      close.classList.toggle('hidden', !isHidden);
-      toggle.setAttribute('aria-expanded', isHidden);
-      toggle.setAttribute('aria-label', isHidden ? 'Fermer le menu' : 'Ouvrir le menu');
-    });
+    const MONTHS_FR = ["janv.", "févr.", "mars", "avril", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
+    const WEEKDAYS_FR = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
+
+    function toRoman(num) {
+      const table = [["M",1000],["CM",900],["D",500],["CD",400],["C",100],["XC",90],["L",50],["XL",40],["X",10],["IX",9],["V",5],["IV",4],["I",1]];
+      let s = ""; for (const [sym,val] of table) { while (num >= val) { s += sym; num -= val; } } return s;
+    }
+
+    // Saints catholiques — calendrier officiel français (31 jours par mois, nombres du mois)
+    const SAINTS = {
+      1:["Jour de l'an","Basile","Geneviève","Odilon","Édouard","Mélaine","Raymond","Lucien","Alix","Guillaume","Paulin","Tatiana","Yvette","Nina","Rémi","Marcel","Roseline","Prisca","Marius","Sébastien","Agnès","Vincent","Barnard","Fr. de Sales","Conv. de S. Paul","Paule","Angèle","Thomas d'A.","Gildas","Martine","Marcelle"],
+      2:["Ella","Prés. du Seigneur","Blaise","Véronique","Agathe","Gaston","Eugénie","Jacqueline","Apolline","Arnaud","ND de Lourdes","Félix","Béatrice","Valentin","Claude","Julienne","Alexis","Bernadette","Gabin","Aimée","Pierre-Damien","Isabelle","Lazare","Modeste","Roméo","Nestor","Honorine","Romain","Auguste"],
+      3:["Aubin","Charles le Bon","Guénolé","Casimir","Olive","Colette","Félicité","Jean de Dieu","Françoise","Vivien","Rosine","Justine","Rodrigue","Mathilde","Louise","Bénédicte","Patrice","Cyrille","Joseph","Herbert","Clémence","Léa","Victorien","Cath. de Suède","Annonciation","Larissa","Habib","Gontran","Gwladys","Amédée","Benjamin"],
+      4:["Hugues","Sandrine","Richard","Isidore","Irène","Marcellin","J.-B. de la Salle","Julie","Gautier","Fulbert","Stanislas","Jules","Ida","Maxime","Paterne","Benoît-Joseph","Anicet","Parfait","Emma","Odette","Anselme","Alexandre","Georges","Fidèle","Marc","Alida","Zita","Valérie","Cath. de Sienne","Robert"],
+      5:["Jérémie","Boris","Phil. & Jacq.","Sylvain","Judith","Prudence","Gisèle","Victoire 1945","Pacôme","Solange","Estelle","Achille","Rolande","Matthias","Denise","Honoré","Pascal","Éric","Yves","Bernardin","Constantin","Émile","Didier","Donatien","Sophie","Bérenger","Augustin","Germain","Aymar","Ferdinand","Visitation"],
+      6:["Justin","Blandine","Kévin","Clotilde","Igor","Norbert","Gilbert","Médard","Diane","Landry","Barnabé","Guy","Ant. de Padoue","Élisée","Germaine","J.-Fr. Régis","Hervé","Léonce","Romuald","Silvère","Rodolphe","Alban","Audrey","Jean-Baptiste","Prosper","Anthelme","Fernand","Irénée","Pierre & Paul","Martial"],
+      7:["Thierry","Martinien","Thomas","Florent","Antoine","Mariette","Raoul","Thibaut","Amandine","Ulrich","Benoît","Olivier","Henri","Fête nationale","Donald","ND du Mt-Carmel","Charlotte","Frédéric","Arsène","Marina","Victor","M.-Madeleine","Brigitte","Christine","Jacques","Anne & Joach.","Nathalie","Samson","Marthe","Juliette","Ignace de L."],
+      8:["Alphonse","Julien-Eym.","Lydie","J.-M. Vianney","Abel","Transfiguration","Gaétan","Dominique","Amour","Laurent","Claire","Clarisse","Hippolyte","Évrard","Assomption","Armel","Hyacinthe","Hélène","Jean-Eudes","Bernard","Christophe","Fabrice","Rose de Lima","Barthélemy","Louis","Natacha","Monique","Augustin","Sabine","Fiacre","Aristide"],
+      9:["Gilles","Ingrid","Grégoire","Rosalie","Raïssa","Bertrand","Reine","Nativité N.-D.","Alain","Inès","Adelphe","Apollinaire","Aimé","Croix glorieuse","Roland","Édith","Renaud","Nadège","Émilie","Davy","Matthieu","Maurice","Constant","Thècle","Hermann","Côme & Dam.","Vinc. de Paul","Venceslas","Michel","Jérôme"],
+      10:["Thérèse de l'E.J.","Léger","Gérard","Fr. d'Assise","Fleur","Bruno","Serge","Pélagie","Denis","Ghislain","Firmin","Wilfried","Géraud","Juste","Thérèse d'Avila","Edwige","Baudouin","Luc","René","Adeline","Céline","Élodie","Jean de Cap.","Florentin","Crépin","Dimitri","Émeline","Simon & Jude","Narcisse","Bienvenue","Quentin"],
+      11:["Toussaint","Défunts","Hubert","Charles Borr.","Sylvie","Bertille","Carine","Geoffroy","Théodore","Léon","Armistice · Martin","Christian","Brice","Sidoine","Albert","Marguerite","Élisabeth","Aude","Tanguy","Edmond","Prés. de Marie","Cécile","Clément","Flora","Cath. Lab.","Delphine","Séverin","Jacq. de la M.","Saturnin","André"],
+      12:["Florence","Viviane","Xavier","Barbara","Gérald","Nicolas","Ambroise","Imm. Concept.","Pierre Fourier","Romaric","Daniel","Jeanne-Fr. de Ch.","Lucie","Odile","Ninon","Alice","Gaël","Gatien","Urbain","Théophile","Pierre Canis.","Fr.-Xavière","Armand","Adèle","Noël","Étienne","Jean Apôtre","Sts Innocents","David","Roger","Sylvestre"]
+    };
+
+    // Approximate sun times for Jettingen (47°32'N, 7°18'E) — 1st/15th of each month
+    const SUN = {
+      1:[["08.10","16.55"],["07.55","17.20"]], 2:[["07.45","17.40"],["07.25","18.10"]],
+      3:[["07.00","18.40"],["06.35","19.10"]], 4:[["06.50","20.15"],["06.22","20.40"]],
+      5:[["05.58","21.02"],["05.35","21.25"]], 6:[["05.22","21.40"],["05.22","21.52"]],
+      7:[["05.28","21.52"],["05.45","21.38"]], 8:[["06.05","21.15"],["06.30","20.45"]],
+      9:[["07.00","20.05"],["07.22","19.25"]], 10:[["07.45","18.45"],["08.10","18.10"]],
+      11:[["07.40","17.00"],["08.00","16.40"]], 12:[["08.12","16.28"],["08.22","16.30"]]
+    };
+
+    function moonPhase(date) {
+      const jd = 2440587.5 + date.getTime() / 86400000;
+      let phase = ((jd - 2451550.1) / 29.530588853) % 1;
+      if (phase < 0) phase += 1;
+      if (phase < 0.03 || phase > 0.97) return { glyph:"●", name:"Nouvelle lune" };
+      if (phase < 0.22) return { glyph:"☽", name:"Croissant crois." };
+      if (phase < 0.28) return { glyph:"◐", name:"Premier quartier" };
+      if (phase < 0.47) return { glyph:"◔", name:"Gibbeuse crois." };
+      if (phase < 0.53) return { glyph:"○", name:"Pleine lune" };
+      if (phase < 0.72) return { glyph:"◕", name:"Gibbeuse décr." };
+      if (phase < 0.78) return { glyph:"◑", name:"Dernier quartier" };
+      return { glyph:"☾", name:"Croissant décr." };
+    }
+
+    const now = new Date();
+    const d = now.getDate();
+    const m = now.getMonth() + 1;
+    const y = now.getFullYear();
+    const wd = WEEKDAYS_FR[now.getDay()];
+
+    const setText = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
+
+    setText("eph-date", `${wd} ${toRoman(d)} ${MONTHS_FR[m-1]} ${y}`);
+    setText("eph-saint", `S. ${(SAINTS[m]||[])[d-1] || "—"}`);
+    const sunPair = (SUN[m] || [["—","—"]])[d < 15 ? 0 : 1];
+    setText("eph-sun", `☉ ${sunPair[0]} → ${sunPair[1]}`);
+    const ph = moonPhase(now);
+    setText("eph-moon", `${ph.glyph} ${ph.name}`);
   })();
 </script>
