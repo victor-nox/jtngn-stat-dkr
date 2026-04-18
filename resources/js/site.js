@@ -42,8 +42,8 @@ document.addEventListener('DOMContentLoaded', function() {
   // Back to Top Button
   // ========================================
   var backToTop = document.createElement('button');
-  backToTop.innerHTML = '<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
-  backToTop.className = 'fixed bottom-6 right-6 z-40 w-11 h-11 bg-ink text-linen flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 hover:bg-forest';
+  backToTop.innerHTML = '<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+  backToTop.className = 'fixed bottom-6 right-6 z-40 w-11 h-11 bg-ink text-paper-warm border border-ink flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 hover:bg-rubric';
   backToTop.setAttribute('aria-label', 'Retour en haut');
   document.body.appendChild(backToTop);
 

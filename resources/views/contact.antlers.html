@@ -1,146 +1,149 @@
-<main id="main" role="main">
+<main id="main" role="main" class="max-w-[1400px] mx-auto px-5 lg:px-10">
 
   {{ partial:partials/breadcrumb }}
 
-  {{# Page header #}}
-  <header class="max-w-7xl mx-auto px-6 lg:px-10 pt-10 pb-16 border-b border-ink">
-    <p class="overline text-ink-mute mb-4">Nous écrire</p>
-    <h1 class="display-lg text-ink">Contact</h1>
-    <p class="mt-6 text-lg text-ink-soft max-w-2xl">
-      Question, suggestion, demande administrative ou simple bonjour — la mairie vous répond aux heures d'ouverture, par téléphone, par courriel, ou via le formulaire ci-dessous.
-    </p>
+  <header class="pt-8 pb-10 border-b-[3px] border-ink">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-end">
+      <div class="md:col-span-8">
+        <p class="alm-sc text-rubric mb-3">Folio VI · Correspondance</p>
+        <h1 class="alm-masthead text-ink text-[clamp(3rem,10vw,8rem)] leading-[0.82] tracking-[-0.04em]">
+          Schriiwe
+          <span class="alm-display-italic text-ink-soft text-4xl ml-4">— nous écrire</span>
+        </h1>
+        <p class="alm-display-italic text-ink-soft text-xl mt-3 max-w-2xl">
+          Question, suggestion, demande administrative, ou simple bonjour&#8239;: la mairie vous répond aux heures d&rsquo;ouverture. Le courrier est relevé quotidiennement.
+        </p>
+      </div>
+      <div class="md:col-span-4 md:text-right">
+        <img src="/img/almanach-ornament.svg" alt="" class="w-20 h-20 ml-auto opacity-70" aria-hidden="true">
+      </div>
+    </div>
   </header>
 
-  <div class="max-w-7xl mx-auto px-6 lg:px-10 py-16">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-14">
+  <div class="grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-10 lg:gap-14 py-10">
 
-      {{# Form #}}
-      <div class="lg:col-span-7">
-        <p class="overline text-ink-mute mb-4">Formulaire</p>
-        <h2 class="font-display text-3xl font-medium text-ink mb-8 tracking-tight" style="font-variation-settings:'SOFT' 50,'opsz' 72;">Votre message</h2>
+    {{# ─── Form column ─── #}}
+    <section>
+      <p class="alm-sc text-rubric mb-3">Formulaire · Article XII</p>
+      <h2 class="alm-display text-4xl text-ink leading-none mb-6">
+        Votre <em class="alm-display-italic text-rubric">dépêche</em>
+      </h2>
 
-        {{ form:create in="contact" }}
+      {{ form:create in="contact" }}
 
-          {{ if success }}
-            <div class="border-l-4 border-forest bg-paper p-5 mb-8">
-              <p class="headline-serif text-forest text-lg">Merci ! Votre message a bien été transmis à la mairie.</p>
+        {{ if success }}
+          <div class="border-l-4 border-forest bg-frame p-5 mb-8">
+            <p class="alm-sc text-forest mb-1">Message reçu</p>
+            <p class="alm-display-italic text-lg text-ink">Merci&#8239;! Votre dépêche a bien été transmise à la mairie.</p>
+          </div>
+        {{ /if }}
+
+        {{ if errors }}
+          <div class="border-l-4 border-rubric bg-rubric-soft/40 p-5 mb-8">
+            <p class="alm-sc text-rubric mb-2">Quelques précisions nécessaires</p>
+            <ul class="alm-meta text-ink space-y-1">
+              {{ errors }}{{ messages }}<li>— {{ message }}</li>{{ /messages }}{{ /errors }}
+            </ul>
+          </div>
+        {{ /if }}
+
+        <div class="space-y-8">
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div class="relative">
+              <label for="name" class="alm-sc text-ink-mute block mb-2">Article I · Nom complet *</label>
+              <input type="text" id="name" name="name" required value="{{ old:name }}"
+                placeholder="Prénom &amp; nom"
+                class="w-full border-b-2 border-ink bg-transparent px-0 py-2 alm-display-italic text-xl text-ink focus:outline-none focus:border-rubric placeholder:text-ink-mute/50">
             </div>
-          {{ /if }}
-
-          {{ if errors }}
-            <div class="border-l-4 border-rust bg-error-soft p-5 mb-8">
-              <p class="overline text-rust mb-2">Vérifiez les champs suivants</p>
-              <ul class="text-ink text-sm space-y-1">
-                {{ errors }}
-                  {{ messages }}<li>— {{ message }}</li>{{ /messages }}
-                {{ /errors }}
-              </ul>
-            </div>
-          {{ /if }}
-
-          <div class="space-y-8">
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <div>
-                <label for="name" class="overline text-ink-mute block mb-2">Nom complet *</label>
-                <input type="text" id="name" name="name" required value="{{ old:name }}"
-                       class="w-full border-b border-ink bg-transparent px-0 py-2 text-lg font-headline text-ink focus:outline-none focus:border-b-2 focus:border-forest placeholder:text-ink-mute/60"
-                       placeholder="Prénom et nom">
-              </div>
-              <div>
-                <label for="email" class="overline text-ink-mute block mb-2">Email *</label>
-                <input type="email" id="email" name="email" required value="{{ old:email }}"
-                       class="w-full border-b border-ink bg-transparent px-0 py-2 text-lg font-headline text-ink focus:outline-none focus:border-b-2 focus:border-forest placeholder:text-ink-mute/60"
-                       placeholder="vous@email.fr">
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <div>
-                <label for="phone" class="overline text-ink-mute block mb-2">Téléphone</label>
-                <input type="tel" id="phone" name="phone" value="{{ old:phone }}"
-                       class="w-full border-b border-ink bg-transparent px-0 py-2 text-lg font-headline text-ink focus:outline-none focus:border-b-2 focus:border-forest placeholder:text-ink-mute/60"
-                       placeholder="06 00 00 00 00">
-              </div>
-              <div>
-                <label for="subject" class="overline text-ink-mute block mb-2">Sujet *</label>
-                <input type="text" id="subject" name="subject" required value="{{ old:subject }}"
-                       class="w-full border-b border-ink bg-transparent px-0 py-2 text-lg font-headline text-ink focus:outline-none focus:border-b-2 focus:border-forest placeholder:text-ink-mute/60"
-                       placeholder="Objet de votre message">
-              </div>
-            </div>
-
             <div>
-              <label for="message" class="overline text-ink-mute block mb-2">Message *</label>
-              <textarea id="message" name="message" rows="6" required
-                        class="w-full border border-stone bg-paper px-4 py-3 text-ink leading-relaxed focus:outline-none focus:border-forest resize-vertical placeholder:text-ink-mute/60"
-                        placeholder="Écrivez ici…">{{ old:message }}</textarea>
+              <label for="email" class="alm-sc text-ink-mute block mb-2">Article II · Courriel *</label>
+              <input type="email" id="email" name="email" required value="{{ old:email }}"
+                placeholder="vous@email.fr"
+                class="w-full border-b-2 border-ink bg-transparent px-0 py-2 alm-display-italic text-xl text-ink focus:outline-none focus:border-rubric placeholder:text-ink-mute/50">
             </div>
-
-            <label class="flex items-start gap-3 cursor-pointer">
-              <input type="checkbox" id="rgpd_consent" name="rgpd_consent" required
-                     class="mt-1.5 h-4 w-4 border border-ink accent-forest">
-              <span class="text-sm text-ink-soft leading-relaxed">
-                J'accepte que mes données personnelles soient traitées par la mairie de Jettingen dans le cadre de cette demande. Elles ne seront pas transmises à des tiers et seront conservées 12 mois maximum. *
-              </span>
-            </label>
-
-            <div>
-              <button type="submit" class="btn-ink">
-                Envoyer le message
-                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-              </button>
-            </div>
-
           </div>
 
-        {{ /form:create }}
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <label for="phone" class="alm-sc text-ink-mute block mb-2">Article III · Téléphone</label>
+              <input type="tel" id="phone" name="phone" value="{{ old:phone }}"
+                placeholder="06 00 00 00 00"
+                class="w-full border-b-2 border-ink bg-transparent px-0 py-2 alm-display-italic text-xl text-ink focus:outline-none focus:border-rubric placeholder:text-ink-mute/50">
+            </div>
+            <div>
+              <label for="subject" class="alm-sc text-ink-mute block mb-2">Article IV · Objet *</label>
+              <input type="text" id="subject" name="subject" required value="{{ old:subject }}"
+                placeholder="Objet de votre message"
+                class="w-full border-b-2 border-ink bg-transparent px-0 py-2 alm-display-italic text-xl text-ink focus:outline-none focus:border-rubric placeholder:text-ink-mute/50">
+            </div>
+          </div>
+
+          <div>
+            <label for="message" class="alm-sc text-ink-mute block mb-2">Article V · Message *</label>
+            <textarea id="message" name="message" rows="8" required
+              placeholder="Écrivez ici, à la manière d&rsquo;une lettre&#8239;: soyez clair, précis, et n&rsquo;oubliez pas de signer."
+              class="w-full border border-ink bg-paper-warm px-4 py-3 text-ink leading-relaxed focus:outline-none focus:border-rubric resize-vertical placeholder:text-ink-mute/60">{{ old:message }}</textarea>
+          </div>
+
+          <label class="flex items-start gap-3 cursor-pointer alm-byline italic">
+            <input type="checkbox" id="rgpd_consent" name="rgpd_consent" required
+              class="mt-1.5 h-4 w-4 border border-ink accent-rubric">
+            <span>
+              Article VI · Par la présente, j&rsquo;accepte que mes données personnelles soient traitées par la mairie de Jettingen dans le cadre de cette demande. Non transmises à des tiers&#8239;; conservées douze mois au plus. *
+            </span>
+          </label>
+
+          <div class="pt-3 border-t-[3px] border-ink flex items-center gap-5 flex-wrap">
+            <button type="submit" class="btn btn-rubric">Envoyer la dépêche</button>
+            <span class="alm-byline italic text-ink-mute">Délai de réponse usuel&#8239;: 2 à 5 jours ouvrés.</span>
+          </div>
+        </div>
+      {{ /form:create }}
+    </section>
+
+    {{# ─── Direct coordinates ─── #}}
+    <aside class="lg:border-l lg:border-ink-mute lg:pl-8 space-y-10">
+
+      <div>
+        <p class="alm-sc text-rubric mb-3">Par la poste</p>
+        <address class="not-italic alm-display-italic text-xl text-ink leading-snug">
+          {{ if {site_settings:address} }}{{ site_settings:address | nl2br }}{{ else }}Mairie de Jettingen<br>1, rue de la Mairie<br>68130 Jettingen{{ /if }}
+        </address>
       </div>
 
-      {{# Sidebar — typographic contact info #}}
-      <aside class="lg:col-span-5 lg:pl-10 lg:border-l lg:border-stone space-y-10">
+      <div>
+        <p class="alm-sc text-rubric mb-3">Par téléphone</p>
+        {{ phone = {site_settings:phone} ?? '03 89 40 60 20' }}
+        <a href="tel:{{ phone | replace:' ':'' }}" class="alm-display tnum text-4xl text-ink link-grow">{{ phone }}</a>
+      </div>
 
-        <div>
-          <p class="overline text-ink-mute mb-4">Mairie de Jettingen</p>
-          <address class="not-italic text-ink-soft leading-relaxed text-lg">
-            {{ if {site_settings:address} }}{{ site_settings:address | nl2br }}{{ else }}1, rue de la Mairie<br>68130 Jettingen{{ /if }}
-          </address>
-        </div>
+      <div>
+        <p class="alm-sc text-rubric mb-3">Par courriel</p>
+        {{ email = {site_settings:email} ?? 'mairie@jettingen.fr' }}
+        <a href="mailto:{{ email }}" class="alm-display-italic text-2xl text-ink link-grow break-all">{{ email }}</a>
+      </div>
 
-        <div class="border-t border-stone pt-8">
-          <p class="overline text-ink-mute mb-4">Téléphone</p>
-          {{ phone = {site_settings:phone} ?? '03 89 40 60 20' }}
-          <a href="tel:{{ phone | replace:' ':'' }}" class="font-display text-3xl text-ink link-underline" style="font-variation-settings:'SOFT' 40,'opsz' 96;">{{ phone }}</a>
-        </div>
+      <hr class="rule-double-clean">
 
-        <div class="border-t border-stone pt-8">
-          <p class="overline text-ink-mute mb-4">Email</p>
-          {{ email = {site_settings:email} ?? 'mairie@jettingen.fr' }}
-          <a href="mailto:{{ email }}" class="font-display text-2xl text-ink link-underline break-all" style="font-variation-settings:'SOFT' 40,'opsz' 72;">{{ email }}</a>
-        </div>
+      <div>
+        <p class="alm-sc text-rubric mb-3">Heures d&rsquo;ouverture</p>
+        <dl class="alm-meta divide-y divide-ink-mute text-ink">
+          <div class="py-2 grid grid-cols-[5rem_1fr] items-baseline"><dt class="alm-display-italic text-lg">Lundi</dt><dd class="tnum text-right">14.00 → 17.00</dd></div>
+          <div class="py-2 grid grid-cols-[5rem_1fr] items-baseline"><dt class="alm-display-italic text-lg">Mardi</dt><dd class="tnum text-right">09.00 → 12.00</dd></div>
+          <div class="py-2 grid grid-cols-[5rem_1fr] items-baseline text-ink-mute"><dt class="alm-display-italic text-lg italic">Mercredi</dt><dd class="italic text-right">fermée</dd></div>
+          <div class="py-2 grid grid-cols-[5rem_1fr] items-baseline"><dt class="alm-display-italic text-lg">Jeudi</dt><dd class="tnum text-right">09.00 → 12.00</dd></div>
+          <div class="py-2 grid grid-cols-[5rem_1fr] items-baseline"><dt class="alm-display-italic text-lg">Vendredi</dt><dd class="tnum text-right">17.00 → 19.00</dd></div>
+        </dl>
+      </div>
 
-        <div class="border-t border-stone pt-8">
-          <p class="overline text-ink-mute mb-4">Horaires</p>
-          <dl class="divide-y divide-stone text-[0.95rem]">
-            <div class="flex justify-between py-2.5"><dt class="text-ink-soft">Lundi</dt><dd class="text-ink">14h – 17h</dd></div>
-            <div class="flex justify-between py-2.5"><dt class="text-ink-soft">Mardi</dt><dd class="text-ink">9h – 12h</dd></div>
-            <div class="flex justify-between py-2.5 text-ink-mute"><dt>Mercredi</dt><dd class="italic">fermée</dd></div>
-            <div class="flex justify-between py-2.5"><dt class="text-ink-soft">Jeudi</dt><dd class="text-ink">9h – 12h</dd></div>
-            <div class="flex justify-between py-2.5"><dt class="text-ink-soft">Vendredi</dt><dd class="text-ink">17h – 19h</dd></div>
-          </dl>
-        </div>
-
-        <div class="border-t border-stone pt-8">
-          <p class="overline text-ink-mute mb-4">Situer le village</p>
-          <div class="aspect-[4/3] bg-paper border border-stone flex items-center justify-center overflow-hidden">
-            <img src="/img/sundgau-landscape.svg" alt="Paysage du Sundgau" class="w-full h-full object-cover opacity-90">
-          </div>
-          <p class="text-xs text-ink-mute mt-3">Jettingen · Sundgau · 47° 32′ N, 7° 18′ E</p>
-        </div>
-
-      </aside>
-
-    </div>
+      <div class="frame-bracket">
+        <p class="alm-sc text-rubric text-center mb-3">Situer le village</p>
+        <img src="/img/sundgau-landscape.svg" alt="Paysage du Sundgau" class="w-full mb-2">
+        <p class="alm-meta text-center text-ink-mute">Jettingen · 47° 32′ N · 7° 18′ E</p>
+      </div>
+    </aside>
   </div>
 
+  <div class="fleuron"><span>⁂</span></div>
 </main>

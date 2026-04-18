@@ -1,203 +1,203 @@
-<main id="main" role="main">
+<main id="main" role="main" class="max-w-[1400px] mx-auto px-5 lg:px-10">
 
   {{ partial:partials/breadcrumb }}
 
-  {{# Page header #}}
-  <header class="max-w-7xl mx-auto px-6 lg:px-10 pt-10 pb-16 border-b border-ink">
-    <p class="overline text-ink-mute mb-4">Chapitre III</p>
-    <h1 class="display-lg text-ink">{{ title }}</h1>
-    {{ if subtitle }}
-      <p class="headline-italic text-rust text-2xl mt-6" style="font-variation-settings:'SOFT' 70,'opsz' 48;">{{ subtitle }}</p>
-    {{ /if }}
+  <header class="pt-8 pb-10 border-b-[3px] border-ink">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-end">
+      <div class="md:col-span-8">
+        <p class="alm-sc text-rubric mb-3">Folio V · Alltag</p>
+        <h1 class="alm-masthead text-ink text-[clamp(3rem,9vw,7rem)] leading-[0.82] tracking-[-0.04em]">
+          Vie quotidienne
+        </h1>
+        {{ if subtitle }}
+          <p class="alm-display-italic text-ink-soft text-2xl mt-3">{{ subtitle }}</p>
+        {{ /if }}
+      </div>
+      <div class="md:col-span-4 md:text-right alm-meta text-ink-mute space-y-1">
+        <div><span class="alm-sc">École</span> <span class="ml-2">RPI Jettingen</span></div>
+        <div><span class="alm-sc">Associations</span> <span class="ml-2">6 actives</span></div>
+        <div><span class="alm-sc">Bibliothèque</span> <span class="ml-2">3&nbsp;500 ouvrages</span></div>
+      </div>
+    </div>
   </header>
 
-  <div class="max-w-7xl mx-auto px-6 lg:px-10 py-16">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-14">
+  <div class="grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-10 lg:gap-14 py-10">
 
-      <div class="lg:col-span-8 space-y-16">
+    <div class="space-y-16">
 
-        {{# Intro with drop cap #}}
-        <section>
-          <div class="prose prose-lg max-w-none drop-cap">
-            {{ content }}
+      <article class="initial prose">
+        {{ content }}
+      </article>
+
+      {{# ─── Équipements inventory ─── #}}
+      <section>
+        <header class="flex items-end justify-between border-b-[3px] border-ink pb-3 mb-7">
+          <h2 class="alm-display text-3xl md:text-4xl text-ink leading-none">Équipements communaux</h2>
+          <span class="alm-sc text-ink-mute">Patrimoine public</span>
+        </header>
+        <dl class="grid grid-cols-1 md:grid-cols-2 gap-0 md:divide-x divide-ink-mute">
+          <div class="md:pr-8 py-2">
+            <dt class="alm-display-italic text-xl text-ink mb-1">Salle des fêtes</dt>
+            <dd class="alm-byline italic">Capacité 180 personnes. Réservation en mairie, conventions pour associations et particuliers.</dd>
           </div>
-        </section>
-
-        {{# Équipements — editorial inventory list #}}
-        <section>
-          <div class="flex items-end justify-between mb-6 pb-3 border-b border-ink">
-            <h2 class="font-display text-3xl font-medium text-ink tracking-tight" style="font-variation-settings:'SOFT' 50,'opsz' 72;">Équipements communaux</h2>
-            <span class="overline text-ink-mute">Patrimoine public</span>
+          <div class="md:pl-8 py-2">
+            <dt class="alm-display-italic text-xl text-ink mb-1">Aire de jeux</dt>
+            <dd class="alm-byline italic">Rue des Tilleuls, accessible librement, supervision parentale.</dd>
           </div>
-          <dl class="grid grid-cols-1 sm:grid-cols-2 gap-y-8 gap-x-10">
-            <div>
-              <dt class="font-headline text-lg font-medium text-ink mb-1">Salle des fêtes</dt>
-              <dd class="text-sm text-ink-soft leading-relaxed">Salle polyvalente pour événements communaux, fêtes et réunions. Capacité 180 personnes.</dd>
-            </div>
-            <div>
-              <dt class="font-headline text-lg font-medium text-ink mb-1">Aire de jeux</dt>
-              <dd class="text-sm text-ink-soft leading-relaxed">Espace de jeux pour les enfants, accessible librement, rue des Tilleuls.</dd>
-            </div>
-            <div>
-              <dt class="font-headline text-lg font-medium text-ink mb-1">Église Saint-Léger</dt>
-              <dd class="text-sm text-ink-soft leading-relaxed">Église paroissiale XVIIIᵉ siècle au cœur du village. Ouverte les jours de célébration.</dd>
-            </div>
-            <div>
-              <dt class="font-headline text-lg font-medium text-ink mb-1">Sentiers de randonnée</dt>
-              <dd class="text-sm text-ink-soft leading-relaxed">Chemins balisés à travers le Sundgau, la forêt domaniale et les collines du Jura alsacien.</dd>
-            </div>
-            <div>
-              <dt class="font-headline text-lg font-medium text-ink mb-1">Terrain de sport</dt>
-              <dd class="text-sm text-ink-soft leading-relaxed">Terrain stabilisé et vestiaires, utilisés par le club local et l'école.</dd>
-            </div>
-            <div>
-              <dt class="font-headline text-lg font-medium text-ink mb-1">Bibliothèque communale</dt>
-              <dd class="text-sm text-ink-soft leading-relaxed">Plus de 3 500 ouvrages. Ouverte le mercredi après-midi et le samedi matin.</dd>
-            </div>
-          </dl>
-        </section>
-
-        {{# Associations — editorial directory #}}
-        <section>
-          <div class="flex items-end justify-between mb-6 pb-3 border-b border-ink">
-            <h2 class="font-display text-3xl font-medium text-ink tracking-tight" style="font-variation-settings:'SOFT' 50,'opsz' 72;">Associations</h2>
-            <span class="overline text-ink-mute">Ouvertes aux habitants</span>
+          <div class="md:pr-8 py-2 md:border-t border-ink-mute md:pt-5">
+            <dt class="alm-display-italic text-xl text-ink mb-1">Église Saint-Léger</dt>
+            <dd class="alm-byline italic">XVIIIᵉ s. Nef restaurée. Ouverte les jours de célébration.</dd>
           </div>
-          <ul class="divide-y divide-stone">
-            <li class="py-4 grid grid-cols-12 gap-4 items-baseline">
-              <span class="col-span-1 font-display text-xl text-rust/70" style="font-variation-settings:'SOFT' 50,'opsz' 48;">①</span>
-              <div class="col-span-7">
-                <h3 class="font-headline text-lg font-medium text-ink">Club sportif de Jettingen</h3>
-                <p class="text-sm text-ink-soft">Football, gymnastique, marche nordique</p>
-              </div>
-              <span class="col-span-4 text-right text-sm text-ink-soft">Tous âges</span>
-            </li>
-            <li class="py-4 grid grid-cols-12 gap-4 items-baseline">
-              <span class="col-span-1 font-display text-xl text-rust/70" style="font-variation-settings:'SOFT' 50,'opsz' 48;">②</span>
-              <div class="col-span-7">
-                <h3 class="font-headline text-lg font-medium text-ink">Harmonie municipale</h3>
-                <p class="text-sm text-ink-soft">Ensemble musical du village depuis 1923</p>
-              </div>
-              <span class="col-span-4 text-right text-sm text-ink-soft">À partir de 8 ans</span>
-            </li>
-            <li class="py-4 grid grid-cols-12 gap-4 items-baseline">
-              <span class="col-span-1 font-display text-xl text-rust/70" style="font-variation-settings:'SOFT' 50,'opsz' 48;">③</span>
-              <div class="col-span-7">
-                <h3 class="font-headline text-lg font-medium text-ink">Amicale des sapeurs-pompiers</h3>
-                <p class="text-sm text-ink-soft">Corps volontaire, formation et prévention</p>
-              </div>
-              <span class="col-span-4 text-right text-sm text-ink-soft">Engagement citoyen</span>
-            </li>
-            <li class="py-4 grid grid-cols-12 gap-4 items-baseline">
-              <span class="col-span-1 font-display text-xl text-rust/70" style="font-variation-settings:'SOFT' 50,'opsz' 48;">④</span>
-              <div class="col-span-7">
-                <h3 class="font-headline text-lg font-medium text-ink">Club des aînés</h3>
-                <p class="text-sm text-ink-soft">Jeux, sorties et repas conviviaux</p>
-              </div>
-              <span class="col-span-4 text-right text-sm text-ink-soft">Seniors</span>
-            </li>
-            <li class="py-4 grid grid-cols-12 gap-4 items-baseline">
-              <span class="col-span-1 font-display text-xl text-rust/70" style="font-variation-settings:'SOFT' 50,'opsz' 48;">⑤</span>
-              <div class="col-span-7">
-                <h3 class="font-headline text-lg font-medium text-ink">Association des Fêtes et Manifestations</h3>
-                <p class="text-sm text-ink-soft">Organise la fête du village, le marché de Noël</p>
-              </div>
-              <span class="col-span-4 text-right text-sm text-ink-soft">Bénévoles bienvenus</span>
-            </li>
-            <li class="py-4 grid grid-cols-12 gap-4 items-baseline">
-              <span class="col-span-1 font-display text-xl text-rust/70" style="font-variation-settings:'SOFT' 50,'opsz' 48;">⑥</span>
-              <div class="col-span-7">
-                <h3 class="font-headline text-lg font-medium text-ink">Société de pêche du Sundgau</h3>
-                <p class="text-sm text-ink-soft">Gestion des étangs, école de pêche</p>
-              </div>
-              <span class="col-span-4 text-right text-sm text-ink-soft">Tous niveaux</span>
-            </li>
-          </ul>
-        </section>
-
-        {{# Calendrier des traditions #}}
-        <section>
-          <div class="flex items-end justify-between mb-6 pb-3 border-b border-ink">
-            <h2 class="font-display text-3xl font-medium text-ink tracking-tight" style="font-variation-settings:'SOFT' 50,'opsz' 72;">Calendrier des traditions</h2>
-            <span class="overline text-ink-mute">Fil de l'année</span>
+          <div class="md:pl-8 py-2 md:border-t border-ink-mute md:pt-5">
+            <dt class="alm-display-italic text-xl text-ink mb-1">Sentiers de randonnée</dt>
+            <dd class="alm-byline italic">Balisage GR/PR vers la forêt domaniale et le Jura alsacien.</dd>
           </div>
-          <ol class="grid grid-cols-1 md:grid-cols-2 gap-10">
-            <li>
-              <p class="overline text-rust mb-1.5">Printemps</p>
-              <h3 class="font-headline text-lg font-medium text-ink mb-1">Nettoyage du village</h3>
-              <p class="text-sm text-ink-soft leading-relaxed">Journée citoyenne — avril.</p>
-            </li>
-            <li>
-              <p class="overline text-rust mb-1.5">Printemps</p>
-              <h3 class="font-headline text-lg font-medium text-ink mb-1">Chasse aux œufs</h3>
-              <p class="text-sm text-ink-soft leading-relaxed">Pâques — animation pour les enfants dans le parc.</p>
-            </li>
-            <li>
-              <p class="overline text-rust mb-1.5">Été</p>
-              <h3 class="font-headline text-lg font-medium text-ink mb-1">Fête de la musique</h3>
-              <p class="text-sm text-ink-soft leading-relaxed">21 juin — scène ouverte place centrale.</p>
-            </li>
-            <li>
-              <p class="overline text-rust mb-1.5">Été</p>
-              <h3 class="font-headline text-lg font-medium text-ink mb-1">14 juillet &amp; fête du village</h3>
-              <p class="text-sm text-ink-soft leading-relaxed">Bal, feu d'artifice et tartes flambées.</p>
-            </li>
-            <li>
-              <p class="overline text-rust mb-1.5">Automne</p>
-              <h3 class="font-headline text-lg font-medium text-ink mb-1">Messti d'automne</h3>
-              <p class="text-sm text-ink-soft leading-relaxed">Fête patronale autour de la Saint-Léger.</p>
-            </li>
-            <li>
-              <p class="overline text-rust mb-1.5">Hiver</p>
-              <h3 class="font-headline text-lg font-medium text-ink mb-1">Marché de Noël</h3>
-              <p class="text-sm text-ink-soft leading-relaxed">2ᵉ week-end de décembre — artisans &amp; producteurs.</p>
-            </li>
-          </ol>
-        </section>
+          <div class="md:pr-8 py-2 md:border-t border-ink-mute md:pt-5">
+            <dt class="alm-display-italic text-xl text-ink mb-1">Terrain de sport</dt>
+            <dd class="alm-byline italic">Stabilisé, vestiaires. Club sportif local + école.</dd>
+          </div>
+          <div class="md:pl-8 py-2 md:border-t border-ink-mute md:pt-5">
+            <dt class="alm-display-italic text-xl text-ink mb-1">Bibliothèque communale</dt>
+            <dd class="alm-byline italic">3&nbsp;500 ouvrages. Mercredi après-midi, samedi matin.</dd>
+          </div>
+        </dl>
+      </section>
 
+      {{# ─── Associations directory ─── #}}
+      <section>
+        <header class="flex items-end justify-between border-b-[3px] border-ink pb-3 mb-7">
+          <h2 class="alm-display text-3xl md:text-4xl text-ink leading-none">Registre des associations</h2>
+          <span class="alm-sc text-ink-mute">6 inscrites · 2026</span>
+        </header>
+        <table class="w-full alm-meta text-ink border-collapse">
+          <thead>
+            <tr class="border-b-2 border-ink">
+              <th class="alm-sc text-left py-3 pr-4">N°</th>
+              <th class="alm-sc text-left py-3 pr-4">Association</th>
+              <th class="alm-sc text-left py-3 pr-4 hidden md:table-cell">Objet</th>
+              <th class="alm-sc text-right py-3">Ouvert à</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-b border-ink-mute">
+              <td class="py-3 pr-4 alm-rubric tnum">I</td>
+              <td class="py-3 pr-4 alm-display-italic text-lg text-ink">Club sportif de Jettingen</td>
+              <td class="py-3 pr-4 italic hidden md:table-cell">Football, gymnastique, marche nordique</td>
+              <td class="py-3 text-right">Tous âges</td>
+            </tr>
+            <tr class="border-b border-ink-mute">
+              <td class="py-3 pr-4 alm-rubric tnum">II</td>
+              <td class="py-3 pr-4 alm-display-italic text-lg text-ink">Harmonie municipale</td>
+              <td class="py-3 pr-4 italic hidden md:table-cell">Ensemble musical (fondée 1923)</td>
+              <td class="py-3 text-right">Dès 8 ans</td>
+            </tr>
+            <tr class="border-b border-ink-mute">
+              <td class="py-3 pr-4 alm-rubric tnum">III</td>
+              <td class="py-3 pr-4 alm-display-italic text-lg text-ink">Amicale des Pompiers</td>
+              <td class="py-3 pr-4 italic hidden md:table-cell">Corps volontaire, formation, prévention</td>
+              <td class="py-3 text-right">Engagement</td>
+            </tr>
+            <tr class="border-b border-ink-mute">
+              <td class="py-3 pr-4 alm-rubric tnum">IV</td>
+              <td class="py-3 pr-4 alm-display-italic text-lg text-ink">Club des Aînés</td>
+              <td class="py-3 pr-4 italic hidden md:table-cell">Jeux, sorties, repas</td>
+              <td class="py-3 text-right">Seniors</td>
+            </tr>
+            <tr class="border-b border-ink-mute">
+              <td class="py-3 pr-4 alm-rubric tnum">V</td>
+              <td class="py-3 pr-4 alm-display-italic text-lg text-ink">Association des Fêtes</td>
+              <td class="py-3 pr-4 italic hidden md:table-cell">Fête du village, Wiehnàchtsmark, fête de la musique</td>
+              <td class="py-3 text-right">Bénévoles</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 alm-rubric tnum">VI</td>
+              <td class="py-3 pr-4 alm-display-italic text-lg text-ink">Société de pêche du Sundgau</td>
+              <td class="py-3 pr-4 italic hidden md:table-cell">Gestion des étangs, école de pêche</td>
+              <td class="py-3 text-right">Tous niveaux</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      {{# ─── Calendrier des traditions ─── #}}
+      <section>
+        <header class="flex items-end justify-between border-b-[3px] border-ink pb-3 mb-7">
+          <h2 class="alm-display text-3xl md:text-4xl text-ink leading-none">
+            Calendrier des <em class="alm-display-italic text-rubric">traditions</em>
+          </h2>
+          <span class="alm-sc text-ink-mute">Fil de l&rsquo;année</span>
+        </header>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-0 divide-y md:divide-y-0 md:divide-x divide-ink-mute">
+          <div class="md:px-5 py-5">
+            <p class="alm-sc text-rubric mb-2">Printemps</p>
+            <ul class="alm-meta text-ink space-y-2">
+              <li><span class="alm-display-italic">Journée citoyenne</span> — avril</li>
+              <li><span class="alm-display-italic">Chasse aux œufs</span> — Pâques</li>
+              <li><span class="alm-display-italic">Conseil public</span> — mars &amp; avril</li>
+            </ul>
+          </div>
+          <div class="md:px-5 py-5">
+            <p class="alm-sc text-rubric mb-2">Été</p>
+            <ul class="alm-meta text-ink space-y-2">
+              <li><span class="alm-display-italic">Fête de la musique</span> — 21 juin</li>
+              <li><span class="alm-display-italic">14 juillet</span> — feu, bal</li>
+              <li><span class="alm-display-italic">Fête du village</span> — août</li>
+            </ul>
+          </div>
+          <div class="md:px-5 py-5">
+            <p class="alm-sc text-rubric mb-2">Automne</p>
+            <ul class="alm-meta text-ink space-y-2">
+              <li><span class="alm-display-italic">Messti</span> — Saint-Léger (oct.)</li>
+              <li><span class="alm-display-italic">Concours des jardins</span></li>
+              <li><span class="alm-display-italic">Carpe frite</span> — saison</li>
+            </ul>
+          </div>
+          <div class="md:px-5 py-5">
+            <p class="alm-sc text-rubric mb-2">Hiver</p>
+            <ul class="alm-meta text-ink space-y-2">
+              <li><span class="alm-display-italic">Wiehnàchtsmark</span> — 12–13 déc.</li>
+              <li><span class="alm-display-italic">Saint-Nicolas</span> — 6 déc.</li>
+              <li><span class="alm-display-italic">Vœux du Maire</span> — janvier</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    {{# ─── Right rail ─── #}}
+    <aside class="lg:border-l lg:border-ink-mute lg:pl-8 space-y-10">
+
+      <div>
+        <p class="alm-sc text-rubric mb-3">L&rsquo;école</p>
+        <p class="alm-byline italic mb-4">
+          Regroupement Pédagogique Intercommunal — classes maternelles à Jettingen, classes élémentaires réparties sur le regroupement.
+        </p>
+        <dl class="alm-meta divide-y divide-ink-mute">
+          <div class="py-2 flex justify-between"><dt class="text-ink-soft">Rythme</dt><dd class="text-ink">Lun–Ven</dd></div>
+          <div class="py-2 flex justify-between"><dt class="text-ink-soft">Cantine</dt><dd class="text-ink">4 j./sem.</dd></div>
+          <div class="py-2 flex justify-between"><dt class="text-ink-soft">Périscolaire</dt><dd class="text-ink">Mat. soir merc.</dd></div>
+          <div class="py-2 flex justify-between"><dt class="text-ink-soft">Transport</dt><dd class="text-ink">Assuré</dd></div>
+        </dl>
       </div>
 
-      {{# Sidebar #}}
-      <aside class="lg:col-span-4 lg:pl-10 lg:border-l lg:border-stone space-y-12">
+      <div class="bg-highlight p-5">
+        <p class="alm-sc text-rubric mb-2">Salle des fêtes</p>
+        <p class="alm-byline italic mb-3">À louer pour vos événements privés et associatifs.</p>
+        <a href="/contact" class="btn text-xs">Demander un devis →</a>
+      </div>
 
-        <div>
-          <p class="overline text-ink-mute mb-4">L'école</p>
-          <p class="text-ink-soft text-sm leading-relaxed mb-4">RPI Jettingen — Regroupement pédagogique intercommunal.</p>
-          <ul class="space-y-2 text-sm">
-            <li class="flex justify-between"><span class="text-ink-soft">Rythme</span><span class="text-ink">Lun – Ven</span></li>
-            <li class="flex justify-between"><span class="text-ink-soft">Cantine</span><span class="text-ink">4 jours / semaine</span></li>
-            <li class="flex justify-between"><span class="text-ink-soft">Périscolaire</span><span class="text-ink">Matin, soir, mercredi</span></li>
-            <li class="flex justify-between"><span class="text-ink-soft">Transport</span><span class="text-ink">Assuré</span></li>
-          </ul>
-          <a href="/actualites" class="mt-4 inline-block link-underline text-sm font-medium text-forest">Inscriptions 2026 →</a>
-        </div>
-
-        <div class="border-t border-stone pt-8">
-          <p class="overline text-ink-mute mb-4">Salle des fêtes</p>
-          <p class="text-ink-soft text-sm leading-relaxed mb-3">Disponible à la location pour vos événements privés et associatifs.</p>
-          <a href="/contact" class="link-underline text-sm font-medium text-forest">Demander un devis →</a>
-        </div>
-
-        <div class="border-t border-stone pt-8">
-          <p class="overline text-ink-mute mb-4">Santé &amp; urgences</p>
-          <ul class="space-y-3 text-sm">
-            <li>
-              <p class="text-ink-soft">Médecin généraliste</p>
-              <p class="text-ink">Cabinets à Hirsingue et Altkirch</p>
-            </li>
-            <li>
-              <p class="text-ink-soft">Pharmacie de garde</p>
-              <p class="text-ink">3237 · pharmaciengarde.fr</p>
-            </li>
-            <li class="pt-2 border-t border-stone">
-              <p class="overline text-ink-mute mb-1">Urgences</p>
-              <p class="font-display text-2xl text-rust" style="font-variation-settings:'SOFT' 40,'opsz' 72;">15 / 18 / 112</p>
-            </li>
-          </ul>
-        </div>
-
-      </aside>
-    </div>
+      <div class="frame-bracket">
+        <p class="alm-sc text-rubric text-center mb-2">Urgences</p>
+        <p class="alm-display text-5xl text-rubric text-center tnum leading-none">15 · 18</p>
+        <p class="alm-display-italic text-ink text-xl text-center mt-2">112</p>
+        <hr class="rule-mute my-3">
+        <ul class="alm-meta space-y-1 text-ink">
+          <li class="flex justify-between"><span>Médecin</span><span class="text-ink-mute italic">Hirsingue, Altkirch</span></li>
+          <li class="flex justify-between"><span>Pharmacie de garde</span><span class="tnum">3237</span></li>
+        </ul>
+      </div>
+    </aside>
   </div>
 
+  <div class="fleuron"><span>⸙</span></div>
 </main>

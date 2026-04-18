@@ -3,272 +3,543 @@
 @source "../views";
 @source "../../content";
 
-/* ============================================
-   Jettingen.fr — Sundgau Editorial
-   Inspired by Vosges sandstone, Alsatian forests,
-   and the provincial gazettes of the Sundgau.
-   ============================================ */
+/* ═══════════════════════════════════════════════════════════════════
+   L'ALMANACH DE JETTINGEN
+   Municipal broadsheet in the tradition of the Almanach Vermot
+   and the Dernières Nouvelles d'Alsace, 1875 onwards.
+
+   Display: Bodoni Moda (poster-weight, Italic 900)
+   Body:    Newsreader (Production Type, newspaper-optimized)
+   Meta:    IBM Plex Mono (ephemeris, folios, data)
+   ═══════════════════════════════════════════════════════════════════ */
 
 @theme {
-  /* — Landscape palette ———————————————————————— */
-  --color-linen: #f5f0e6;        /* warm cream — page background */
-  --color-paper: #fbf8ef;        /* raised surfaces, cards */
-  --color-paper-deep: #efe8d7;   /* recessed / hover */
-  --color-stone: #d9cfb9;        /* sandstone — dividers */
-  --color-stone-deep: #b9ad92;
-  --color-ink: #1a1e1a;          /* near-black text */
-  --color-ink-soft: #52564f;     /* secondary text */
-  --color-ink-mute: #8a8d82;     /* tertiary text, meta */
+  /* ── Inks ────────────────────────────────────────── */
+  --color-ink:        #1a1d1a;
+  --color-ink-soft:   #3d423b;
+  --color-ink-mute:   #7a6a4e;
+  --color-ink-faint:  #a59179;
 
-  --color-forest: #14422d;       /* Sundgau tannen-grün */
-  --color-forest-deep: #0d2b1d;
-  --color-forest-soft: #2d5a43;
-  --color-moss: #6b8a5a;
+  /* ── Paper (aged almanach stock) ─────────────────── */
+  --color-paper:      #ede4cc;
+  --color-paper-deep: #e2d5b3;
+  --color-paper-warm: #f5eed8;
+  --color-paper-dark: #c7b88c;
 
-  --color-rust: #964824;         /* Vosges sandstone accent */
-  --color-rust-deep: #6e3218;
-  --color-ochre: #b8803a;        /* wheat / harvest */
-  --color-slate: #5c6b7a;        /* étang water */
-  --color-slate-deep: #3a4550;
+  /* ── Rubric (almanach red, for saints & dates) ──── */
+  --color-rubric:      #b6321e;
+  --color-rubric-deep: #7e2011;
+  --color-rubric-soft: #e8c4ba;
 
-  --color-error: #a3281c;
-  --color-error-soft: #f5e6e3;
+  /* ── Sundgau forest ──────────────────────────────── */
+  --color-forest:      #0f3922;
+  --color-forest-soft: #4c5c3f;
 
-  /* — Compatibility aliases (legacy templates) —— */
+  --color-error:  #b6321e;
+
+  /* ── Type stack ──────────────────────────────────── */
+  --font-display: "Bodoni Moda", "Libre Bodoni", "Didot", serif;
+  --font-body:    "Newsreader", "Source Serif 4", Georgia, serif;
+  --font-mono:    "IBM Plex Mono", "Courier New", monospace;
+
+  /* ── Compat aliases (touched templates only) ─────── */
   --color-primary: var(--color-forest);
-  --color-primary-container: var(--color-forest-soft);
-  --color-secondary: var(--color-rust);
-  --color-tertiary: var(--color-slate);
-  --color-surface: var(--color-linen);
-  --color-background: var(--color-linen);
-  --color-surface-container-lowest: var(--color-paper);
-  --color-surface-container-low: var(--color-paper);
-  --color-surface-container: var(--color-paper-deep);
-  --color-surface-container-high: var(--color-paper-deep);
-  --color-surface-container-highest: var(--color-paper-deep);
-  --color-surface-variant: var(--color-paper-deep);
-  --color-surface-tint: var(--color-forest-soft);
-  --color-on-primary: #ffffff;
-  --color-on-secondary: #ffffff;
-  --color-on-tertiary: #ffffff;
-  --color-on-surface: var(--color-ink);
+  --color-background: var(--color-paper);
   --color-on-background: var(--color-ink);
-  --color-on-surface-variant: var(--color-ink-soft);
-  --color-outline: var(--color-stone-deep);
-  --color-outline-variant: var(--color-stone);
-  --color-on-primary-fixed: #ffffff;
-  --color-inverse-primary: #a1c9ad;
-  --color-inverse-surface: var(--color-ink);
-  --color-inverse-on-surface: var(--color-linen);
-
-  /* — Typography ————————————————————————————— */
-  --font-display:  "Fraunces", "Noto Serif", Georgia, serif;
-  --font-headline: "Fraunces", "Noto Serif", Georgia, serif;
-  --font-body:     "Public Sans", system-ui, sans-serif;
-  --font-label:    "Public Sans", system-ui, sans-serif;
-  --font-mono:     "JetBrains Mono", ui-monospace, monospace;
 }
 
-/* — Font variable axis defaults (Fraunces) ————— */
-.font-display,
-.font-headline {
-  font-optical-sizing: auto;
-  font-variation-settings: "SOFT" 50, "WONK" 0;
+/* ── Root setup ─────────────────────────────────────── */
+
+html {
+  background: var(--color-paper);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
-/* — Editorial typography ——————————————————————— */
-.display-xl {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(3rem, 7vw + 1rem, 7.5rem);
-  line-height: 0.92;
-  letter-spacing: -0.025em;
-  font-variation-settings: "SOFT" 30, "WONK" 0, "opsz" 144;
-}
-
-.display-lg {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(2.25rem, 4.5vw + 1rem, 4.5rem);
-  line-height: 0.98;
-  letter-spacing: -0.02em;
-  font-variation-settings: "SOFT" 40, "opsz" 96;
-}
-
-.headline-serif {
-  font-family: var(--font-headline);
-  font-weight: 500;
-  letter-spacing: -0.01em;
-}
-
-.headline-italic {
-  font-family: var(--font-headline);
-  font-style: italic;
-  font-weight: 400;
-  font-variation-settings: "SOFT" 80, "opsz" 48;
-}
-
-.overline {
+body {
   font-family: var(--font-body);
-  font-size: 0.6875rem;
-  font-weight: 600;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--color-ink);
+  background: var(--color-paper);
+  font-feature-settings: "kern", "liga", "onum";
+  font-variant-numeric: oldstyle-nums proportional-nums;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Paper grain (full-page texture overlay) ───────── */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+  background-image:
+    radial-gradient(circle at 23% 47%, rgba(26,29,26,0.035) 0.5px, transparent 1.2px),
+    radial-gradient(circle at 67% 13%, rgba(122,106,78,0.04) 0.5px, transparent 1.2px),
+    radial-gradient(circle at 88% 71%, rgba(26,29,26,0.022) 0.5px, transparent 1px),
+    radial-gradient(circle at 41% 89%, rgba(122,106,78,0.03) 0.5px, transparent 1.1px);
+  background-size: 17px 23px, 29px 31px, 13px 19px, 37px 29px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   TYPOGRAPHY UTILITIES
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* Masthead (the colossal village name) */
+.alm-masthead {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-style: italic;
+  font-optical-sizing: auto;
+  letter-spacing: -0.035em;
+  line-height: 0.84;
+  font-feature-settings: "kern", "liga", "dlig", "onum";
+}
+
+/* Display for article/section titles */
+.alm-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  line-height: 1.02;
+  font-feature-settings: "kern", "liga", "onum";
+}
+
+.alm-display-italic {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-style: italic;
+  letter-spacing: 0;
+  line-height: 1.1;
+}
+
+/* Small caps (rubric labels) — Bodoni Moda tracking rather than native smcp */
+.alm-sc {
+  font-family: var(--font-display);
+  font-weight: 500;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--color-ink-mute);
+  font-size: 0.7rem;
+  font-feature-settings: "tnum";
 }
 
-.dateline {
-  font-family: var(--font-body);
-  font-size: 0.75rem;
+/* Running head / typewriter ephemeris */
+.alm-running {
+  font-family: var(--font-mono);
   font-weight: 500;
-  letter-spacing: 0.1em;
+  font-size: 0.6875rem;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
+  line-height: 1.5;
+  font-feature-settings: "tnum";
+}
+
+/* Metadata (dates, folios, coordinates) */
+.alm-meta {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 0.8125rem;
+  letter-spacing: 0.05em;
+  font-feature-settings: "tnum";
   color: var(--color-ink-soft);
 }
 
-.drop-cap::first-letter {
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 5.5em;
-  float: left;
-  line-height: 0.85;
-  margin: 0.08em 0.08em 0 -0.02em;
-  color: var(--color-forest);
-  font-variation-settings: "SOFT" 30, "opsz" 144;
+/* Rubric (red ink for days, saints, emphasis) */
+.alm-rubric {
+  color: var(--color-rubric);
+  font-feature-settings: "onum";
 }
 
-/* — Hairline dividers ——————————————————————————— */
+/* Italic editorial byline */
+.alm-byline {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.875rem;
+  color: var(--color-ink-soft);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   RULES (DIVIDERS) — treated as first-class design elements
+   ═══════════════════════════════════════════════════════════════════ */
+
+hr { border: 0; margin: 0; }
+
 .rule {
-  border: 0;
-  border-top: 1px solid var(--color-stone);
+  height: 1px;
+  background: var(--color-ink);
+  margin: 0.75rem 0;
 }
 
-.rule-ink {
-  border: 0;
-  border-top: 1px solid var(--color-ink);
+.rule-mute {
+  height: 1px;
+  background: var(--color-ink-mute);
+  margin: 0.75rem 0;
 }
 
+.rule-thick {
+  height: 3px;
+  background: var(--color-ink);
+  margin: 1rem 0;
+}
+
+/* Double rule = two 1px lines with a 4px gap */
 .rule-double {
-  border: 0;
-  border-top: 3px double var(--color-ink);
+  height: 6px;
+  background:
+    linear-gradient(var(--color-paper) 0 0) content-box,
+    var(--color-ink);
+  background-clip: content-box, border-box;
+  border-top: 1px solid var(--color-ink);
+  border-bottom: 1px solid var(--color-ink);
+  padding: 4px 0;
+  background-color: transparent;
 }
 
-/* — Paper grain (subtle) ——————————————————————— */
-.paper-grain {
+/* Cleaner double-rule using border only */
+.rule-double-clean {
+  height: 0;
+  border-top: 1px solid var(--color-ink);
+  border-bottom: 1px solid var(--color-ink);
+  padding: 3px 0;
+  margin: 0.5rem 0;
+}
+
+/* Triple rule: thick + gap + thin */
+.rule-triple {
+  height: 0;
+  border-top: 3px solid var(--color-ink);
+  border-bottom: 1px solid var(--color-ink);
+  padding: 3px 0;
+  margin: 0.75rem 0;
+}
+
+/* Four-line "printer's rule" for masthead top */
+.rule-printer {
+  height: 0;
+  border-top: 1px solid var(--color-ink);
+  border-bottom: 3px solid var(--color-ink);
+  padding: 4px 0;
+  margin: 0;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   FLEURONS — ornamental dingbats between sections
+   ═══════════════════════════════════════════════════════════════════ */
+
+.fleuron {
+  display: flex; align-items: center; justify-content: center;
+  gap: 1.5rem;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--color-ink-mute);
+  font-style: italic;
+  margin: 2.5rem 0;
+}
+.fleuron::before,
+.fleuron::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  max-width: 7rem;
+  background: var(--color-ink-mute);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   HISTORICAL INITIAL — red almanach drop-cap
+   ═══════════════════════════════════════════════════════════════════ */
+
+.initial > *:first-child::first-letter {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-style: italic;
+  font-size: 4.75em;
+  line-height: 0.8;
+  float: left;
+  color: var(--color-rubric);
+  padding: 0.06em 0.08em 0 0;
+  margin-top: 0.04em;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   BUTTONS — Printer's chaser style
+   ═══════════════════════════════════════════════════════════════════ */
+
+.btn {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  padding: 0.7rem 1.5rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  border: 1px solid var(--color-ink);
+  background: transparent;
+  color: var(--color-ink);
+  text-decoration: none;
+  transition: background 180ms, color 180ms;
+  font-feature-settings: "tnum";
+}
+.btn:hover {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.btn-rubric {
+  background: var(--color-rubric);
+  color: var(--color-paper-warm);
+  border-color: var(--color-rubric);
+}
+.btn-rubric:hover {
+  background: var(--color-rubric-deep);
+  border-color: var(--color-rubric-deep);
+  color: var(--color-paper-warm);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   FRAMES (printed-ephemera boxes)
+   ═══════════════════════════════════════════════════════════════════ */
+
+.frame {
+  border: 1px solid var(--color-ink);
+  padding: 1.5rem;
   position: relative;
 }
-.paper-grain::before {
+
+.frame-double {
+  position: relative;
+  padding: 1.75rem;
+}
+.frame-double::before {
   content: "";
-  position: absolute; inset: 0;
-  background-image:
-    radial-gradient(circle at 20% 30%, rgba(20,66,45,0.02) 0, transparent 40%),
-    radial-gradient(circle at 80% 70%, rgba(150,72,36,0.015) 0, transparent 50%);
-  pointer-events: none;
-  mix-blend-mode: multiply;
-}
-
-/* — Alsatian star divider ——————————————————————— */
-.ornament {
-  display: inline-block;
-  color: var(--color-rust);
-  font-family: var(--font-display);
-  font-style: italic;
-  letter-spacing: 0.5em;
-}
-
-/* — Buttons (editorial) ———————————————————————— */
-.btn-ink {
-  display: inline-flex; align-items: center; gap: 0.5rem;
-  padding: 0.75rem 1.5rem;
-  background: var(--color-ink);
-  color: var(--color-linen);
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  text-decoration: none;
-  transition: background 180ms ease;
-}
-.btn-ink:hover { background: var(--color-forest); }
-
-.btn-ghost {
-  display: inline-flex; align-items: center; gap: 0.5rem;
-  padding: 0.75rem 1.5rem;
+  position: absolute;
+  inset: 0;
   border: 1px solid var(--color-ink);
-  color: var(--color-ink);
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  text-decoration: none;
-  transition: background 180ms ease, color 180ms ease;
+  pointer-events: none;
 }
-.btn-ghost:hover { background: var(--color-ink); color: var(--color-linen); }
-
-/* — Editorial link underline ——————————————————— */
-.link-underline {
-  background-image: linear-gradient(var(--color-forest), var(--color-forest));
-  background-size: 100% 1px;
-  background-repeat: no-repeat;
-  background-position: 0 100%;
-  transition: background-size 200ms ease;
-}
-.link-underline:hover { background-size: 100% 2px; }
-
-/* — Stat number (giant) ———————————————————————— */
-.stat-number {
-  font-family: var(--font-display);
-  font-weight: 300;
-  font-size: clamp(2.5rem, 5vw, 4rem);
-  line-height: 1;
-  letter-spacing: -0.03em;
-  color: var(--color-forest);
-  font-variation-settings: "SOFT" 40, "opsz" 96;
+.frame-double::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid var(--color-ink);
+  pointer-events: none;
 }
 
-/* — Prose customization ——————————————————————— */
-.prose {
-  color: var(--color-ink-soft);
-  font-family: var(--font-body);
-  line-height: 1.75;
+/* Notched corner (bracket) frame */
+.frame-bracket {
+  position: relative;
+  padding: 1.5rem 1.75rem;
 }
-.prose a {
+.frame-bracket::before,
+.frame-bracket::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--color-ink);
+}
+.frame-bracket::before {
+  top: 0; left: 0;
+  border-right: 0; border-bottom: 0;
+}
+.frame-bracket::after {
+  bottom: 0; right: 0;
+  border-left: 0; border-top: 0;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   BROADSHEET COLUMN RULES
+   ═══════════════════════════════════════════════════════════════════ */
+
+.col-rules > * + * {
+  border-left: 1px solid var(--color-ink-mute);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   LINKS
+   ═══════════════════════════════════════════════════════════════════ */
+
+.prose a,
+a.editorial-link {
   color: var(--color-forest);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
+  text-decoration-color: var(--color-ink-mute);
+  transition: color 180ms, text-decoration-color 180ms;
 }
-.prose a:hover { color: var(--color-rust); }
-.prose h2,
-.prose h3,
-.prose h4 {
-  font-family: var(--font-headline);
-  color: var(--color-ink);
-  font-weight: 500;
-  letter-spacing: -0.01em;
+.prose a:hover,
+a.editorial-link:hover {
+  color: var(--color-rubric);
+  text-decoration-color: var(--color-rubric);
 }
-.prose h2 { font-size: 1.75rem; margin-top: 2.5rem; margin-bottom: 0.75rem; }
-.prose h3 { font-size: 1.35rem; margin-top: 2rem; margin-bottom: 0.5rem; }
-.prose strong { color: var(--color-ink); font-weight: 600; }
-.prose ul > li::marker { color: var(--color-rust); }
 
-/* — Smooth + a11y ——————————————————————————————— */
-html { scroll-behavior: smooth; }
-body { background: var(--color-linen); color: var(--color-ink); }
+/* Underline ascends on hover */
+.link-grow {
+  position: relative;
+  color: inherit;
+  text-decoration: none;
+  display: inline-block;
+}
+.link-grow::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -2px;
+  height: 1px;
+  background: currentColor;
+  transition: height 200ms;
+}
+.link-grow:hover::after { height: 2px; }
+
+/* ═══════════════════════════════════════════════════════════════════
+   PROSE (article body)
+   ═══════════════════════════════════════════════════════════════════ */
+
+.prose {
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  font-size: 1.08rem;
+  line-height: 1.68;
+  max-width: 65ch;
+}
+.prose p { margin: 0 0 1.1em; }
+.prose p + p { text-indent: 1.5em; margin-top: -1.1em; padding-top: 0; }
+.prose h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.65rem;
+  letter-spacing: -0.01em;
+  margin: 2.5rem 0 0.5rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--color-ink);
+}
+.prose h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-style: italic;
+  font-size: 1.3rem;
+  margin: 2rem 0 0.3rem;
+}
+.prose strong {
+  font-weight: 600;
+  color: var(--color-ink);
+  background: linear-gradient(transparent 60%, var(--color-rubric-soft) 60%);
+  padding: 0 0.15em;
+}
+.prose em { font-style: italic; color: var(--color-ink-soft); }
+.prose ul { list-style: none; padding: 0; margin: 1rem 0; }
+.prose ul > li {
+  position: relative;
+  padding-left: 1.75em;
+  margin: 0.35rem 0;
+}
+.prose ul > li::before {
+  content: "§";
+  position: absolute;
+  left: 0; top: 0;
+  color: var(--color-rubric);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-style: italic;
+}
+.prose ol { list-style: none; counter-reset: art; padding: 0; margin: 1rem 0; }
+.prose ol > li {
+  counter-increment: art;
+  position: relative;
+  padding-left: 2.2em;
+  margin: 0.4rem 0;
+}
+.prose ol > li::before {
+  content: counter(art, upper-roman) ".";
+  position: absolute;
+  left: 0; top: 0;
+  color: var(--color-rubric);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-feature-settings: "tnum";
+}
+.prose blockquote {
+  border-left: 3px solid var(--color-rubric);
+  padding: 0.3rem 1.5rem;
+  margin: 1.5rem 0;
+  font-style: italic;
+  color: var(--color-ink-soft);
+}
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.95rem;
+}
+.prose th, .prose td {
+  text-align: left;
+  padding: 0.6rem 0.8rem;
+  border-bottom: 1px solid var(--color-ink-mute);
+}
+.prose th {
+  border-bottom: 2px solid var(--color-ink);
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.75rem;
+}
+.prose hr {
+  border: 0;
+  height: 0;
+  border-top: 1px solid var(--color-ink);
+  border-bottom: 1px solid var(--color-ink);
+  padding: 2px 0;
+  margin: 2rem auto;
+  width: 40%;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   FOCUS (always rubric)
+   ═══════════════════════════════════════════════════════════════════ */
 
 :focus-visible {
-  outline: 2px solid var(--color-forest);
+  outline: 2px solid var(--color-rubric);
   outline-offset: 3px;
 }
 
-/* — Material symbols (kept for a few legacy icons) — */
-.material-symbols-outlined {
-  font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+::selection {
+  background: var(--color-rubric);
+  color: var(--color-paper-warm);
 }
 
-/* — Reveal on scroll (handled in JS) ———————————— */
-.reveal {
-  opacity: 0;
-  transform: translateY(12px);
-  transition: opacity 700ms ease, transform 700ms ease;
+/* ═══════════════════════════════════════════════════════════════════
+   UTILITIES
+   ═══════════════════════════════════════════════════════════════════ */
+
+.tnum { font-variant-numeric: tabular-nums; }
+.onum { font-variant-numeric: oldstyle-nums; }
+.lnum { font-variant-numeric: lining-nums; }
+
+.reveal { opacity: 0; transform: translateY(8px); transition: opacity 700ms, transform 700ms; }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* Underline colour through rubric-red */
+.underline-rubric {
+  text-decoration: underline;
+  text-decoration-color: var(--color-rubric);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
 }
-.reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
+
+/* Hover lift for link cards */
+.lift {
+  transition: transform 240ms cubic-bezier(.2,.9,.2,1);
 }
+.lift:hover {
+  transform: translateY(-2px);
+}
+
+/* Paper-dark highlight background */
+.bg-highlight { background: var(--color-paper-deep); }
+.bg-frame     { background: var(--color-paper-warm); }

@@ -1,13 +1,11 @@
-<div class="max-w-7xl mx-auto px-6 lg:px-10 pt-8">
-  <nav aria-label="Fil d'Ariane" class="text-xs overline text-ink-mute">
-    <ol class="flex items-center gap-2">
-      <li><a href="/" class="hover:text-ink transition-colors">Accueil</a></li>
-      {{ if parent }}
-        <li aria-hidden="true" class="opacity-40">/</li>
-        <li><a href="{{ parent:url }}" class="hover:text-ink transition-colors">{{ parent:title }}</a></li>
-      {{ /if }}
-      <li aria-hidden="true" class="opacity-40">/</li>
-      <li class="text-ink" aria-current="page">{{ title }}</li>
-    </ol>
+<div class="max-w-[1400px] mx-auto px-5 lg:px-10 pt-6">
+  <nav aria-label="Fil d'Ariane" class="alm-running text-ink-mute flex items-center gap-3 flex-wrap">
+    <a href="/" class="hover:text-ink">Folio I</a>
+    <span class="opacity-50">→</span>
+    {{ if parent }}
+      <a href="{{ parent:url }}" class="hover:text-ink">{{ parent:title }}</a>
+      <span class="opacity-50">→</span>
+    {{ /if }}
+    <span class="text-rubric" aria-current="page">{{ title }}</span>
   </nav>
 </div>

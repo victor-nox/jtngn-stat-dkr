@@ -1,175 +1,178 @@
-<main id="main" role="main">
+<main id="main" role="main" class="max-w-[1400px] mx-auto px-5 lg:px-10">
 
   {{ partial:partials/breadcrumb }}
 
-  {{# Page header #}}
-  <header class="max-w-7xl mx-auto px-6 lg:px-10 pt-10 pb-16 border-b border-ink">
-    <p class="overline text-ink-mute mb-4">Chapitre II</p>
-    <h1 class="display-lg text-ink">{{ title }}</h1>
-    {{ if subtitle }}
-      <p class="headline-italic text-rust text-2xl mt-6" style="font-variation-settings:'SOFT' 70,'opsz' 48;">{{ subtitle }}</p>
-    {{ /if }}
+  <header class="pt-8 pb-10 border-b-[3px] border-ink">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-end">
+      <div class="md:col-span-8">
+        <p class="alm-sc text-rubric mb-3">Folio IV · Administration</p>
+        <h1 class="alm-masthead text-ink text-[clamp(3rem,10vw,8rem)] leading-[0.82] tracking-[-0.04em]">
+          <em class="alm-display-italic">S&rsquo;</em>Rothüs
+        </h1>
+        <p class="alm-display-italic text-ink-soft text-2xl mt-3">
+          Mairie &amp; démarches administratives.
+        </p>
+      </div>
+      <div class="md:col-span-4 md:text-right alm-meta text-ink-mute space-y-1">
+        <div><span class="alm-sc">Maire</span> <span class="ml-2 alm-display-italic text-ink text-base">{{ maire_nom ?? 'Jean-Paul Gérard' }}</span></div>
+        <div><span class="alm-sc">Mandat</span> <span class="ml-2">depuis {{ maire_depuis ?? '2014' }}</span></div>
+        <div><span class="alm-sc">Conseil</span> <span class="ml-2">15 élus</span></div>
+      </div>
+    </div>
   </header>
 
-  <div class="max-w-7xl mx-auto px-6 lg:px-10 py-16">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-14">
+  <div class="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-10 lg:gap-14 py-10">
 
-      <div class="lg:col-span-8 space-y-16">
+    <div class="space-y-14">
 
-        {{# Intro with drop cap #}}
-        <section>
-          <div class="prose prose-lg max-w-none drop-cap">
-            {{ content }}
+      {{# ─── Intro prose ─── #}}
+      <article class="initial prose">
+        {{ content }}
+      </article>
+
+      {{# ─── Horaires — typographic schedule ─── #}}
+      <section>
+        <header class="flex items-end justify-between border-b-[3px] border-ink pb-3 mb-6">
+          <h2 class="alm-display text-3xl md:text-4xl text-ink leading-none">Heures d&rsquo;ouverture</h2>
+          <span class="alm-sc text-ink-mute">Hors jours fériés</span>
+        </header>
+        <dl class="divide-y divide-ink-mute">
+          <div class="grid grid-cols-[7rem_1fr_1fr] gap-4 py-4 items-baseline">
+            <dt class="alm-display-italic text-2xl text-ink">Lundi</dt>
+            <dd class="alm-meta text-ink-mute italic">Matin fermé</dd>
+            <dd class="alm-display text-2xl text-ink text-right tnum">14.00 → 17.00</dd>
           </div>
-        </section>
-
-        {{# Horaires — editorial schedule #}}
-        <section>
-          <div class="flex items-end justify-between mb-6 pb-3 border-b border-ink">
-            <h2 class="font-display text-3xl font-medium text-ink tracking-tight" style="font-variation-settings:'SOFT' 50,'opsz' 72;">Horaires d'ouverture</h2>
-            <span class="overline text-ink-mute">Hors jours fériés</span>
+          <div class="grid grid-cols-[7rem_1fr_1fr] gap-4 py-4 items-baseline">
+            <dt class="alm-display-italic text-2xl text-ink">Mardi</dt>
+            <dd class="alm-display text-2xl text-ink tnum">09.00 → 12.00</dd>
+            <dd class="alm-meta text-ink-mute italic text-right">Après-midi fermé</dd>
           </div>
-          <dl class="divide-y divide-stone">
-            <div class="grid grid-cols-3 py-4 items-baseline">
-              <dt class="font-headline text-lg text-ink">Lundi</dt>
-              <dd class="text-ink-soft text-sm">Fermé</dd>
-              <dd class="font-display text-lg text-ink text-right" style="font-variation-settings:'SOFT' 40,'opsz' 48;">14h00 – 17h00</dd>
-            </div>
-            <div class="grid grid-cols-3 py-4 items-baseline">
-              <dt class="font-headline text-lg text-ink">Mardi</dt>
-              <dd class="font-display text-lg text-ink text-left" style="font-variation-settings:'SOFT' 40,'opsz' 48;">09h00 – 12h00</dd>
-              <dd class="text-ink-soft text-sm text-right">Fermé</dd>
-            </div>
-            <div class="grid grid-cols-3 py-4 items-baseline text-ink-mute">
-              <dt class="font-headline text-lg">Mercredi</dt>
-              <dd class="text-sm italic col-span-2 text-right">Fermée toute la journée</dd>
-            </div>
-            <div class="grid grid-cols-3 py-4 items-baseline">
-              <dt class="font-headline text-lg text-ink">Jeudi</dt>
-              <dd class="font-display text-lg text-ink text-left" style="font-variation-settings:'SOFT' 40,'opsz' 48;">09h00 – 12h00</dd>
-              <dd class="text-ink-soft text-sm text-right">Fermé</dd>
-            </div>
-            <div class="grid grid-cols-3 py-4 items-baseline">
-              <dt class="font-headline text-lg text-ink">Vendredi</dt>
-              <dd class="text-ink-soft text-sm">Fermé</dd>
-              <dd class="font-display text-lg text-ink text-right" style="font-variation-settings:'SOFT' 40,'opsz' 48;">17h00 – 19h00</dd>
-            </div>
-          </dl>
-        </section>
-
-        {{# Démarches — editorial grid, no cards #}}
-        <section>
-          <div class="flex items-end justify-between mb-6 pb-3 border-b border-ink">
-            <h2 class="font-display text-3xl font-medium text-ink tracking-tight" style="font-variation-settings:'SOFT' 50,'opsz' 72;">Démarches</h2>
-            <span class="overline text-ink-mute">Sur rendez-vous si besoin</span>
+          <div class="grid grid-cols-[7rem_1fr_1fr] gap-4 py-4 items-baseline text-ink-mute">
+            <dt class="alm-display-italic text-2xl italic">Mercredi</dt>
+            <dd class="alm-display-italic text-xl italic col-span-2 text-right">fermée toute la journée</dd>
           </div>
-          <ol class="grid grid-cols-1 sm:grid-cols-2 gap-y-6 gap-x-10">
-            <li class="flex gap-5">
-              <span class="font-display text-3xl text-rust/70 leading-none" style="font-variation-settings:'SOFT' 50,'opsz' 72;">01</span>
-              <div>
-                <h3 class="font-headline text-lg font-medium text-ink">État civil</h3>
-                <p class="text-sm text-ink-soft leading-relaxed">Naissance, mariage, PACS, décès, livret de famille.</p>
-              </div>
-            </li>
-            <li class="flex gap-5">
-              <span class="font-display text-3xl text-rust/70 leading-none" style="font-variation-settings:'SOFT' 50,'opsz' 72;">02</span>
-              <div>
-                <h3 class="font-headline text-lg font-medium text-ink">Urbanisme</h3>
-                <p class="text-sm text-ink-soft leading-relaxed">Permis, déclarations préalables, certificats.</p>
-              </div>
-            </li>
-            <li class="flex gap-5">
-              <span class="font-display text-3xl text-rust/70 leading-none" style="font-variation-settings:'SOFT' 50,'opsz' 72;">03</span>
-              <div>
-                <h3 class="font-headline text-lg font-medium text-ink">Élections</h3>
-                <p class="text-sm text-ink-soft leading-relaxed">Listes électorales, procurations, cartes.</p>
-              </div>
-            </li>
-            <li class="flex gap-5">
-              <span class="font-display text-3xl text-rust/70 leading-none" style="font-variation-settings:'SOFT' 50,'opsz' 72;">04</span>
-              <div>
-                <h3 class="font-headline text-lg font-medium text-ink">Famille &amp; scolarité</h3>
-                <p class="text-sm text-ink-soft leading-relaxed">Inscription école, cantine, périscolaire.</p>
-              </div>
-            </li>
-            <li class="flex gap-5">
-              <span class="font-display text-3xl text-rust/70 leading-none" style="font-variation-settings:'SOFT' 50,'opsz' 72;">05</span>
-              <div>
-                <h3 class="font-headline text-lg font-medium text-ink">Cimetière</h3>
-                <p class="text-sm text-ink-soft leading-relaxed">Concessions et autorisations de travaux.</p>
-              </div>
-            </li>
-            <li class="flex gap-5">
-              <span class="font-display text-3xl text-rust/70 leading-none" style="font-variation-settings:'SOFT' 50,'opsz' 72;">06</span>
-              <div>
-                <h3 class="font-headline text-lg font-medium text-ink">Salle des fêtes</h3>
-                <p class="text-sm text-ink-soft leading-relaxed">Location, tarifs et conventions.</p>
-              </div>
-            </li>
-          </ol>
-        </section>
+          <div class="grid grid-cols-[7rem_1fr_1fr] gap-4 py-4 items-baseline">
+            <dt class="alm-display-italic text-2xl text-ink">Jeudi</dt>
+            <dd class="alm-display text-2xl text-ink tnum">09.00 → 12.00</dd>
+            <dd class="alm-meta text-ink-mute italic text-right">Après-midi fermé</dd>
+          </div>
+          <div class="grid grid-cols-[7rem_1fr_1fr] gap-4 py-4 items-baseline">
+            <dt class="alm-display-italic text-2xl text-ink">Vendredi</dt>
+            <dd class="alm-meta text-ink-mute italic">Matin fermé</dd>
+            <dd class="alm-display text-2xl text-ink text-right tnum">17.00 → 19.00</dd>
+          </div>
+        </dl>
+      </section>
 
-        {{# Conseil municipal — quote style #}}
-        <section class="bg-paper border-l-4 border-rust pl-8 py-6">
-          <p class="overline text-ink-mute mb-2">Conseil municipal</p>
-          <p class="font-display text-xl leading-snug text-ink" style="font-variation-settings:'SOFT' 60,'opsz' 48;">
-            Les séances du conseil sont <em class="headline-italic text-rust">publiques</em>.
-            Tous les habitants de Jettingen sont invités à y assister.
-          </p>
-          <p class="mt-3 text-sm text-ink-soft">Prochaine séance : 15 avril 2026, 20h00 — salle des fêtes.</p>
-        </section>
+      {{# ─── Démarches — articles in Roman numerals ─── #}}
+      <section>
+        <header class="flex items-end justify-between border-b-[3px] border-ink pb-3 mb-6">
+          <h2 class="alm-display text-3xl md:text-4xl text-ink leading-none">Articles &amp; démarches</h2>
+          <span class="alm-sc text-ink-mute">Sur rendez-vous si besoin</span>
+        </header>
+        <ol class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-7">
+          <li class="grid grid-cols-[auto_1fr] gap-4">
+            <span class="alm-display text-5xl text-rubric leading-none">I.</span>
+            <div>
+              <h3 class="alm-display-italic text-xl text-ink mb-1">État civil</h3>
+              <p class="alm-byline italic">Naissance, mariage, PACS, décès, livret de famille.</p>
+            </div>
+          </li>
+          <li class="grid grid-cols-[auto_1fr] gap-4">
+            <span class="alm-display text-5xl text-rubric leading-none">II.</span>
+            <div>
+              <h3 class="alm-display-italic text-xl text-ink mb-1">Urbanisme</h3>
+              <p class="alm-byline italic">Permis de construire, déclarations préalables, certificats d&rsquo;urbanisme.</p>
+            </div>
+          </li>
+          <li class="grid grid-cols-[auto_1fr] gap-4">
+            <span class="alm-display text-5xl text-rubric leading-none">III.</span>
+            <div>
+              <h3 class="alm-display-italic text-xl text-ink mb-1">Élections</h3>
+              <p class="alm-byline italic">Listes électorales, procurations, cartes.</p>
+            </div>
+          </li>
+          <li class="grid grid-cols-[auto_1fr] gap-4">
+            <span class="alm-display text-5xl text-rubric leading-none">IV.</span>
+            <div>
+              <h3 class="alm-display-italic text-xl text-ink mb-1">Famille &amp; scolarité</h3>
+              <p class="alm-byline italic">Inscription école, cantine, périscolaire.</p>
+            </div>
+          </li>
+          <li class="grid grid-cols-[auto_1fr] gap-4">
+            <span class="alm-display text-5xl text-rubric leading-none">V.</span>
+            <div>
+              <h3 class="alm-display-italic text-xl text-ink mb-1">Cimetière</h3>
+              <p class="alm-byline italic">Concessions, autorisations de travaux, caveaux.</p>
+            </div>
+          </li>
+          <li class="grid grid-cols-[auto_1fr] gap-4">
+            <span class="alm-display text-5xl text-rubric leading-none">VI.</span>
+            <div>
+              <h3 class="alm-display-italic text-xl text-ink mb-1">Salle des fêtes</h3>
+              <p class="alm-byline italic">Location, tarifs et conventions.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
 
+      {{# ─── Conseil municipal ─── #}}
+      <section class="frame-double bg-frame">
+        <p class="alm-sc text-rubric mb-3 text-center">Conseil municipal</p>
+        <blockquote class="alm-display text-ink text-3xl text-center leading-[1.1] px-4">
+          Les séances du conseil sont
+          <em class="alm-display-italic text-rubric">publiques</em>&#8239;;
+          <br>tous les habitants y sont conviés.
+        </blockquote>
+        <div class="fleuron"><span>⸙</span></div>
+        <p class="alm-byline text-center italic">
+          Prochaine séance&nbsp;: mardi 15 avril 2026, 20h00 — salle des fêtes.
+        </p>
+      </section>
+    </div>
+
+    {{# ─── Right rail ─── #}}
+    <aside class="lg:border-l lg:border-ink-mute lg:pl-8 space-y-10">
+
+      <div>
+        <p class="alm-sc text-rubric mb-3">Correspondance directe</p>
+        {{ phone = {site_settings:phone} ?? '03 89 40 60 20' }}
+        {{ email = {site_settings:email} ?? 'mairie@jettingen.fr' }}
+        <dl class="alm-meta divide-y divide-ink-mute">
+          <div class="py-3">
+            <dt class="alm-sc text-ink-mute mb-1">Téléphone</dt>
+            <dd><a href="tel:{{ phone | replace:' ':'' }}" class="alm-display tnum text-2xl text-ink link-grow">{{ phone }}</a></dd>
+          </div>
+          <div class="py-3">
+            <dt class="alm-sc text-ink-mute mb-1">Courriel</dt>
+            <dd><a href="mailto:{{ email }}" class="alm-display-italic text-lg text-ink link-grow break-all">{{ email }}</a></dd>
+          </div>
+          <div class="py-3">
+            <dt class="alm-sc text-ink-mute mb-1">Par la poste</dt>
+            <dd class="alm-display-italic text-base text-ink leading-snug">
+              {{ if {site_settings:address} }}{{ site_settings:address | nl2br }}{{ else }}Mairie de Jettingen<br>1, rue de la Mairie<br>68130 Jettingen{{ /if }}
+            </dd>
+          </div>
+        </dl>
       </div>
 
-      {{# Sidebar #}}
-      <aside class="lg:col-span-4 lg:pl-10 lg:border-l lg:border-stone space-y-12">
+      <div class="bg-highlight p-5">
+        <p class="alm-sc text-rubric mb-2">Le Maire</p>
+        <p class="alm-display text-2xl text-ink leading-tight">{{ maire_nom ?? 'Jean-Paul Gérard' }}</p>
+        <p class="alm-byline italic mt-1">Maire de Jettingen{{ if maire_depuis }}, depuis {{ maire_depuis }}.{{ /if }}</p>
+      </div>
 
-        <div>
-          <p class="overline text-ink-mute mb-4">Contact direct</p>
-          <div class="space-y-4">
-            {{ if {site_settings:phone} }}
-              <div>
-                <p class="overline text-ink-mute mb-1">Téléphone</p>
-                <a href="tel:{{ site_settings:phone | replace:' ':'' }}" class="font-display text-xl text-ink link-underline" style="font-variation-settings:'SOFT' 40,'opsz' 48;">{{ site_settings:phone }}</a>
-              </div>
-            {{ /if }}
-            {{ if {site_settings:email} }}
-              <div>
-                <p class="overline text-ink-mute mb-1">Email</p>
-                <a href="mailto:{{ site_settings:email }}" class="text-ink link-underline break-all">{{ site_settings:email }}</a>
-              </div>
-            {{ /if }}
-            {{ if {site_settings:address} }}
-              <div>
-                <p class="overline text-ink-mute mb-1">Adresse</p>
-                <address class="not-italic text-ink-soft text-sm leading-relaxed">{{ site_settings:address | nl2br }}</address>
-              </div>
-            {{ /if }}
-          </div>
-        </div>
-
-        <div class="border-t border-stone pt-8">
-          <p class="overline text-ink-mute mb-4">Le Maire</p>
-          {{ if maire_nom }}
-            <p class="font-display text-2xl text-ink" style="font-variation-settings:'SOFT' 50,'opsz' 72;">{{ maire_nom }}</p>
-            <p class="text-ink-soft text-sm mt-1">Maire de Jettingen{{ if maire_depuis }} · depuis {{ maire_depuis }}{{ /if }}</p>
-          {{ else }}
-            <p class="text-ink-soft text-sm">Contactez la mairie pour plus d'informations.</p>
-          {{ /if }}
-        </div>
-
-        <div class="border-t border-stone pt-8">
-          <p class="overline text-ink-mute mb-4">Ressources utiles</p>
-          <ul class="space-y-2.5 text-sm">
-            <li><a href="https://www.service-public.fr" target="_blank" rel="noopener" class="text-ink-soft hover:text-ink link-underline inline-flex items-center gap-1.5">Service Public <svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg></a></li>
-            <li><a href="https://www.haut-rhin.gouv.fr" target="_blank" rel="noopener" class="text-ink-soft hover:text-ink link-underline inline-flex items-center gap-1.5">Préfecture du Haut-Rhin <svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg></a></li>
-            <li><a href="https://www.cc-sundgau.fr" target="_blank" rel="noopener" class="text-ink-soft hover:text-ink link-underline inline-flex items-center gap-1.5">CC du Sundgau <svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg></a></li>
-            <li><a href="https://www.caf.fr" target="_blank" rel="noopener" class="text-ink-soft hover:text-ink link-underline inline-flex items-center gap-1.5">CAF du Haut-Rhin <svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg></a></li>
-          </ul>
-        </div>
-
-      </aside>
-    </div>
+      <div>
+        <p class="alm-sc text-rubric mb-3">Ressources officielles</p>
+        <ul class="alm-meta space-y-2 text-ink">
+          <li><a href="https://www.service-public.fr" target="_blank" rel="noopener" class="link-grow">Service-public.fr ↗</a></li>
+          <li><a href="https://www.haut-rhin.gouv.fr" target="_blank" rel="noopener" class="link-grow">Préfecture du Haut-Rhin ↗</a></li>
+          <li><a href="https://www.cc-sundgau.fr" target="_blank" rel="noopener" class="link-grow">CC du Sundgau ↗</a></li>
+          <li><a href="https://www.caf.fr" target="_blank" rel="noopener" class="link-grow">CAF du Haut-Rhin ↗</a></li>
+        </ul>
+      </div>
+    </aside>
   </div>
 
+  <div class="fleuron"><span>⁂</span></div>
 </main>
