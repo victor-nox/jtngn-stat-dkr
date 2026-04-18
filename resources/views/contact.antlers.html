@@ -107,6 +107,20 @@
                 >{{ old:message }}</textarea>
               </div>
 
+              <!-- RGPD Consent -->
+              <div class="flex items-start gap-3">
+                <input
+                  type="checkbox"
+                  id="rgpd_consent"
+                  name="rgpd_consent"
+                  required
+                  class="mt-1 h-4 w-4 rounded border-outline-variant text-primary focus:ring-primary"
+                >
+                <label for="rgpd_consent" class="text-sm text-on-surface-variant leading-relaxed">
+                  J'accepte que mes donnees personnelles soient traitees par la mairie de Jettingen dans le cadre de cette demande de contact. Ces donnees ne seront pas transmises a des tiers et seront conservees pendant une duree maximale de 12 mois. *
+                </label>
+              </div>
+
               <!-- Submit -->
               <div>
                 <button type="submit" class="bg-primary hover:bg-surface-tint text-on-primary px-8 py-3 rounded-md font-medium transition-colors inline-flex items-center gap-2">

@@ -164,7 +164,7 @@ return [
     */
 
     'impersonate' => [
-        'enabled' => env('STATAMIC_IMPERSONATE_ENABLED', true),
+        'enabled' => env('STATAMIC_IMPERSONATE_ENABLED', false),
         'redirect' => env('STATAMIC_IMPERSONATE_REDIRECT', null),
     ],
 
@@ -204,7 +204,7 @@ return [
     |
     */
 
-    'two_factor_enforced_roles' => [],
+    'two_factor_enforced_roles' => ['*'],
 
     /*
     |--------------------------------------------------------------------------

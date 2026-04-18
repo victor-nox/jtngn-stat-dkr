@@ -15,7 +15,8 @@ FROM php:8.4-cli
 RUN apt-get update && apt-get install -y --no-install-recommends \
     libicu-dev libzip-dev libgd-dev libxml2-dev libcurl4-openssl-dev \
     && docker-php-ext-install intl zip gd bcmath xml curl ctype fileinfo pcntl sockets \
-    && apt-get clean && rm -rf /var/lib/apt/lists/*
+    && apt-get clean && rm -rf /var/lib/apt/lists/* \
+    && echo "expose_php = Off" > /usr/local/etc/php/conf.d/security.ini
 
 # Install Composer
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
