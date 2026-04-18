@@ -3,22 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{{ title ?? site:name }} | {{ site_settings:site_name ?? 'Jettingen' }}</title>
+  <meta name="theme-color" content="#f5f0e6">
+  <meta name="description" content="{{ meta_description ?? 'Site officiel de la commune de Jettingen — village du Sundgau, Haut-Rhin, Alsace.' }}">
+  <title>{{ title ?? site:name }} — {{ site_settings:site_name ?? 'Jettingen' }}</title>
 
-  <!-- Google Fonts -->
+  <!-- Google Fonts: Fraunces (editorial serif) + Public Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..600,30..100,0..1;1,9..144,300..500,50..100,0..1&family=Public+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 
-  <!-- Material Symbols -->
+  <!-- Material Symbols (sparse — only used for a few UI icons) -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
 
   {{ vite src="resources/js/site.js|resources/css/site.css" }}
 </head>
 
-<body class="font-body bg-background text-on-background">
+<body class="font-body bg-linen text-ink antialiased">
   <!-- Skip to main content -->
-  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-primary focus:text-on-primary focus:px-4 focus:py-2 focus:rounded">
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-ink focus:text-linen focus:px-4 focus:py-2">
     Passer au contenu principal
   </a>
 

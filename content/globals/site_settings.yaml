@@ -1,1 +1,23 @@
-title: 'Parametres du Site'
+title: 'Paramètres du Site'
+data:
+  site_name: Jettingen
+  site_tagline: 'Village du Sundgau — Haut-Rhin'
+  address: |
+    Mairie de Jettingen
+    1, rue de la Mairie
+    68130 Jettingen
+  phone: '03 89 40 60 20'
+  email: mairie@jettingen.fr
+  opening_hours: |
+    Lundi      14h00 – 17h00
+    Mardi      09h00 – 12h00
+    Mercredi   fermée
+    Jeudi      09h00 – 12h00
+    Vendredi   17h00 – 19h00
+  postal_code: '68130'
+  population: '2163'
+  altitude: '403'
+  founded: '1274'
+  intercommunality: 'Communauté de communes Sundgau'
+  mayor_name: 'Jean-Paul Gérard'
+  mayor_since: '2014'

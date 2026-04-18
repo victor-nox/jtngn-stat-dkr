@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 24" role="img" aria-label="ornement">
+  <g fill="#964824">
+    <!-- Alsatian 8-point star centered -->
+    <path d="M100 2 L103 10 L111 12 L103 14 L100 22 L97 14 L89 12 L97 10 Z"/>
+  </g>
+  <g stroke="#d9cfb9" stroke-width="1">
+    <line x1="0" y1="12" x2="84" y2="12"/>
+    <line x1="116" y1="12" x2="200" y2="12"/>
+  </g>
+</svg>

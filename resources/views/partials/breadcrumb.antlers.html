@@ -1,14 +1,13 @@
-<!-- Breadcrumb -->
-<div class="max-w-7xl mx-auto px-8 pt-6">
-  <nav aria-label="Chemin de navigation" class="text-sm text-on-surface-variant">
+<div class="max-w-7xl mx-auto px-6 lg:px-10 pt-8">
+  <nav aria-label="Fil d'Ariane" class="text-xs overline text-ink-mute">
     <ol class="flex items-center gap-2">
-      <li><a href="/" class="hover:text-primary transition-colors">Accueil</a></li>
+      <li><a href="/" class="hover:text-ink transition-colors">Accueil</a></li>
       {{ if parent }}
-        <li><span class="material-symbols-outlined text-base align-middle">chevron_right</span></li>
-        <li><a href="{{ parent:url }}" class="hover:text-primary transition-colors">{{ parent:title }}</a></li>
+        <li aria-hidden="true" class="opacity-40">/</li>
+        <li><a href="{{ parent:url }}" class="hover:text-ink transition-colors">{{ parent:title }}</a></li>
       {{ /if }}
-      <li><span class="material-symbols-outlined text-base align-middle">chevron_right</span></li>
-      <li class="text-on-surface font-medium" aria-current="page">{{ title }}</li>
+      <li aria-hidden="true" class="opacity-40">/</li>
+      <li class="text-ink" aria-current="page">{{ title }}</li>
     </ol>
   </nav>
 </div>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Marché de Noël">
+  <rect width="800" height="500" fill="#f5f0e6"/>
+  <!-- snow scatter -->
+  <g fill="#5c6b7a" opacity="0.4">
+    <circle cx="80" cy="70" r="2"/>
+    <circle cx="180" cy="120" r="2"/>
+    <circle cx="260" cy="50" r="1.5"/>
+    <circle cx="420" cy="90" r="2"/>
+    <circle cx="540" cy="40" r="1.5"/>
+    <circle cx="660" cy="100" r="2"/>
+    <circle cx="730" cy="60" r="1.5"/>
+    <circle cx="120" cy="160" r="1.5"/>
+    <circle cx="590" cy="150" r="2"/>
+  </g>
+  <!-- Alsatian stars -->
+  <g fill="#964824">
+    <path d="M140 200 L147 220 L167 225 L147 230 L140 250 L133 230 L113 225 L133 220 Z"/>
+    <path d="M660 180 L667 200 L687 205 L667 210 L660 230 L653 210 L633 205 L653 200 Z"/>
+    <path d="M400 150 L410 180 L440 188 L410 196 L400 226 L390 196 L360 188 L390 180 Z"/>
+  </g>
+  <!-- market stalls -->
+  <g fill="none" stroke="#14422d" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="round">
+    <!-- stall 1 -->
+    <rect x="100" y="300" width="180" height="130"/>
+    <path d="M90 300 L190 230 L290 300"/>
+    <line x1="140" y1="430" x2="140" y2="340"/>
+    <line x1="240" y1="430" x2="240" y2="340"/>
+    <line x1="140" y1="340" x2="240" y2="340"/>
+    <!-- stall 2 -->
+    <rect x="320" y="300" width="180" height="130"/>
+    <path d="M310 300 L410 230 L510 300"/>
+    <line x1="410" y1="430" x2="410" y2="340"/>
+    <circle cx="410" cy="365" r="8"/>
+    <!-- stall 3 -->
+    <rect x="540" y="300" width="180" height="130"/>
+    <path d="M530 300 L630 230 L730 300"/>
+    <line x1="580" y1="430" x2="580" y2="340"/>
+    <line x1="680" y1="430" x2="680" y2="340"/>
+    <line x1="580" y1="340" x2="680" y2="340"/>
+  </g>
+  <!-- rust roof bunting -->
+  <g fill="#964824">
+    <path d="M90 300 L130 310 L90 320 Z"/>
+    <path d="M290 300 L250 310 L290 320 Z"/>
+    <path d="M310 300 L350 310 L310 320 Z"/>
+    <path d="M510 300 L470 310 L510 320 Z"/>
+    <path d="M530 300 L570 310 L530 320 Z"/>
+    <path d="M730 300 L690 310 L730 320 Z"/>
+  </g>
+  <!-- pine tree between stalls -->
+  <g fill="#14422d">
+    <path d="M400 280 L415 240 L430 280 Z"/>
+    <path d="M400 260 L415 210 L430 260 Z"/>
+    <path d="M400 240 L415 190 L430 240 Z"/>
+    <rect x="412" y="280" width="6" height="10"/>
+  </g>
+  <line x1="0" y1="430" x2="800" y2="430" stroke="#14422d" stroke-width="1"/>
+</svg>

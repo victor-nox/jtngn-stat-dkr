@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Tri sélectif">
+  <rect width="800" height="500" fill="#f5f0e6"/>
+  <!-- ground -->
+  <line x1="0" y1="430" x2="800" y2="430" stroke="#14422d" stroke-width="1.5"/>
+  <!-- three bins -->
+  <g stroke="#14422d" stroke-width="2.5" fill="none" stroke-linecap="square">
+    <!-- bin 1 - jaune (yellow/ochre for emballages) -->
+    <path d="M170 430 L190 180 L290 180 L310 430 Z"/>
+    <rect x="200" y="160" width="80" height="30"/>
+    <!-- bin 2 - vert (green for verre) -->
+    <path d="M360 430 L380 180 L480 180 L500 430 Z"/>
+    <rect x="390" y="160" width="80" height="30"/>
+    <!-- bin 3 - marron (brown/rust for biodéchets) -->
+    <path d="M550 430 L570 180 L670 180 L690 430 Z"/>
+    <rect x="580" y="160" width="80" height="30"/>
+  </g>
+  <!-- fills -->
+  <g opacity="0.12">
+    <path d="M170 430 L190 180 L290 180 L310 430 Z" fill="#b8803a"/>
+    <path d="M360 430 L380 180 L480 180 L500 430 Z" fill="#14422d"/>
+    <path d="M550 430 L570 180 L670 180 L690 430 Z" fill="#964824"/>
+  </g>
+  <!-- symbols on bins -->
+  <g stroke="#14422d" stroke-width="2" fill="none" stroke-linecap="round">
+    <!-- recycling arrows bin 1 -->
+    <path d="M220 260 L260 260 L245 240 M260 260 L250 280"/>
+    <path d="M240 320 L220 320 L230 300 M220 320 L240 310"/>
+    <!-- bottle bin 2 -->
+    <path d="M415 240 L415 280 Q 415 300 435 300 Q 455 300 455 280 L455 240 Z"/>
+    <rect x="425" y="225" width="20" height="15"/>
+    <!-- leaf bin 3 -->
+    <path d="M605 260 Q 630 240 660 260 Q 640 310 605 300 Q 605 280 605 260 Z"/>
+    <line x1="605" y1="300" x2="635" y2="265"/>
+  </g>
+  <!-- labels -->
+  <g font-family="Public Sans, sans-serif" font-size="12" fill="#1a1e1a" text-anchor="middle" letter-spacing="1.5" font-weight="600">
+    <text x="240" y="460">EMBALLAGES</text>
+    <text x="430" y="460">VERRE</text>
+    <text x="620" y="460">BIODÉCHETS</text>
+  </g>
+  <!-- tiny leaves floating -->
+  <g fill="#6b8a5a">
+    <ellipse cx="80" cy="100" rx="10" ry="5" transform="rotate(-30 80 100)"/>
+    <ellipse cx="730" cy="110" rx="10" ry="5" transform="rotate(20 730 110)"/>
+    <ellipse cx="400" cy="60" rx="10" ry="5" transform="rotate(10 400 60)"/>
+  </g>
+</svg>

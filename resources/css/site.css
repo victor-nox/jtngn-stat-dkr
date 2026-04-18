@@ -4,96 +4,271 @@
 @source "../../content";
 
 /* ============================================
-   Jettingen.fr — Custom Theme
+   Jettingen.fr — Sundgau Editorial
+   Inspired by Vosges sandstone, Alsatian forests,
+   and the provincial gazettes of the Sundgau.
    ============================================ */
 
 @theme {
-  /* Color System — Material Design 3 inspired */
-  --color-surface-container-high: #e9e8e4;
-  --color-primary-fixed: #bceecf;
-  --color-tertiary: #0b3b6d;
-  --color-tertiary-fixed-dim: #a7c8ff;
-  --color-primary: #14422d;
-  --color-error-container: #ffdad6;
-  --color-primary-container: #2d5a43;
-  --color-tertiary-fixed: #d5e3ff;
-  --color-surface-container: #efeeea;
-  --color-on-primary-fixed: #002112;
-  --color-on-tertiary: #ffffff;
-  --color-inverse-on-surface: #f2f1ed;
-  --color-surface-container-highest: #e3e2df;
-  --color-surface-container-lowest: #ffffff;
-  --color-on-secondary: #ffffff;
-  --color-inverse-surface: #2f312e;
-  --color-outline-variant: #c0c9c1;
-  --color-on-surface-variant: #414943;
-  --color-tertiary-container: #2b5286;
-  --color-surface-variant: #e3e2df;
-  --color-secondary-container: #fd9a6f;
-  --color-surface: #faf9f5;
-  --color-on-tertiary-container: #a3c6ff;
-  --color-surface-dim: #dbdad6;
-  --color-inverse-primary: #a1d1b4;
-  --color-background: #faf9f5;
-  --color-on-background: #1b1c1a;
-  --color-on-secondary-container: #76300d;
-  --color-secondary: #964824;
-  --color-on-error: #ffffff;
+  /* — Landscape palette ———————————————————————— */
+  --color-linen: #f5f0e6;        /* warm cream — page background */
+  --color-paper: #fbf8ef;        /* raised surfaces, cards */
+  --color-paper-deep: #efe8d7;   /* recessed / hover */
+  --color-stone: #d9cfb9;        /* sandstone — dividers */
+  --color-stone-deep: #b9ad92;
+  --color-ink: #1a1e1a;          /* near-black text */
+  --color-ink-soft: #52564f;     /* secondary text */
+  --color-ink-mute: #8a8d82;     /* tertiary text, meta */
+
+  --color-forest: #14422d;       /* Sundgau tannen-grün */
+  --color-forest-deep: #0d2b1d;
+  --color-forest-soft: #2d5a43;
+  --color-moss: #6b8a5a;
+
+  --color-rust: #964824;         /* Vosges sandstone accent */
+  --color-rust-deep: #6e3218;
+  --color-ochre: #b8803a;        /* wheat / harvest */
+  --color-slate: #5c6b7a;        /* étang water */
+  --color-slate-deep: #3a4550;
+
+  --color-error: #a3281c;
+  --color-error-soft: #f5e6e3;
+
+  /* — Compatibility aliases (legacy templates) —— */
+  --color-primary: var(--color-forest);
+  --color-primary-container: var(--color-forest-soft);
+  --color-secondary: var(--color-rust);
+  --color-tertiary: var(--color-slate);
+  --color-surface: var(--color-linen);
+  --color-background: var(--color-linen);
+  --color-surface-container-lowest: var(--color-paper);
+  --color-surface-container-low: var(--color-paper);
+  --color-surface-container: var(--color-paper-deep);
+  --color-surface-container-high: var(--color-paper-deep);
+  --color-surface-container-highest: var(--color-paper-deep);
+  --color-surface-variant: var(--color-paper-deep);
+  --color-surface-tint: var(--color-forest-soft);
   --color-on-primary: #ffffff;
-  --color-on-surface: #1b1c1a;
-  --color-secondary-fixed-dim: #ffb597;
-  --color-surface-bright: #faf9f5;
-  --color-error: #ba1a1a;
-  --color-on-error-container: #93000a;
-  --color-on-primary-fixed-variant: #224f39;
-  --color-surface-container-low: #f4f4f0;
-  --color-outline: #717973;
-  --color-secondary-fixed: #ffdbcd;
-  --color-surface-tint: #3a674f;
+  --color-on-secondary: #ffffff;
+  --color-on-tertiary: #ffffff;
+  --color-on-surface: var(--color-ink);
+  --color-on-background: var(--color-ink);
+  --color-on-surface-variant: var(--color-ink-soft);
+  --color-outline: var(--color-stone-deep);
+  --color-outline-variant: var(--color-stone);
+  --color-on-primary-fixed: #ffffff;
+  --color-inverse-primary: #a1c9ad;
+  --color-inverse-surface: var(--color-ink);
+  --color-inverse-on-surface: var(--color-linen);
 
-  /* Typography */
-  --font-headline: "Noto Serif", serif;
-  --font-body: "Public Sans", system-ui, sans-serif;
-  --font-label: "Public Sans", system-ui, sans-serif;
+  /* — Typography ————————————————————————————— */
+  --font-display:  "Fraunces", "Noto Serif", Georgia, serif;
+  --font-headline: "Fraunces", "Noto Serif", Georgia, serif;
+  --font-body:     "Public Sans", system-ui, sans-serif;
+  --font-label:    "Public Sans", system-ui, sans-serif;
+  --font-mono:     "JetBrains Mono", ui-monospace, monospace;
 }
 
-/* Material Symbols Outlined configuration */
-.material-symbols-outlined {
-  font-variation-settings:
-    'FILL' 0,
-    'wght' 400,
-    'GRAD' 0,
-    'opsz' 24;
+/* — Font variable axis defaults (Fraunces) ————— */
+.font-display,
+.font-headline {
+  font-optical-sizing: auto;
+  font-variation-settings: "SOFT" 50, "WONK" 0;
 }
 
-/* Editorial shadow for cards */
-.editorial-shadow {
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.02);
+/* — Editorial typography ——————————————————————— */
+.display-xl {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(3rem, 7vw + 1rem, 7.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.025em;
+  font-variation-settings: "SOFT" 30, "WONK" 0, "opsz" 144;
 }
 
-/* Prose customization */
+.display-lg {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.25rem, 4.5vw + 1rem, 4.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  font-variation-settings: "SOFT" 40, "opsz" 96;
+}
+
+.headline-serif {
+  font-family: var(--font-headline);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.headline-italic {
+  font-family: var(--font-headline);
+  font-style: italic;
+  font-weight: 400;
+  font-variation-settings: "SOFT" 80, "opsz" 48;
+}
+
+.overline {
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-ink-mute);
+}
+
+.dateline {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+}
+
+.drop-cap::first-letter {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 5.5em;
+  float: left;
+  line-height: 0.85;
+  margin: 0.08em 0.08em 0 -0.02em;
+  color: var(--color-forest);
+  font-variation-settings: "SOFT" 30, "opsz" 144;
+}
+
+/* — Hairline dividers ——————————————————————————— */
+.rule {
+  border: 0;
+  border-top: 1px solid var(--color-stone);
+}
+
+.rule-ink {
+  border: 0;
+  border-top: 1px solid var(--color-ink);
+}
+
+.rule-double {
+  border: 0;
+  border-top: 3px double var(--color-ink);
+}
+
+/* — Paper grain (subtle) ——————————————————————— */
+.paper-grain {
+  position: relative;
+}
+.paper-grain::before {
+  content: "";
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(20,66,45,0.02) 0, transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(150,72,36,0.015) 0, transparent 50%);
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+
+/* — Alsatian star divider ——————————————————————— */
+.ornament {
+  display: inline-block;
+  color: var(--color-rust);
+  font-family: var(--font-display);
+  font-style: italic;
+  letter-spacing: 0.5em;
+}
+
+/* — Buttons (editorial) ———————————————————————— */
+.btn-ink {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: var(--color-ink);
+  color: var(--color-linen);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  transition: background 180ms ease;
+}
+.btn-ink:hover { background: var(--color-forest); }
+
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid var(--color-ink);
+  color: var(--color-ink);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  transition: background 180ms ease, color 180ms ease;
+}
+.btn-ghost:hover { background: var(--color-ink); color: var(--color-linen); }
+
+/* — Editorial link underline ——————————————————— */
+.link-underline {
+  background-image: linear-gradient(var(--color-forest), var(--color-forest));
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size 200ms ease;
+}
+.link-underline:hover { background-size: 100% 2px; }
+
+/* — Stat number (giant) ———————————————————————— */
+.stat-number {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--color-forest);
+  font-variation-settings: "SOFT" 40, "opsz" 96;
+}
+
+/* — Prose customization ——————————————————————— */
+.prose {
+  color: var(--color-ink-soft);
+  font-family: var(--font-body);
+  line-height: 1.75;
+}
 .prose a {
-  color: var(--color-primary);
+  color: var(--color-forest);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
-
-.prose a:hover {
-  color: var(--color-surface-tint);
-}
-
+.prose a:hover { color: var(--color-rust); }
 .prose h2,
 .prose h3,
 .prose h4 {
   font-family: var(--font-headline);
-  color: var(--color-on-surface);
+  color: var(--color-ink);
+  font-weight: 500;
+  letter-spacing: -0.01em;
 }
+.prose h2 { font-size: 1.75rem; margin-top: 2.5rem; margin-bottom: 0.75rem; }
+.prose h3 { font-size: 1.35rem; margin-top: 2rem; margin-bottom: 0.5rem; }
+.prose strong { color: var(--color-ink); font-weight: 600; }
+.prose ul > li::marker { color: var(--color-rust); }
 
-/* Smooth scroll */
-html {
-  scroll-behavior: smooth;
-}
+/* — Smooth + a11y ——————————————————————————————— */
+html { scroll-behavior: smooth; }
+body { background: var(--color-linen); color: var(--color-ink); }
 
-/* Focus visible for accessibility */
 :focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 2px;
+  outline: 2px solid var(--color-forest);
+  outline-offset: 3px;
+}
+
+/* — Material symbols (kept for a few legacy icons) — */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+}
+
+/* — Reveal on scroll (handled in JS) ———————————— */
+.reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 700ms ease, transform 700ms ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }

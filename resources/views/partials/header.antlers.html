@@ -1,84 +1,107 @@
-<!-- Header -->
-<header class="sticky top-0 z-50 bg-surface/95 backdrop-blur-sm border-b border-outline-variant">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex items-center justify-between h-16">
+{{# Editorial header — thin ribbon + serif wordmark + typographic nav #}}
+<div class="bg-ink text-linen/90">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 py-1.5 flex flex-wrap items-center justify-between text-[11px] tracking-[0.15em] uppercase font-medium">
+    <div class="flex items-center gap-3">
+      <span>Sundgau · Haut-Rhin · 68130</span>
+      <span class="opacity-40">·</span>
+      <span class="headline-italic normal-case tracking-normal text-linen/80">Willkomme z'Jettinge</span>
+    </div>
+    <div class="hidden md:flex items-center gap-4">
+      <span>{{ now format="l d F Y" }}</span>
+      <span class="opacity-40">·</span>
+      <span>{{ site_settings:population ?? '2 163' }} habitants</span>
+    </div>
+  </div>
+</div>
 
-      <!-- Logo -->
-      <a href="/" class="flex items-center gap-3 group">
-        <div>
-          <span class="block font-headline text-xl font-bold text-primary leading-tight">Jettingen</span>
-          <span class="block text-xs text-on-surface-variant font-medium tracking-wide">Village du Sundgau</span>
+<header class="sticky top-0 z-50 bg-linen/95 backdrop-blur border-b border-stone">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="flex items-center justify-between h-20">
+
+      {{# Wordmark #}}
+      <a href="/" class="flex items-center gap-4 group">
+        <img src="/img/sundgau-crest.svg" alt="" class="w-9 h-11" aria-hidden="true">
+        <div class="leading-tight">
+          <span class="block font-display text-[1.9rem] font-medium text-ink tracking-tight" style="font-variation-settings:'SOFT' 40,'opsz' 96;">Jettingen</span>
+          <span class="overline text-ink-mute">Commune du Sundgau</span>
         </div>
       </a>
 
-      <!-- Desktop Navigation -->
-      <nav class="hidden lg:flex items-center gap-1" aria-label="Navigation principale">
+      {{# Desktop navigation #}}
+      <nav class="hidden lg:flex items-center gap-8" aria-label="Navigation principale">
         {{ nav:main_nav }}
           <a
             href="{{ url }}"
-            class="px-3 py-2 text-sm {{ if is_current || is_parent }}text-orange-700 border-b-2 border-orange-700 pb-1 font-semibold{{ else }}text-stone-600 font-medium hover:text-primary transition-colors duration-200{{ /if }}"
+            class="relative text-[0.95rem] font-medium transition-colors duration-200 {{ if is_current || is_parent }}text-ink{{ else }}text-ink-soft hover:text-ink{{ /if }}"
           >
             {{ title }}
+            {{ if is_current || is_parent }}
+              <span class="absolute -bottom-2 left-0 right-0 h-[2px] bg-rust"></span>
+            {{ /if }}
           </a>
         {{ /nav:main_nav }}
       </nav>
 
-      <!-- Right Actions -->
-      <div class="flex items-center gap-2">
-        <!-- Search Icon -->
+      {{# Right actions #}}
+      <div class="flex items-center gap-1">
         <button
           type="button"
-          class="p-2 text-on-surface-variant hover:text-primary transition-colors duration-200 rounded-full hover:bg-surface-container"
+          class="p-2 text-ink-soft hover:text-ink transition-colors"
           aria-label="Rechercher"
         >
-          <span class="material-symbols-outlined text-[22px]">search</span>
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/>
+          </svg>
         </button>
-
-        <!-- Mobile Menu Toggle -->
         <button
           type="button"
-          class="lg:hidden p-2 text-on-surface-variant hover:text-primary transition-colors duration-200 rounded-full hover:bg-surface-container"
+          class="lg:hidden p-2 text-ink-soft hover:text-ink transition-colors"
           id="mobile-menu-toggle"
           aria-label="Ouvrir le menu"
           aria-expanded="false"
           aria-controls="mobile-menu"
         >
-          <span class="material-symbols-outlined text-[24px]" id="menu-icon">menu</span>
+          <svg id="menu-icon-open" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <svg id="menu-icon-close" class="hidden" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M6 18L18 6"/>
+          </svg>
         </button>
       </div>
     </div>
   </div>
 
-  <!-- Mobile Menu -->
-  <div id="mobile-menu" class="hidden lg:hidden border-t border-outline-variant bg-surface">
-    <nav class="max-w-7xl mx-auto px-4 py-4 space-y-1" aria-label="Navigation mobile">
+  {{# Mobile menu #}}
+  <div id="mobile-menu" class="hidden lg:hidden border-t border-stone bg-linen">
+    <nav class="max-w-7xl mx-auto px-6 py-4" aria-label="Navigation mobile">
       {{ nav:main_nav }}
         <a
           href="{{ url }}"
-          class="block px-4 py-3 rounded-xl text-sm {{ if is_current || is_parent }}text-orange-700 bg-orange-50 font-semibold{{ else }}text-stone-600 font-medium hover:bg-surface-container hover:text-primary transition-colors duration-200{{ /if }}"
+          class="flex items-center justify-between py-3 border-b border-stone/60 text-[0.95rem] {{ if is_current || is_parent }}text-ink font-semibold{{ else }}text-ink-soft hover:text-ink{{ /if }}"
         >
-          {{ title }}
+          <span>{{ title }}</span>
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
         </a>
       {{ /nav:main_nav }}
     </nav>
   </div>
 </header>
 
-<!-- Mobile Menu Script -->
 <script>
   (function() {
     const toggle = document.getElementById('mobile-menu-toggle');
     const menu = document.getElementById('mobile-menu');
-    const icon = document.getElementById('menu-icon');
-
-    if (toggle && menu && icon) {
-      toggle.addEventListener('click', function() {
-        const isOpen = !menu.classList.contains('hidden');
-        menu.classList.toggle('hidden');
-        icon.textContent = isOpen ? 'menu' : 'close';
-        toggle.setAttribute('aria-expanded', !isOpen);
-        toggle.setAttribute('aria-label', isOpen ? 'Ouvrir le menu' : 'Fermer le menu');
-      });
-    }
+    const open = document.getElementById('menu-icon-open');
+    const close = document.getElementById('menu-icon-close');
+    if (!toggle || !menu) return;
+    toggle.addEventListener('click', function() {
+      const isHidden = menu.classList.contains('hidden');
+      menu.classList.toggle('hidden');
+      open.classList.toggle('hidden', isHidden);
+      close.classList.toggle('hidden', !isHidden);
+      toggle.setAttribute('aria-expanded', isHidden);
+      toggle.setAttribute('aria-label', isHidden ? 'Fermer le menu' : 'Ouvrir le menu');
+    });
   })();
 </script>

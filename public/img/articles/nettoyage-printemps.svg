@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Nettoyage de printemps">
+  <rect width="800" height="500" fill="#f5f0e6"/>
+  <!-- arcing branch with leaves -->
+  <g fill="none" stroke="#14422d" stroke-width="2.5" stroke-linecap="round">
+    <path d="M60 420 Q 300 60 740 260"/>
+    <!-- smaller branches -->
+    <path d="M220 260 Q 240 230 270 240"/>
+    <path d="M380 140 Q 410 125 440 145"/>
+    <path d="M560 180 Q 590 165 620 195"/>
+  </g>
+  <!-- leaves as teardrops -->
+  <g fill="#6b8a5a">
+    <ellipse cx="260" cy="230" rx="14" ry="7" transform="rotate(-30 260 230)"/>
+    <ellipse cx="430" cy="135" rx="14" ry="7" transform="rotate(20 430 135)"/>
+    <ellipse cx="610" cy="188" rx="14" ry="7" transform="rotate(-10 610 188)"/>
+    <ellipse cx="180" cy="320" rx="14" ry="7" transform="rotate(-55 180 320)"/>
+    <ellipse cx="340" cy="170" rx="14" ry="7" transform="rotate(-15 340 170)"/>
+    <ellipse cx="500" cy="140" rx="14" ry="7" transform="rotate(5 500 140)"/>
+    <ellipse cx="680" cy="230" rx="14" ry="7" transform="rotate(25 680 230)"/>
+  </g>
+  <!-- rust accent flowers -->
+  <g fill="#964824">
+    <circle cx="300" cy="190" r="5"/>
+    <circle cx="475" cy="148" r="5"/>
+    <circle cx="645" cy="210" r="5"/>
+  </g>
+  <!-- ground line -->
+  <line x1="0" y1="460" x2="800" y2="460" stroke="#14422d" stroke-width="1"/>
+  <!-- broom -->
+  <g fill="none" stroke="#14422d" stroke-width="2" stroke-linecap="round">
+    <line x1="150" y1="460" x2="220" y2="350"/>
+    <path d="M140 470 L130 455 L145 445 L160 455 L175 445 L190 455 L205 445 L220 460"/>
+  </g>
+  <g fill="#b8803a">
+    <path d="M140 470 L130 455 L145 445 L160 455 L175 445 L190 455 L205 445 L220 460 Z" opacity="0.3"/>
+  </g>
+</svg>

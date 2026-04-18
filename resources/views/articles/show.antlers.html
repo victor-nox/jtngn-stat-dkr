@@ -1,60 +1,94 @@
 <main id="main" role="main">
 
-  <!-- Breadcrumb -->
-  <div class="max-w-7xl mx-auto px-8 pt-6">
-    <nav aria-label="Chemin de navigation" class="text-sm text-on-surface-variant">
-      <ol class="flex items-center gap-2">
-        <li><a href="/" class="hover:text-primary transition-colors">Accueil</a></li>
-        <li><span class="material-symbols-outlined text-base align-middle">chevron_right</span></li>
-        <li><a href="/actualites" class="hover:text-primary transition-colors">Actualites</a></li>
-        <li><span class="material-symbols-outlined text-base align-middle">chevron_right</span></li>
-        <li class="text-on-surface font-medium" aria-current="page">{{ title }}</li>
-      </ol>
-    </nav>
-  </div>
+  {{ partial:partials/breadcrumb }}
 
-  <!-- Article Content -->
-  <div class="max-w-7xl mx-auto px-8 py-10">
-    <div class="max-w-3xl">
+  {{# Article header — editorial #}}
+  <article class="max-w-7xl mx-auto px-6 lg:px-10 pt-10 pb-20">
 
-      <!-- Meta -->
-      <div class="flex items-center gap-3 mb-4">
-        <time class="text-sm text-on-surface-variant">{{ date format="d M Y" }}</time>
-        {{ if category }}
-          <span class="text-xs font-medium bg-primary/10 text-primary px-2 py-0.5 rounded-full">
-            {{ category }}
-          </span>
-        {{ /if }}
-      </div>
-
-      <!-- Title -->
-      <h1 class="font-headline text-4xl font-bold text-on-surface mb-8">{{ title }}</h1>
-
-      <!-- Cover Image -->
-      {{ if cover_image }}
-        {{ cover_image }}
-          <img
-            src="{{ glide:url width="900" height="500" fit="crop" }}"
-            alt="{{ title }}"
-            class="w-full rounded-xl mb-8 object-cover"
-          >
-        {{ /cover_image }}
+    <header class="max-w-3xl mx-auto text-center mb-12">
+      <p class="dateline mb-6">
+        <time>{{ date format="d F Y" }}</time>
+        {{ if category }}<span class="opacity-40 mx-2">·</span><span class="text-rust">{{ category }}</span>{{ /if }}
+      </p>
+      <h1 class="display-lg text-ink mb-6">{{ title }}</h1>
+      {{ if lead }}
+        <p class="font-display text-xl lg:text-2xl leading-snug text-ink-soft italic" style="font-variation-settings:'SOFT' 70,'opsz' 48;">
+          {{ lead }}
+        </p>
       {{ /if }}
+      <div class="mt-8 flex items-center justify-center gap-6">
+        <span class="h-px w-16 bg-ink"></span>
+        <span class="ornament text-rust">✦</span>
+        <span class="h-px w-16 bg-ink"></span>
+      </div>
+    </header>
 
-      <!-- Content -->
-      <div class="prose prose-lg max-w-none text-on-surface-variant leading-relaxed">
+    {{# Cover (full-bleed within container) #}}
+    {{ if cover }}
+      <figure class="mb-14">
+        <img src="{{ cover }}" alt="{{ title }}" class="w-full aspect-[21/9] object-cover bg-paper border border-stone">
+      </figure>
+    {{ elseif cover_image }}
+      <figure class="mb-14">
+        {{ cover_image }}
+          <img src="{{ glide:url width="1600" height="685" fit="crop" }}" alt="{{ title }}" class="w-full aspect-[21/9] object-cover">
+        {{ /cover_image }}
+      </figure>
+    {{ /if }}
+
+    {{# Article body — narrow column with drop cap #}}
+    <div class="max-w-3xl mx-auto">
+      <div class="prose prose-lg max-w-none drop-cap">
         {{ content }}
       </div>
 
-      <!-- Back Link -->
-      <div class="mt-10 pt-6 border-t border-outline-variant">
-        <a href="/actualites" class="text-primary font-medium hover:underline inline-flex items-center gap-1">
-          <span class="material-symbols-outlined text-base">arrow_back</span>
-          Retour aux actualites
+      {{# Back link #}}
+      <div class="mt-16 pt-8 border-t border-stone flex items-center justify-between">
+        <a href="/actualites" class="inline-flex items-center gap-2 link-underline text-sm font-medium text-ink">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          Retour à la gazette
         </a>
+        <span class="overline text-ink-mute hidden sm:inline">Commune de Jettingen</span>
       </div>
-
     </div>
-  </div>
+  </article>
+
+  {{# Related / other news #}}
+  <section class="border-t border-stone bg-paper/60 paper-grain">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 py-20">
+      <header class="flex items-end justify-between mb-10 border-b border-ink pb-4">
+        <div>
+          <p class="overline text-ink-mute">Continuer la lecture</p>
+          <h2 class="font-display text-3xl font-medium text-ink mt-2 tracking-tight" style="font-variation-settings:'SOFT' 50,'opsz' 72;">Dans la gazette</h2>
+        </div>
+        <a href="/actualites" class="hidden sm:inline link-underline text-sm font-medium text-ink">Voir tout →</a>
+      </header>
+
+      {{ collection:articles sort="date:desc" limit="3" filter="slug:not:{{ slug }}" as="others" }}
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+          {{ others }}
+            <article>
+              <a href="{{ url }}" class="group block">
+                {{ if cover }}
+                  <img src="{{ cover }}" alt="{{ title }}" class="w-full aspect-[16/10] object-cover bg-linen mb-4">
+                {{ elseif cover_image }}
+                  {{ cover_image }}
+                    <img src="{{ glide:url width="500" height="313" fit="crop" }}" alt="{{ title }}" class="w-full aspect-[16/10] object-cover mb-4">
+                  {{ /cover_image }}
+                {{ /if }}
+                <p class="dateline mb-2">
+                  <time>{{ date format="d F Y" }}</time>
+                  {{ if category }}<span class="opacity-40 mx-2">·</span><span class="text-rust">{{ category }}</span>{{ /if }}
+                </p>
+                <h3 class="font-display text-xl font-medium text-ink leading-snug tracking-tight group-hover:text-forest transition-colors" style="font-variation-settings:'SOFT' 50,'opsz' 48;">
+                  {{ title }}
+                </h3>
+              </a>
+            </article>
+          {{ /others }}
+        </div>
+      {{ /collection:articles }}
+    </div>
+  </section>
 
 </main>

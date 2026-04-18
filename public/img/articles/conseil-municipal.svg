@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Conseil municipal — mairie">
+  <rect width="800" height="500" fill="#f5f0e6"/>
+  <g fill="none" stroke="#14422d" stroke-width="2" stroke-linecap="square">
+    <!-- horizon -->
+    <line x1="0" y1="400" x2="800" y2="400"/>
+    <!-- mairie main body -->
+    <rect x="220" y="200" width="360" height="200"/>
+    <!-- roof -->
+    <path d="M210 200 L400 100 L590 200 Z"/>
+    <!-- bell tower -->
+    <rect x="370" y="60" width="60" height="140"/>
+    <path d="M360 60 L400 20 L440 60 Z"/>
+    <!-- tower windows -->
+    <rect x="385" y="90" width="30" height="40"/>
+    <!-- clock -->
+    <circle cx="400" cy="155" r="14"/>
+    <line x1="400" y1="155" x2="400" y2="147"/>
+    <line x1="400" y1="155" x2="406" y2="158"/>
+    <!-- door -->
+    <rect x="380" y="300" width="40" height="100"/>
+    <path d="M380 300 Q400 285 420 300"/>
+    <!-- windows row -->
+    <rect x="255" y="250" width="40" height="60"/>
+    <rect x="315" y="250" width="40" height="60"/>
+    <rect x="445" y="250" width="40" height="60"/>
+    <rect x="505" y="250" width="40" height="60"/>
+    <!-- steps -->
+    <line x1="350" y1="410" x2="450" y2="410"/>
+    <line x1="340" y1="420" x2="460" y2="420"/>
+  </g>
+  <g fill="#964824">
+    <!-- flag -->
+    <rect x="399" y="10" width="2" height="20"/>
+    <path d="M401 10 L425 14 L401 22 Z"/>
+  </g>
+  <g fill="none" stroke="#b8803a" stroke-width="1.5" opacity="0.6">
+    <!-- tree silhouettes flanking -->
+    <path d="M90 400 L90 330 M70 340 Q90 310 110 340"/>
+    <path d="M710 400 L710 330 M690 340 Q710 310 730 340"/>
+  </g>
+</svg>

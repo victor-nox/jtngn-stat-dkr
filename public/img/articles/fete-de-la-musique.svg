@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Fête de la musique">
+  <rect width="800" height="500" fill="#f5f0e6"/>
+  <!-- staff lines (wavy) -->
+  <g fill="none" stroke="#14422d" stroke-width="1.5">
+    <path d="M40 120 Q 400 80 760 140"/>
+    <path d="M40 160 Q 400 120 760 180"/>
+    <path d="M40 200 Q 400 160 760 220"/>
+    <path d="M40 240 Q 400 200 760 260"/>
+    <path d="M40 280 Q 400 240 760 300"/>
+  </g>
+  <!-- notes -->
+  <g fill="#14422d">
+    <ellipse cx="160" cy="160" rx="14" ry="10" transform="rotate(-15 160 160)"/>
+    <rect x="173" y="80" width="2" height="80"/>
+    <ellipse cx="320" cy="140" rx="14" ry="10" transform="rotate(-15 320 140)"/>
+    <rect x="333" y="60" width="2" height="80"/>
+    <ellipse cx="480" cy="160" rx="14" ry="10" transform="rotate(-15 480 160)"/>
+    <rect x="493" y="80" width="2" height="80"/>
+    <ellipse cx="640" cy="200" rx="14" ry="10" transform="rotate(-15 640 200)"/>
+    <rect x="653" y="120" width="2" height="80"/>
+    <!-- beams -->
+    <path d="M175 80 Q 260 55 335 60 L335 72 Q 260 67 175 92 Z"/>
+    <path d="M495 80 Q 580 115 655 120 L655 132 Q 580 127 495 92 Z"/>
+  </g>
+  <!-- rust rest/treble clef mark -->
+  <g fill="none" stroke="#964824" stroke-width="2.5" stroke-linecap="round">
+    <path d="M60 130 C 50 110 70 90 85 100 Q 100 110 90 130 L 75 200 Q 60 250 85 280"/>
+  </g>
+  <!-- village silhouette beneath -->
+  <g fill="#14422d">
+    <path d="M0 450 L0 420 L80 420 L80 400 L120 360 L160 400 L160 420 L250 420 L250 380 L290 340 L330 380 L330 420 L400 420 L400 400 L440 360 L480 400 L480 420 L600 420 L600 390 L650 350 L700 390 L700 420 L800 420 L800 450 Z"/>
+  </g>
+  <!-- ochre moon -->
+  <circle cx="700" cy="90" r="22" fill="#b8803a"/>
+</svg>
