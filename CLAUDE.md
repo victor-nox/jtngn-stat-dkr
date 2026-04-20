@@ -4,6 +4,15 @@
 
 Official website for the commune of Jettingen (Haut-Rhin, Alsace, France). All content is in French. Built with Statamic 6 (flat-file CMS) on Laravel 13, deployed on Railway via Docker.
 
+## Design state (2026-04-20)
+
+Two redesign iterations attempted on `feature/*` branches:
+
+1. **#1 merged — editorial/gazette (Fraunces serif)** — rejected by user as generic AI-slop.
+2. **#2 open — L'Almanach de Jettingen** (branch `feature/almanach-de-jettingen`, commit `1fde047`). Concept: provincial almanach — Bodoni Moda masthead, Newsreader body, IBM Plex Mono ephemeris ribbon with dynamic saints/moon/sun, rubric-red semantic accents, French/Alsatian bilingual touches, Carnet du village, etc. User liked the idea but found it **not readable enough for humans** — design needs another pass before merge.
+
+**Next pass (TBD):** keep the provincial/Sundgau voice but dial back density; improve reading ergonomics (line lengths, type sizes, contrast), reduce the typographic density of the Almanach, probably prune or relegate the ephemeris/Carnet flourishes that compete with the actual municipal information. Home remains the make-or-break page.
+
 ## Tech Stack
 
 - **CMS**: Statamic 6 (`statamic/cms ^6.0`) — flat-file, no database for content
