@@ -1,121 +1,65 @@
-{{# ════════════════════════════════════════════════════════════════
-    L'Almanach de Jettingen — Footer
-    Imprimatur / colophon / poids et mesures finaux
-    ════════════════════════════════════════════════════════════════ #}}
+{{# v3 — Three-band footer.
+    Démarches band can be hidden by setting `hide_demarches_band: true`
+    in the page's front-matter (Phase 4 will use this on /demarches). #}}
 
-<footer class="mt-20 border-t border-ink relative overflow-hidden">
+{{ unless hide_demarches_band }}
+<div class="bg-paper-warm border-t border-rule px-14 py-4 flex flex-wrap items-center gap-x-7 gap-y-3 text-[13px]">
+  <span class="text-[11px] font-bold uppercase tracking-[0.16em] text-gules flex items-center gap-2.5">
+    <span aria-hidden="true" class="block w-4 h-px bg-gules"></span>
+    Démarches courantes
+  </span>
+  <a href="/demarches" class="text-ink font-medium no-underline tracking-[-0.005em]">Carte d'identité <span class="text-ink-mute">→</span></a>
+  <a href="/demarches" class="text-ink font-medium no-underline tracking-[-0.005em]">Urbanisme <span class="text-ink-mute">→</span></a>
+  <a href="/demarches" class="text-ink font-medium no-underline tracking-[-0.005em]">État civil <span class="text-ink-mute">→</span></a>
+  <a href="/demarches" class="text-ink font-medium no-underline tracking-[-0.005em]">Scolaire 2026 <span class="text-ink-mute">→</span></a>
+  <a href="/contact" class="text-ink font-medium no-underline tracking-[-0.005em]">Signaler un problème <span class="text-ink-mute">→</span></a>
+  <a href="/demarches" class="ml-auto font-accent text-[12px] text-gules no-underline">Toutes les démarches en ligne →</a>
+</div>
+{{ /unless }}
 
-  {{# Watermark carp behind the whole footer #}}
-  <div aria-hidden="true" class="absolute inset-0 pointer-events-none flex items-center justify-center">
-    <img src="/img/carp-vignette.svg" alt="" class="w-[60%] opacity-[0.07] translate-y-10">
+{{# Four-column directory band #}}
+<footer class="bg-paper border-t border-rule px-14 pt-5 pb-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 text-[12px] text-ink-mute">
+
+  <div>
+    <div class="text-[10px] font-bold uppercase tracking-[0.14em] text-ink mb-2">Mairie</div>
+    {{ phone = {site_settings:phone} ?? '03 89 40 60 20' }}
+    <address class="not-italic text-ink-soft leading-[1.55]">
+      {{ if {site_settings:address} }}{{ site_settings:address | nl2br }}{{ else }}Mairie de Jettingen<br>1, rue de la Mairie<br>68130 Jettingen{{ /if }}<br>
+      <a href="tel:{{ phone | replace:' ':'' }}" class="text-ink-soft no-underline border-b border-rule">{{ phone }}</a>
+    </address>
   </div>
 
-  <div class="relative">
+  <div>
+    <div class="text-[10px] font-bold uppercase tracking-[0.14em] text-ink mb-2">Horaires</div>
+    <div class="text-ink-soft leading-[1.55] whitespace-pre-line">{{ site_settings:opening_hours ?? "Lundi      14h00 – 17h00\nMardi      09h00 – 12h00\nJeudi      09h00 – 12h00\nVendredi   17h00 – 19h00" }}</div>
+  </div>
 
-    {{# ── Ornamental rule ───────────────────────────────── #}}
-    <div class="max-w-[1400px] mx-auto px-5 lg:px-10">
-      <div class="rule-triple my-6"></div>
-    </div>
-
-    {{# ── Colophon band ─────────────────────────────────── #}}
-    <div class="max-w-[1400px] mx-auto px-5 lg:px-10 py-10 grid grid-cols-1 md:grid-cols-12 gap-10">
-
-      {{# ▦ Imprint #}}
-      <div class="md:col-span-5">
-        <p class="alm-sc text-ink-mute mb-3">Colophon</p>
-        <h3 class="alm-masthead text-5xl text-ink leading-[0.9] tracking-[-0.03em] mb-4">Jettingen</h3>
-        <p class="alm-display-italic text-ink text-lg leading-snug max-w-md">
-          S&rsquo;Rothüs im Sundgau,
-          <br>commune de <span class="alm-rubric">2 163</span> âmes
-          <br>nichée entre étangs &amp; collines
-          <br>du <em class="alm-display-italic">Jura alsacien</em>.
-        </p>
-        <p class="alm-byline italic mt-5 text-ink-mute">
-          « An dr Sundgauer Hugel,
-          <br>liggt unser Dorf im Wàsser. »
-        </p>
-
-        <div class="flex items-center gap-4 mt-6">
-          <img src="/img/sundgau-crest.svg" alt="Blason de la commune" class="w-10 h-12 shrink-0">
-          <div class="alm-meta text-ink-mute">
-            <div>Fondée MCCLXXIV</div>
-            <div>68130 · Haut-Rhin</div>
-            <div>47° 32′ N · 7° 18′ E</div>
-          </div>
-        </div>
-      </div>
-
-      {{# ▦ Directory (nav) #}}
-      <div class="md:col-span-3">
-        <p class="alm-sc text-ink-mute mb-3">Index</p>
-        <ul class="alm-display text-ink space-y-2">
-          {{ nav:main_nav }}
-            <li class="flex items-baseline">
-              <span class="alm-rubric tnum text-sm mr-2">·</span>
-              <a href="{{ url }}" class="link-grow text-lg">{{ title }}</a>
-            </li>
-          {{ /nav:main_nav }}
-        </ul>
-      </div>
-
-      {{# ▦ Démarches #}}
-      <div class="md:col-span-2">
-        <p class="alm-sc text-ink-mute mb-3">Démarches</p>
-        <ul class="alm-meta space-y-1.5 text-ink">
-          <li><a href="/mairie" class="link-grow">État civil</a></li>
-          <li><a href="/mairie" class="link-grow">Urbanisme</a></li>
-          <li><a href="/mairie" class="link-grow">Élections</a></li>
-          <li><a href="/mairie" class="link-grow">Cimetière</a></li>
-          <li><a href="/contact" class="link-grow">Salle des fêtes</a></li>
-        </ul>
-      </div>
-
-      {{# ▦ Correspondance #}}
-      <div class="md:col-span-2">
-        <p class="alm-sc text-ink-mute mb-3">Pour écrire</p>
-        <address class="not-italic alm-meta text-ink leading-relaxed">
-          {{ if {site_settings:address} }}{{ site_settings:address | nl2br }}{{ else }}Mairie de Jettingen<br>1, rue de la Mairie<br>68130 Jettingen{{ /if }}
-        </address>
-        {{ phone = {site_settings:phone} ?? '03 89 40 60 20' }}
-        {{ email = {site_settings:email} ?? 'mairie@jettingen.fr' }}
-        <div class="mt-3 alm-meta text-ink">
-          <a href="tel:{{ phone | replace:' ':'' }}" class="block link-grow">☎ {{ phone }}</a>
-          <a href="mailto:{{ email }}" class="block link-grow mt-1 break-all">✉ {{ email }}</a>
-        </div>
-      </div>
-    </div>
-
-    {{# ── Bottom rule ───────────────────────────────────── #}}
-    <div class="max-w-[1400px] mx-auto px-5 lg:px-10">
-      <hr class="rule-double-clean">
-    </div>
-
-    {{# ── Baseline imprimatur ───────────────────────────── #}}
-    <div class="max-w-[1400px] mx-auto px-5 lg:px-10 py-5">
-      <div class="grid grid-cols-1 md:grid-cols-3 items-center alm-meta text-ink-mute gap-3">
-        <div class="order-2 md:order-1">
-          © MMXXVI Commune de Jettingen.
-          <span class="ml-2"><a href="#" class="link-grow">Mentions légales</a></span>
-          <span class="ml-2"><a href="#" class="link-grow">RGPD</a></span>
-          <span class="ml-2"><a href="#" class="link-grow">Accessibilité</a></span>
-        </div>
-        <div class="order-1 md:order-2 text-center alm-sc">
-          Imprimatur · {{ now format='d.m.Y' }}
-        </div>
-        <div class="order-3 flex items-center gap-3 md:justify-end">
-          {{ if {site_settings:facebook_url} }}
-            <a href="{{ site_settings:facebook_url }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="hover:text-ink">
-              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
-            </a>
-          {{ /if }}
-          {{ if {site_settings:instagram_url} }}
-            <a href="{{ site_settings:instagram_url }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="hover:text-ink">
-              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
-            </a>
-          {{ /if }}
-          <span>Suivez nous</span>
-        </div>
-      </div>
+  <div>
+    <div class="text-[10px] font-bold uppercase tracking-[0.14em] text-ink mb-2">Liens utiles</div>
+    <div class="text-ink-soft leading-[1.7]">
+      <a href="https://www.cc-sundgau.fr" target="_blank" rel="noopener noreferrer" class="text-ink-soft no-underline border-b border-rule">CC Sundgau</a><br>
+      <a href="https://www.haut-rhin.fr" target="_blank" rel="noopener noreferrer" class="text-ink-soft no-underline border-b border-rule">Haut-Rhin</a><br>
+      <a href="https://www.service-public.fr" target="_blank" rel="noopener noreferrer" class="text-ink-soft no-underline border-b border-rule">service-public.fr</a>
     </div>
   </div>
+
+  <div>
+    <div class="text-[10px] font-bold uppercase tracking-[0.14em] text-ink mb-2">Mentions</div>
+    <div class="text-ink-soft leading-[1.7]">
+      <a href="#" class="text-ink-soft no-underline border-b border-rule">Mentions légales</a><br>
+      <a href="#" class="text-ink-soft no-underline border-b border-rule">Accessibilité</a><br>
+      <a href="#" class="text-ink-soft no-underline border-b border-rule">Données personnelles</a>
+    </div>
+  </div>
+
 </footer>
+
+{{# Civic baseline #}}
+<div class="bg-paper border-t border-rule-soft px-14 py-3 flex flex-wrap items-center gap-y-1 text-[10px] uppercase tracking-[0.18em] text-ink-mute font-medium">
+  <span>Liberté</span>
+  <span aria-hidden="true" class="mx-3 text-rule">·</span>
+  <span>Égalité</span>
+  <span aria-hidden="true" class="mx-3 text-rule">·</span>
+  <span>Fraternité</span>
+  <span class="ml-auto font-accent text-[12px] text-ink-mute normal-case tracking-normal">jettingen.fr · © {{ now format='Y' }}</span>
+</div>

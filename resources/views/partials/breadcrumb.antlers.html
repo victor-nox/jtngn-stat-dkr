@@ -1,11 +1,10 @@
-<div class="max-w-[1400px] mx-auto px-5 lg:px-10 pt-6">
-  <nav aria-label="Fil d'Ariane" class="alm-running text-ink-mute flex items-center gap-3 flex-wrap">
-    <a href="/" class="hover:text-ink">Folio I</a>
-    <span class="opacity-50">→</span>
-    {{ if parent }}
-      <a href="{{ parent:url }}" class="hover:text-ink">{{ parent:title }}</a>
-      <span class="opacity-50">→</span>
-    {{ /if }}
-    <span class="text-rubric" aria-current="page">{{ title }}</span>
-  </nav>
-</div>
+{{# v3 — Accueil / [parent] / [current]. Used on every non-home page. #}}
+<nav aria-label="Fil d'Ariane" class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-medium uppercase tracking-[0.16em] text-ink-mute">
+  <a href="/" class="text-ink-mute no-underline hover:text-ink">Accueil</a>
+  {{ if parent && parent:url != '/' }}
+    <span aria-hidden="true" class="text-rule">/</span>
+    <a href="{{ parent:url }}" class="text-ink-mute no-underline hover:text-ink">{{ parent:title }}</a>
+  {{ /if }}
+  <span aria-hidden="true" class="text-rule">/</span>
+  <span class="text-ink" aria-current="page">{{ title }}</span>
+</nav>

@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#ede4cc">
-  <meta name="description" content="{{ meta_description ?? 'Almanach & Gazette de la commune de Jettingen — village du Sundgau, Haut-Rhin, Alsace.' }}">
-  <title>{{ title ?? site:name }} · Almanach de Jettingen</title>
+  <meta name="theme-color" content="#f3f1ea">
+  <meta name="description" content="{{ meta_description ?? 'Site officiel de la commune de Jettingen — village du Sundgau, Haut-Rhin, Alsace.' }}">
+  <title>{{ title ?? site:name }} · Jettingen</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;0,6..96,700;0,6..96,800;0,6..96,900;1,6..96,400;1,6..96,500;1,6..96,700;1,6..96,900&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,300;1,6..72,400;1,6..72,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Spectral:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
 
   {{ vite src="resources/js/site.js|resources/css/site.css" }}
 </head>
 
-<body>
+<body class="bg-paper text-ink">
   <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[10000] focus:bg-ink focus:text-paper focus:px-4 focus:py-2">
     Passer au contenu principal
   </a>

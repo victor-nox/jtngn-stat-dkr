@@ -145,7 +145,7 @@ Each phase ends in one atomic commit on `feature/redesign-v3`. Update the row to
 | # | Phase | Status | Commit |
 |---|---|---|---|
 | 0 | Setup, decisions, asset port | **done** | `bb78924` |
-| 1 | Tokens & shared chrome (header, footer, layout, breadcrumb) | pending | |
+| 1 | Tokens & shared chrome (header, footer, layout, breadcrumb) | **done** | (pending — backfill in phase 2 commit) |
 | 2 | Home page | pending | |
 | 3 | `/mairie` + 3 new collections (elus, services, meetings) | pending | |
 | 4 | `/demarches` (new page + collection + taxonomy + Alpine search) | pending | |
