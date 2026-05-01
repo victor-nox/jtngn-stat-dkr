@@ -29,7 +29,46 @@ sections:
         handle: opening_hours
         field:
           type: textarea
-          display: "Horaires d'ouverture"
+          display: "Horaires d'ouverture (texte)"
+          instructions: "Affichée dans le pied de page et l'ancien gabarit. Conservée pour compatibilité."
+      -
+        handle: opening_hours_grid
+        field:
+          type: grid
+          display: "Horaires d'ouverture (jours)"
+          instructions: "Une ligne par jour ouvré. Le jour correspondant à aujourd'hui est mis en évidence sur la carte d'accueil de la mairie."
+          mode: stacked
+          add_row: 'Ajouter un jour'
+          fields:
+            -
+              handle: iso_weekday
+              field:
+                type: select
+                display: Jour
+                options:
+                  '1': Lundi
+                  '2': Mardi
+                  '3': Mercredi
+                  '4': Jeudi
+                  '5': Vendredi
+                  '6': Samedi
+                  '7': Dimanche
+                clearable: false
+                width: 33
+            -
+              handle: day_label
+              field:
+                type: text
+                display: 'Étiquette courte'
+                instructions: "Affichée sous la grille (ex. Lun, Mar)."
+                width: 33
+            -
+              handle: hours
+              field:
+                type: text
+                display: Horaires
+                instructions: 'Ex. 14h–17h'
+                width: 34
   social:
     display: 'Reseaux Sociaux'
     fields:

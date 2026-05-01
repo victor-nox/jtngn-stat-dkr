@@ -10,6 +10,15 @@ sections:
           display: 'Alerte (banniere)'
           instructions: 'Texte affiche dans la banniere d''alerte en haut de page'
       -
+        handle: featured_article
+        field:
+          type: entries
+          display: 'Article à la une'
+          instructions: 'Article affiché dans l''encart à la une du hero. Si vide, le plus récent est utilisé.'
+          collections:
+            - articles
+          max_items: 1
+      -
         handle: hero_image
         field:
           type: assets
