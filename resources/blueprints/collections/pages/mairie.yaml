@@ -1,7 +1,7 @@
 title: Mairie
 sections:
   main:
-    display: Contenu
+    display: Page
     fields:
       -
         handle: subtitle
@@ -9,20 +9,14 @@ sections:
           type: text
           display: Sous-titre
       -
+        handle: permanence_text
+        field:
+          type: textarea
+          display: 'Texte d''introduction (sous le H1)'
+          instructions: 'Mention de permanence du Maire, jours et horaires.'
+      -
         handle: content
         field:
           type: markdown
-          display: Contenu
-  sidebar:
-    display: 'Informations Mairie'
-    fields:
-      -
-        handle: maire_nom
-        field:
-          type: text
-          display: 'Nom du Maire'
-      -
-        handle: maire_depuis
-        field:
-          type: text
-          display: 'En fonction depuis'
+          display: 'Contenu libre (optionnel)'
+          instructions: 'Conservé pour compatibilité — non affiché sur la nouvelle page mairie.'

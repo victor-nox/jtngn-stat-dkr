@@ -1,0 +1,29 @@
+title: 'Service municipal'
+sections:
+  main:
+    display: Service
+    fields:
+      -
+        handle: agent_name
+        field:
+          type: text
+          display: 'Agent référent'
+          instructions: 'Ex. « Marie Stehlin » ou « Équipe de 4 agents ».'
+      -
+        handle: email
+        field:
+          type: text
+          display: Courriel
+          input_type: email
+      -
+        handle: phone
+        field:
+          type: text
+          display: Téléphone
+          instructions: 'Optionnel — si différent du standard de la mairie.'
+      -
+        handle: order
+        field:
+          type: integer
+          display: 'Ordre d''affichage'
+          default: 100

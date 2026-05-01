@@ -1,0 +1,5 @@
+title: 'Conseil municipal'
+date: true
+sort_field: date
+sort_dir: desc
+template: default
