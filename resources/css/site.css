@@ -59,6 +59,9 @@ body {
   font-style: italic;
 }
 
+/* Alpine.js — hide [x-cloak] until Alpine initialises. */
+[x-cloak] { display: none !important; }
+
 /* ── Eyebrow (gules small caps with optional leading rule) ─────────── */
 
 .eyebrow {

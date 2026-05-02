@@ -1,0 +1,6 @@
+title: Démarches
+sort_field: order
+sort_dir: asc
+template: default
+taxonomies:
+  - demarche_categories

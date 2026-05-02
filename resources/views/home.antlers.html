@@ -172,8 +172,8 @@
   </section>
 
   {{# ════════════════════════════════════════════════════════════════
-      Démarches teaser — 4 hardcoded category cards
-      TODO Phase 4: replace with query against demarches collection grouped by category
+      Démarches teaser — top 4 categories from the demarches collection,
+      with up to 3 démarches each.
       ════════════════════════════════════════════════════════════════ #}}
   <section class="bg-paper-warm border-t border-rule px-14 pt-10 pb-14">
     <div class="flex items-baseline justify-between mb-7 flex-wrap gap-3">
@@ -184,43 +184,22 @@
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-
-      <div class="bg-card border border-rule px-[22px] py-5">
-        <div class="text-[11px] font-bold tracking-[0.14em] uppercase text-gules mb-3">État civil</div>
-        <ul class="m-0 p-0 list-none flex flex-col">
-          <li><a href="/demarches" class="flex justify-between items-center text-[14px] text-ink no-underline border-b border-rule-soft py-2"><span>Acte de naissance</span><span aria-hidden="true" class="text-ink-mute">→</span></a></li>
-          <li><a href="/demarches" class="flex justify-between items-center text-[14px] text-ink no-underline border-b border-rule-soft py-2"><span>Mariage / PACS</span><span aria-hidden="true" class="text-ink-mute">→</span></a></li>
-          <li><a href="/demarches" class="flex justify-between items-center text-[14px] text-ink no-underline border-b border-rule-soft py-2"><span>Recensement</span><span aria-hidden="true" class="text-ink-mute">→</span></a></li>
-        </ul>
-      </div>
-
-      <div class="bg-card border border-rule px-[22px] py-5">
-        <div class="text-[11px] font-bold tracking-[0.14em] uppercase text-gules mb-3">Identité</div>
-        <ul class="m-0 p-0 list-none flex flex-col">
-          <li><a href="/demarches" class="flex justify-between items-center text-[14px] text-ink no-underline border-b border-rule-soft py-2"><span>Carte d'identité</span><span aria-hidden="true" class="text-ink-mute">→</span></a></li>
-          <li><a href="/demarches" class="flex justify-between items-center text-[14px] text-ink no-underline border-b border-rule-soft py-2"><span>Passeport</span><span aria-hidden="true" class="text-ink-mute">→</span></a></li>
-          <li><a href="/demarches" class="flex justify-between items-center text-[14px] text-ink no-underline border-b border-rule-soft py-2"><span>Attestation</span><span aria-hidden="true" class="text-ink-mute">→</span></a></li>
-        </ul>
-      </div>
-
-      <div class="bg-card border border-rule px-[22px] py-5">
-        <div class="text-[11px] font-bold tracking-[0.14em] uppercase text-gules mb-3">Urbanisme</div>
-        <ul class="m-0 p-0 list-none flex flex-col">
-          <li><a href="/demarches" class="flex justify-between items-center text-[14px] text-ink no-underline border-b border-rule-soft py-2"><span>Permis de construire</span><span aria-hidden="true" class="text-ink-mute">→</span></a></li>
-          <li><a href="/demarches" class="flex justify-between items-center text-[14px] text-ink no-underline border-b border-rule-soft py-2"><span>Déclaration de travaux</span><span aria-hidden="true" class="text-ink-mute">→</span></a></li>
-          <li><a href="/demarches" class="flex justify-between items-center text-[14px] text-ink no-underline border-b border-rule-soft py-2"><span>Cadastre</span><span aria-hidden="true" class="text-ink-mute">→</span></a></li>
-        </ul>
-      </div>
-
-      <div class="bg-card border border-rule px-[22px] py-5">
-        <div class="text-[11px] font-bold tracking-[0.14em] uppercase text-gules mb-3">Famille</div>
-        <ul class="m-0 p-0 list-none flex flex-col">
-          <li><a href="/demarches" class="flex justify-between items-center text-[14px] text-ink no-underline border-b border-rule-soft py-2"><span>Inscription scolaire</span><span aria-hidden="true" class="text-ink-mute">→</span></a></li>
-          <li><a href="/demarches" class="flex justify-between items-center text-[14px] text-ink no-underline border-b border-rule-soft py-2"><span>Cantine</span><span aria-hidden="true" class="text-ink-mute">→</span></a></li>
-          <li><a href="/demarches" class="flex justify-between items-center text-[14px] text-ink no-underline border-b border-rule-soft py-2"><span>Centre de loisirs</span><span aria-hidden="true" class="text-ink-mute">→</span></a></li>
-        </ul>
-      </div>
-
+      {{ taxonomy:demarche_categories sort="order:asc" limit="4" }}
+        {{ cat_slug = slug }}
+        <div class="bg-card border border-rule px-[22px] py-5">
+          <div class="text-[11px] font-bold tracking-[0.14em] uppercase text-gules mb-3">{{ title }}</div>
+          <ul class="m-0 p-0 list-none flex flex-col">
+            {{ collection:demarches taxonomy="demarche_categories::{cat_slug}" sort="order:asc" limit="3" }}
+              <li>
+                <a href="/demarches" class="flex justify-between items-center text-[14px] text-ink no-underline border-b border-rule-soft py-2">
+                  <span>{{ title }}</span>
+                  <span aria-hidden="true" class="text-ink-mute">→</span>
+                </a>
+              </li>
+            {{ /collection:demarches }}
+          </ul>
+        </div>
+      {{ /taxonomy:demarche_categories }}
     </div>
   </section>
 

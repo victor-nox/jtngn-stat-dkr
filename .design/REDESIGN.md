@@ -147,8 +147,8 @@ Each phase ends in one atomic commit on `feature/redesign-v3`. Update the row to
 | 0 | Setup, decisions, asset port | **done** | `bb78924` |
 | 1 | Tokens & shared chrome (header, footer, layout, breadcrumb) | **done** | `1b3d9a1` |
 | 2 | Home page | **done** | `dcb2c54` |
-| 3 | `/mairie` + 3 new collections (elus, services, meetings) | **done** | (this commit) |
-| 4 | `/demarches` (new page + collection + taxonomy + Alpine search) | pending | |
+| 3 | `/mairie` + 3 new collections (elus, services, meetings) | **done** | `5bb8de9` |
+| 4 | `/demarches` (new page + collection + taxonomy + Alpine search) | **done** | (this commit) |
 | 5 | `/vie-locale` (rename + redesign + 301 redirect) | pending | |
 | 6 | `/agenda` (new page + `events` collection + taxonomy + Alpine filter) | pending | |
 | 7 | `/actualites` index + article single redesign | pending | |

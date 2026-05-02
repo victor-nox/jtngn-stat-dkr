@@ -2,6 +2,15 @@
  * Jettingen.fr — Main JavaScript
  */
 
+import Alpine from 'alpinejs';
+window.Alpine = Alpine;
+
+// Named Alpine components — keeps `x-data` attributes free of `{ }` so
+// Statamic Antlers doesn't try to interpolate them.
+Alpine.data('demarchesFilter', () => ({ q: '' }));
+
+Alpine.start();
+
 document.addEventListener('DOMContentLoaded', function() {
 
   // ========================================

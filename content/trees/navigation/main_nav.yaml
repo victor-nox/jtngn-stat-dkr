@@ -12,6 +12,10 @@ tree:
     entry: mairie
     title: Mairie
   -
+    id: ee8aeb79-5454-4eaa-86a5-3e81d6cbb9b2
+    entry: demarches
+    title: Démarches
+  -
     id: bf82708a-1450-4189-87be-62ee554e01cc
     entry: vie-quotidienne
     title: 'Vie Quotidienne'

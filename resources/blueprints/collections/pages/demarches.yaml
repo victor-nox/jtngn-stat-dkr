@@ -1,0 +1,24 @@
+title: Démarches
+sections:
+  main:
+    display: Page
+    fields:
+      -
+        handle: intro
+        field:
+          type: textarea
+          display: 'Texte d''introduction (sous le H1)'
+          instructions: 'Phrase courte affichée à côté du H1.'
+      -
+        handle: search_placeholder
+        field:
+          type: text
+          display: 'Placeholder du champ de recherche'
+          default: "Carte d'identité, mariage, permis de construire…"
+      -
+        handle: hide_demarches_band
+        field:
+          type: toggle
+          display: 'Masquer la bande « Démarches courantes » du footer'
+          default: true
+          instructions: 'Recommandé sur cette page (la bande serait redondante).'
