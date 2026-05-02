@@ -1,0 +1,96 @@
+{{# v3 agenda — page hero · filter bar · event rows.
+    Source: ext/jtngn/site/agenda.html. #}}
+
+<main id="main" role="main" x-data="agendaFilter">
+
+  {{# ════════════════════════════════════════════════════════════════
+      Page hero — breadcrumb · H1 · lead
+      ════════════════════════════════════════════════════════════════ #}}
+  <section class="px-14 pt-12 pb-9 border-b border-rule grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-y-5 gap-x-12 items-end">
+    <div>
+      {{ partial:partials/breadcrumb }}
+      <h1 class="m-0 mt-[18px] text-[56px] font-semibold leading-[1.0] tracking-[-0.028em] text-ink">
+        Saison
+        <span class="font-accent text-[62px] font-normal text-gules">{{ season_label }}</span>
+      </h1>
+    </div>
+    {{ if intro }}
+      <p class="m-0 text-[14px] leading-[1.6] text-ink-soft pb-2">
+        {{ intro }}
+        {{ if contact_email }}
+          <a href="mailto:{{ contact_email }}" class="text-gules no-underline border-b border-gules pb-px">{{ contact_email }}</a>.
+        {{ /if }}
+      </p>
+    {{ /if }}
+  </section>
+
+  {{# ════════════════════════════════════════════════════════════════
+      Filter bar — Tout + 6 cats + iCal link
+      ════════════════════════════════════════════════════════════════ #}}
+  <div class="px-14 py-5 border-b border-rule flex items-center gap-3 flex-wrap text-[13px]">
+    <span class="text-[11px] font-bold tracking-[0.14em] uppercase text-ink-mute mr-2">Filtrer</span>
+
+    <button
+      type="button"
+      @click="filter = 'tout'"
+      :class="filter === 'tout' ? 'bg-ink text-paper border-ink' : 'bg-transparent text-ink-soft border-rule hover:text-ink'"
+      class="px-3.5 py-1.5 border text-[13px] cursor-pointer transition-colors"
+    >Tout</button>
+
+    {{ taxonomy:event_categories sort="order:asc" }}
+      <button
+        type="button"
+        @click="filter = '{{ slug }}'"
+        :class="filter === '{{ slug }}' ? 'bg-ink text-paper border-ink' : 'bg-transparent text-ink-soft border-rule hover:text-ink'"
+        class="px-3.5 py-1.5 border text-[13px] cursor-pointer transition-colors"
+      >{{ title }}</button>
+    {{ /taxonomy:event_categories }}
+
+    <div class="flex-1"></div>
+
+    {{# iCal feed — stubbed until post-launch (decision #8) #}}
+    <a href="{{ ical_url ?? '#' }}" class="text-[13px] text-gules no-underline border-b border-gules pb-px whitespace-nowrap">S'abonner au flux iCal →</a>
+  </div>
+
+  {{# ════════════════════════════════════════════════════════════════
+      Event rows — date block · category + title · time + place
+      ════════════════════════════════════════════════════════════════ #}}
+  <div>
+    {{ collection:events sort="date:asc" }}
+      {{ event_title = title }}
+      {{ event_date = date }}
+      {{ day_num = event_date | format:'d' }}
+      {{ month_short = event_date | format:'M' | replace:'Jan':'Jan' | replace:'Feb':'Fév' | replace:'Mar':'Mars' | replace:'Apr':'Avr' | replace:'May':'Mai' | replace:'Jun':'Juin' | replace:'Jul':'Juil' | replace:'Aug':'Août' | replace:'Sep':'Sept' | replace:'Oct':'Oct' | replace:'Nov':'Nov' | replace:'Dec':'Déc' }}
+      {{ weekday = event_date | format:'l' | replace:'Monday':'Lundi' | replace:'Tuesday':'Mardi' | replace:'Wednesday':'Mercredi' | replace:'Thursday':'Jeudi' | replace:'Friday':'Vendredi' | replace:'Saturday':'Samedi' | replace:'Sunday':'Dimanche' }}
+
+      {{ event_categories }}
+        <article
+          x-show="filter === 'tout' || filter === '{{ slug }}'"
+          class="grid grid-cols-1 md:grid-cols-[120px_1fr_200px] gap-6 md:gap-8 px-14 py-8 border-b border-rule items-start"
+        >
+          <div class="md:border-r md:border-rule-soft md:pr-6">
+            <div class="font-accent text-[56px] leading-[0.95] text-ink tracking-[-0.02em] font-medium">{{ day_num }}</div>
+            <div class="text-[13px] text-ink-soft mt-1.5 uppercase tracking-[0.1em]">{{ month_short }}</div>
+            <div class="text-[12px] text-ink-mute mt-1">{{ weekday }}</div>
+          </div>
+
+          <div>
+            <div class="inline-block text-[10px] font-bold tracking-[0.14em] uppercase pb-0.5 mb-2.5" style="color: {{ color ?? '#1a1d1a' }}; border-bottom: 2px solid {{ color ?? '#1a1d1a' }};">{{ title }}</div>
+            <h2 class="m-0 text-[26px] font-semibold leading-[1.15] tracking-[-0.015em] text-ink">{{ event_title }}</h2>
+            {{ if content }}
+              <div class="mt-2.5 text-[15px] leading-[1.5] text-ink-soft max-w-[62ch] [&_p]:m-0">{{ content }}</div>
+            {{ /if }}
+          </div>
+
+          <div class="text-[13px] text-ink-soft leading-[1.6] md:pt-5">
+            <div class="font-semibold text-ink">{{ time_start }}{{ if time_end }}–{{ time_end }}{{ /if }}</div>
+            <div>{{ place }}</div>
+            {{# Stub link — Phase post-launch will wire ICS download (decision #8) #}}
+            <a href="#" class="inline-block mt-2.5 text-[13px] text-gules no-underline border-b border-gules pb-px">Ajouter au calendrier →</a>
+          </div>
+        </article>
+      {{ /event_categories }}
+    {{ /collection:events }}
+  </div>
+
+</main>

@@ -1,0 +1,7 @@
+title: Agenda
+date: true
+sort_field: date
+sort_dir: asc
+template: default
+taxonomies:
+  - event_categories

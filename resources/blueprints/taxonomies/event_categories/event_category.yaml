@@ -1,0 +1,26 @@
+title: 'Catégorie d''agenda'
+sections:
+  main:
+    display: Catégorie
+    fields:
+      -
+        handle: title
+        field:
+          type: text
+          display: Titre
+          validate:
+            - required
+      -
+        handle: color
+        field:
+          type: text
+          display: 'Couleur (hex)'
+          input_type: text
+          instructions: 'Couleur de la pastille catégorie sur /agenda. Format #rrggbb.'
+          default: '#1a1d1a'
+      -
+        handle: order
+        field:
+          type: integer
+          display: "Ordre dans le filtre"
+          default: 100

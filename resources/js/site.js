@@ -8,6 +8,7 @@ window.Alpine = Alpine;
 // Named Alpine components — keeps `x-data` attributes free of `{ }` so
 // Statamic Antlers doesn't try to interpolate them.
 Alpine.data('demarchesFilter', () => ({ q: '' }));
+Alpine.data('agendaFilter', () => ({ filter: 'tout' }));
 
 Alpine.start();
 

@@ -149,8 +149,8 @@ Each phase ends in one atomic commit on `feature/redesign-v3`. Update the row to
 | 2 | Home page | **done** | `dcb2c54` |
 | 3 | `/mairie` + 3 new collections (elus, services, meetings) | **done** | `5bb8de9` |
 | 4 | `/demarches` (new page + collection + taxonomy + Alpine search) | **done** | `3403fb8` |
-| 5 | `/vie-locale` (rename + redesign + 301 redirect) | **done** | (this commit) |
-| 6 | `/agenda` (new page + `events` collection + taxonomy + Alpine filter) | pending | |
+| 5 | `/vie-locale` (rename + redesign + 301 redirect) | **done** | `4c32c4a` |
+| 6 | `/agenda` (new page + `events` collection + taxonomy + Alpine filter) | **done** | (this commit) |
 | 7 | `/actualites` index + article single redesign | pending | |
 | 8 | `/contact` (form split + map SVG + sidebar) | pending | |
 | 9 | `/commune` redesign + 404 | pending | |

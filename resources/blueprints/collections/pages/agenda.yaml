@@ -1,0 +1,35 @@
+title: Agenda
+sections:
+  main:
+    display: Page
+    fields:
+      -
+        handle: season_label
+        field:
+          type: text
+          display: 'Saison (accent Spectral italique dans le titre)'
+          default: '2025–2026'
+          instructions: 'Affichée en italique gules après « Saison ».'
+          validate:
+            - required
+      -
+        handle: intro
+        field:
+          type: textarea
+          display: 'Texte d''introduction (sous le H1)'
+          instructions: 'Phrase courte affichée à côté du H1.'
+      -
+        handle: contact_email
+        field:
+          type: text
+          display: 'E-mail agenda'
+          input_type: email
+          default: 'agenda@jettingen.fr'
+          instructions: 'Adresse à laquelle signaler un événement associatif.'
+      -
+        handle: ical_url
+        field:
+          type: text
+          display: 'Lien iCal (optionnel)'
+          input_type: text
+          instructions: 'URL du flux iCal. Stub pour l''instant — laisser vide pour afficher le lien sans cible.'
