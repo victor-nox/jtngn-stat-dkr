@@ -150,7 +150,7 @@ Each phase ends in one atomic commit on `feature/redesign-v3`. Update the row to
 | 3 | `/mairie` + 3 new collections (elus, services, meetings) | **done** | `5bb8de9` |
 | 4 | `/demarches` (new page + collection + taxonomy + Alpine search) | **done** | `3403fb8` |
 | 5 | `/vie-locale` (rename + redesign + 301 redirect) | **done** | `4c32c4a` |
-| 6 | `/agenda` (new page + `events` collection + taxonomy + Alpine filter) | **done** | (this commit) |
+| 6 | `/agenda` (new page + `events` collection + taxonomy + Alpine filter) | **done** | `c3f1bbb` |
 | 7 | `/actualites` index + article single redesign | pending | |
 | 8 | `/contact` (form split + map SVG + sidebar) | pending | |
 | 9 | `/commune` redesign + 404 | pending | |
@@ -662,6 +662,23 @@ Plus their `body` paragraphs from the same source.
 - **Statamic 6 + Tailwind 4 + Vite 7** — pin behaviour: confirm `@theme` block CSS variables still produce utility classes named after the token (e.g. `--color-paper` → `bg-paper`). If Tailwind 4 changes utility derivation between minor versions, lock the version in `package.json`.
 - **Address discrepancy** — design uses "1 place de l'Église"; `site_settings.yaml` has "1, rue de la Mairie". Use `site_settings` as source of truth (real); update design's hardcoded copy in Phase 8.
 - **Nav width at 1440px** — 8 nav items + lang switcher (now removed) + wordmark. Without lang switcher there's room, but verify in Phase 1; if cramped, drop "Actualités" from primary and link from home + footer.
+
+---
+
+## Backlog / deferred work
+
+Items intentionally pushed past v3 launch. Not blocking the redesign merge — pick up after Phase 11 ships.
+
+### From Phase 6 (`/agenda`)
+
+- **iCal subscription feed.** The "S'abonner au flux iCal →" link in the filter bar currently points at `#`. Wire a route that returns `text/calendar` from the `events` collection, then set `ical_url` on `content/collections/pages/agenda.md`. Anchored on decision #8 ("Defer. Stub the link, implement post-launch.").
+- **Per-event ICS download.** "Ajouter au calendrier →" on each event row is also `href="#"`. Likely a controller route emitting a single `VEVENT` keyed by entry id, or a generated static `.ics` per entry.
+- **Refresh seed dates before deploy.** The 7 seeded events span Nov 2025 → Jan 2026 — all in the past relative to today (2026-05-02). Replace with the actual upcoming season's events before going live, and update `season_label` on the agenda page entry to match (currently `2025–2026`).
+- **Pagination.** None today — 7 entries fit comfortably. Revisit if `events` grows past ~20.
+
+### Open across phases
+
+- **PR #2 (Almanach) closure.** Already noted in Phase 11 — leave open until v3 ships, then comment "superseded by v3 PR" and close.
 
 ---
 
