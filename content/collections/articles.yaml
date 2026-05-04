@@ -1,5 +1,6 @@
 title: Articles
 route: '/actualites/{slug}'
+template: articles/show
 date: true
 date_behavior:
   past: public
