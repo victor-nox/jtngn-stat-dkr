@@ -153,7 +153,7 @@ Each phase ends in one atomic commit on `feature/redesign-v3`. Update the row to
 | 6 | `/agenda` (new page + `events` collection + taxonomy + Alpine filter) | **done** | `c3f1bbb` |
 | 7 | `/actualites` index + article single redesign | **done** | `4d277f7` |
 | 8 | `/contact` (form split + map SVG + sidebar) | **done** | `432c3fb` |
-| 9 | `/commune` redesign + 404 | **done** | _pending SHA_ |
+| 9 | `/commune` redesign + 404 | **done** | `2d4088e` |
 | 10 | Mobile responsive sweep (390 / 768 / 1024 / 1440) | pending | |
 | 11 | Cleanup, dead-asset removal, deploy check | pending | |
 
