@@ -1,79 +1,73 @@
-<main id="main" role="main" class="max-w-[1400px] mx-auto px-5 lg:px-10">
+{{# v3 commune — page header + 2-col body (prose + chiffres clés sidebar). Source: extrapolated from mairie/vie-locale page-header + prose system. #}}
 
-  {{ partial:partials/breadcrumb }}
+<main id="main" role="main">
 
-  {{# ═══ Page masthead ═══════════════════════════════════════════ #}}
-  <header class="pt-8 pb-10 border-b-[3px] border-ink">
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-end">
-      <div class="md:col-span-8">
-        <p class="alm-sc text-rubric mb-3">Folio III · Monographie</p>
-        <h1 class="alm-masthead text-ink text-[clamp(3rem,10vw,8rem)] leading-[0.82] tracking-[-0.04em]">
-          La Commune
-        </h1>
-        {{ if subtitle }}
-          <p class="alm-display-italic text-ink-soft text-2xl mt-3">{{ subtitle }}</p>
-        {{ /if }}
-      </div>
-      <div class="md:col-span-4 md:text-right alm-meta text-ink-mute space-y-1">
-        <div><span class="alm-sc">Position</span> <span class="ml-2">47° 32′ N · 7° 18′ E</span></div>
-        <div><span class="alm-sc">Altitude</span> <span class="ml-2">403 m</span></div>
-        <div><span class="alm-sc">Superficie</span> <span class="ml-2">6,12 km²</span></div>
-        <div><span class="alm-sc">Fondée</span> <span class="ml-2 alm-rubric">MCCLXXIV</span></div>
-      </div>
-    </div>
-  </header>
+  {{# ════════════════════════════════════════════════════════════════
+      Page header — breadcrumb + H1 + lead
+      ════════════════════════════════════════════════════════════════ #}}
+  <section class="px-5 lg:px-14 pt-11 pb-9 border-b border-rule">
+    {{ partial:partials/breadcrumb }}
+    <h1 class="mt-[18px] mb-0 text-[40px] md:text-[48px] lg:text-[56px] font-semibold leading-[1.0] tracking-[-0.028em] text-ink max-w-[18ch]">
+      La <span class="font-accent text-[44px] md:text-[54px] lg:text-[62px] font-normal text-gules">commune</span> de Jettingen.
+    </h1>
+    {{ if subtitle }}
+      <p class="mt-5 mb-0 text-[17px] leading-[1.5] text-ink-soft max-w-[60ch]">{{ subtitle }}</p>
+    {{ /if }}
+  </section>
 
-  {{# ═══ Body + marginalia ════════════════════════════════════════ #}}
-  <div class="grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-10 lg:gap-14 py-12">
+  {{# ════════════════════════════════════════════════════════════════
+      Body — 2-col: prose left, sticky chiffres clés sidebar right
+      ════════════════════════════════════════════════════════════════ #}}
+  <section class="px-5 lg:px-14 pt-12 pb-16 grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-10 lg:gap-14 items-start">
 
-    {{# ─── Main prose ─── #}}
-    <article class="initial prose">
+    {{# ── Prose body ─────────────────────────────────────────────── #}}
+    <article class="prose">
       {{ content }}
     </article>
 
-    {{# ─── Right rail: marginalia ─── #}}
-    <aside class="lg:border-l lg:border-ink-mute lg:pl-8 space-y-10">
+    {{# ── Chiffres clés sidebar ──────────────────────────────────── #}}
+    {{# Pulls dynamic facts from site_settings (population, altitude, founded, intercommunality);
+        inlines facts that are stable for the lifetime of the village (superficie, INSEE, patron). #}}
+    <aside class="bg-card border border-rule border-t-[3px] border-t-gules px-7 py-7 lg:sticky lg:top-8">
+      <div class="text-[11px] font-bold tracking-[0.16em] uppercase text-gules mb-4">Chiffres clés</div>
 
-      <div>
-        <p class="alm-sc text-rubric mb-3">Sigles &amp; repères</p>
-        <dl class="alm-meta divide-y divide-ink-mute">
-          <div class="py-2 flex justify-between"><dt class="text-ink-soft">INSEE</dt><dd class="alm-display text-ink tnum">68 168</dd></div>
-          <div class="py-2 flex justify-between"><dt class="text-ink-soft">Code postal</dt><dd class="alm-display text-ink tnum">68130</dd></div>
-          <div class="py-2 flex justify-between"><dt class="text-ink-soft">Département</dt><dd class="alm-display-italic text-ink">Haut-Rhin · 68</dd></div>
-          <div class="py-2 flex justify-between"><dt class="text-ink-soft">Région</dt><dd class="alm-display-italic text-ink">Grand Est</dd></div>
-          <div class="py-2 flex justify-between"><dt class="text-ink-soft">EPCI</dt><dd class="alm-display-italic text-ink">CC Sundgau</dd></div>
-          <div class="py-2 flex justify-between"><dt class="text-ink-soft">Canton</dt><dd class="alm-display-italic text-ink">Altkirch</dd></div>
-        </dl>
-      </div>
+      {{ population_value = {site_settings:population} ?? '2 163' }}
+      {{ altitude_value = {site_settings:altitude} ?? '403' }}
+      {{ founded_value = {site_settings:founded} ?? '1274' }}
+      {{ intercommunality_value = {site_settings:intercommunality} ?? 'CC Sundgau' }}
 
-      <div class="frame-bracket">
-        <p class="alm-sc text-rubric mb-2">Distances</p>
-        <dl class="alm-meta space-y-1.5">
-          <div class="flex justify-between"><dt>Mulhouse</dt><dd class="tnum">25 km</dd></div>
-          <div class="flex justify-between"><dt>Bâle</dt><dd class="tnum">35 km</dd></div>
-          <div class="flex justify-between"><dt>Colmar</dt><dd class="tnum">60 km</dd></div>
-          <div class="flex justify-between"><dt>Strasbourg</dt><dd class="tnum">120 km</dd></div>
-          <div class="flex justify-between text-rubric"><dt>EuroAirport</dt><dd class="tnum">30 km</dd></div>
-        </dl>
-      </div>
-
-      <div>
-        <p class="alm-sc text-rubric mb-3">Patrimoine bâti</p>
-        <ul class="alm-meta text-ink space-y-1.5 italic">
-          <li>Église paroissiale Saint-Léger <span class="alm-rubric not-italic">XVIIIᵉ s.</span></li>
-          <li>Maisons à colombages du centre</li>
-          <li>Fontaine communale <span class="alm-rubric not-italic">restaurée 2018</span></li>
-          <li>Étangs piscicoles cisterciens</li>
-          <li>Oratoires de chemin</li>
-        </ul>
-      </div>
-
-      <div class="text-center">
-        <img src="/img/sundgau-crest.svg" alt="Blason de Jettingen" class="w-16 h-20 mx-auto mb-3">
-        <p class="alm-byline italic">Le blason de la commune :<br>sapin de Sundgau &amp; carpe d&rsquo;étang.</p>
-      </div>
+      <dl class="m-0">
+        <div class="flex justify-between items-baseline gap-4 py-2.5 border-b border-rule-soft">
+          <dt class="text-[11px] font-bold tracking-[0.14em] uppercase text-ink-mute">Habitants</dt>
+          <dd class="m-0 text-[17px] font-semibold text-ink tabular-nums">{{ population_value }}</dd>
+        </div>
+        <div class="flex justify-between items-baseline gap-4 py-2.5 border-b border-rule-soft">
+          <dt class="text-[11px] font-bold tracking-[0.14em] uppercase text-ink-mute">Superficie</dt>
+          <dd class="m-0 text-[17px] font-semibold text-ink tabular-nums">6,12 km²</dd>
+        </div>
+        <div class="flex justify-between items-baseline gap-4 py-2.5 border-b border-rule-soft">
+          <dt class="text-[11px] font-bold tracking-[0.14em] uppercase text-ink-mute">Altitude</dt>
+          <dd class="m-0 text-[17px] font-semibold text-ink tabular-nums">{{ altitude_value }} m</dd>
+        </div>
+        <div class="flex justify-between items-baseline gap-4 py-2.5 border-b border-rule-soft">
+          <dt class="text-[11px] font-bold tracking-[0.14em] uppercase text-ink-mute">Fondée en</dt>
+          <dd class="m-0 text-[17px] font-semibold text-ink tabular-nums">{{ founded_value }}</dd>
+        </div>
+        <div class="flex justify-between items-baseline gap-4 py-2.5 border-b border-rule-soft">
+          <dt class="text-[11px] font-bold tracking-[0.14em] uppercase text-ink-mute">INSEE</dt>
+          <dd class="m-0 text-[17px] font-semibold text-ink tabular-nums">68 168</dd>
+        </div>
+        <div class="flex justify-between items-baseline gap-4 py-2.5 border-b border-rule-soft">
+          <dt class="text-[11px] font-bold tracking-[0.14em] uppercase text-ink-mute">Intercommunalité</dt>
+          <dd class="m-0 text-[15px] font-semibold text-ink text-right">{{ intercommunality_value }}</dd>
+        </div>
+        <div class="flex justify-between items-baseline gap-4 py-2.5">
+          <dt class="text-[11px] font-bold tracking-[0.14em] uppercase text-ink-mute">Patron</dt>
+          <dd class="m-0 font-accent text-[17px] text-ink">Saint Léger</dd>
+        </div>
+      </dl>
     </aside>
-  </div>
 
-  <div class="fleuron"><span>⸙</span></div>
+  </section>
+
 </main>
