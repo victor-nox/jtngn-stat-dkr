@@ -2,17 +2,29 @@ title: Contact
 honeypot: website
 fields:
   -
-    handle: name
+    handle: prenom
     field:
       type: text
-      display: 'Nom complet'
+      display: 'Prénom'
       validate:
         - required
+        - 'string'
+        - 'max:80'
+  -
+    handle: nom
+    field:
+      type: text
+      display: 'Nom'
+      validate:
+        - required
+        - 'string'
+        - 'max:80'
   -
     handle: email
     field:
       type: text
-      display: Email
+      input_type: email
+      display: 'Courriel'
       validate:
         - required
         - email
@@ -20,18 +32,35 @@ fields:
     handle: phone
     field:
       type: text
-      display: Telephone
+      input_type: tel
+      display: 'Téléphone'
   -
     handle: subject
     field:
-      type: text
-      display: Sujet
+      type: select
+      display: 'Sujet'
+      options:
+        'État civil': 'État civil'
+        'Urbanisme': 'Urbanisme'
+        'Voirie / signalement': 'Voirie / signalement'
+        'Vie associative': 'Vie associative'
+        'Location de salle': 'Location de salle'
+        'Autre': 'Autre'
       validate:
         - required
   -
     handle: message
     field:
       type: textarea
-      display: Message
+      display: 'Message'
       validate:
         - required
+        - 'string'
+        - 'min:10'
+  -
+    handle: rgpd_consent
+    field:
+      type: toggle
+      display: 'Consentement RGPD'
+      validate:
+        - 'accepted'
