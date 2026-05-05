@@ -11,15 +11,15 @@
   <section class="grid grid-cols-1 lg:grid-cols-[3fr_2fr] min-h-[660px] border-b border-rule">
 
     {{# ── Left column: text + alert + mairie hours ──────────────── #}}
-    <div class="flex flex-col gap-[26px] py-11 pl-14 pr-11 pb-9">
+    <div class="flex flex-col gap-[26px] py-10 md:py-11 px-5 md:pl-10 md:pr-8 lg:pl-14 lg:pr-11 pb-9">
 
       <div>
         <div class="eyebrow mb-[18px]">Sundgau · Pays des étangs</div>
-        <h1 class="m-0 text-[54px] font-semibold leading-[1.0] tracking-[-0.028em] text-ink max-w-[16ch]">
+        <h1 class="m-0 text-[36px] md:text-[44px] lg:text-[54px] font-semibold leading-[1.0] tracking-[-0.028em] text-ink max-w-[16ch]">
           Mairie, démarches,
-          <span class="font-accent text-[60px] font-normal tracking-[-0.012em] text-gules whitespace-nowrap">vie du village</span><span class="text-ink">.</span>
+          <span class="font-accent text-[40px] md:text-[50px] lg:text-[60px] font-normal tracking-[-0.012em] text-gules whitespace-nowrap">vie du village</span><span class="text-ink">.</span>
         </h1>
-        <p class="mt-5 m-0 text-[17px] leading-[1.5] tracking-[-0.005em] text-ink-soft max-w-[54ch]">
+        <p class="mt-5 m-0 text-[16px] md:text-[17px] leading-[1.5] tracking-[-0.005em] text-ink-soft max-w-[54ch]">
           {{ population_label = site_settings:population ?? '2 163' }}
           {{ population_label }} habitants, entre Altkirch et la frontière suisse. Tout ce qu'il vous faut pour
           joindre vos élus, déposer une demande, ou suivre l'actualité.
@@ -54,10 +54,10 @@
           {{ /if }}
         </div>
 
-        <div class="grid grid-cols-4 mb-[18px]">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-y-3 mb-[18px]">
           {{ site_settings:opening_hours_grid }}
             {{ is_today = iso_weekday == today_iso }}
-            <div class="pr-4 {{ if !first }}border-l border-rule-soft pl-4{{ /if }}">
+            <div class="pr-4 {{ if !first }}lg:border-l lg:border-rule-soft lg:pl-4{{ /if }}">
               <div class="text-[11px] tracking-[0.06em] uppercase mb-1 {{ if is_today }}font-semibold text-gules{{ else }}font-semibold text-ink-mute{{ /if }}">{{ day_label }}</div>
               <div class="text-[19px] tracking-[-0.01em] text-ink {{ if is_today }}font-semibold{{ else }}font-medium{{ /if }}">{{ hours }}</div>
             </div>
@@ -92,7 +92,7 @@
       {{# À la une — featured_article on home blueprint, fallback to most recent article. #}}
       {{ if featured_article }}
         {{ featured_article }}
-          <a href="{{ url }}" class="absolute top-7 right-7 max-w-[320px] no-underline bg-paper border border-rule border-t-[3px] border-t-gules px-[22px] pt-5 pb-[18px] block">
+          <a href="{{ url }}" class="absolute top-5 right-5 left-5 sm:left-auto sm:top-7 sm:right-7 sm:max-w-[320px] no-underline bg-paper border border-rule border-t-[3px] border-t-gules px-[22px] pt-5 pb-[18px] block">
             <div class="text-[10px] font-bold tracking-[0.16em] uppercase text-gules mb-2.5 flex items-center gap-2">
               <span>À la une</span>
               <span aria-hidden="true" class="text-rule">·</span>
@@ -107,7 +107,7 @@
         {{ /featured_article }}
       {{ else }}
         {{ collection:articles sort="date:desc" limit="1" }}
-          <a href="{{ url }}" class="absolute top-7 right-7 max-w-[320px] no-underline bg-paper border border-rule border-t-[3px] border-t-gules px-[22px] pt-5 pb-[18px] block">
+          <a href="{{ url }}" class="absolute top-5 right-5 left-5 sm:left-auto sm:top-7 sm:right-7 sm:max-w-[320px] no-underline bg-paper border border-rule border-t-[3px] border-t-gules px-[22px] pt-5 pb-[18px] block">
             <div class="text-[10px] font-bold tracking-[0.16em] uppercase text-gules mb-2.5 flex items-center gap-2">
               <span>À la une</span>
               <span aria-hidden="true" class="text-rule">·</span>
@@ -128,9 +128,9 @@
   {{# ════════════════════════════════════════════════════════════════
       News row — latest 3 articles
       ════════════════════════════════════════════════════════════════ #}}
-  <section class="px-14 pt-14 pb-4">
+  <section class="px-5 md:px-10 lg:px-14 pt-12 lg:pt-14 pb-4">
     <div class="flex items-baseline justify-between mb-7 pb-4 border-b border-rule flex-wrap gap-3">
-      <h2 class="m-0 text-[28px] font-semibold leading-tight tracking-[-0.018em] text-ink">
+      <h2 class="m-0 text-[24px] md:text-[28px] font-semibold leading-tight tracking-[-0.018em] text-ink">
         <span class="font-accent font-normal text-gules">Actualités</span> du village
       </h2>
       <a href="/actualites" class="text-[13px] font-medium text-ink no-underline border-b border-ink pb-px whitespace-nowrap">Toutes les actualités →</a>
@@ -175,9 +175,9 @@
       Démarches teaser — top 4 categories from the demarches collection,
       with up to 3 démarches each.
       ════════════════════════════════════════════════════════════════ #}}
-  <section class="bg-paper-warm border-t border-rule px-14 pt-10 pb-14">
+  <section class="bg-paper-warm border-t border-rule px-5 md:px-10 lg:px-14 pt-10 pb-12 lg:pb-14">
     <div class="flex items-baseline justify-between mb-7 flex-wrap gap-3">
-      <h2 class="m-0 text-[28px] font-semibold leading-tight tracking-[-0.018em] text-ink">
+      <h2 class="m-0 text-[24px] md:text-[28px] font-semibold leading-tight tracking-[-0.018em] text-ink">
         <span class="font-accent font-normal text-gules">Démarches</span> en ligne
       </h2>
       <a href="/demarches" class="text-[13px] font-medium text-ink no-underline border-b border-ink pb-px whitespace-nowrap">Toutes les démarches →</a>

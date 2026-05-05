@@ -6,12 +6,12 @@
   {{# ════════════════════════════════════════════════════════════════
       Page hero — breadcrumb · H1 · lead
       ════════════════════════════════════════════════════════════════ #}}
-  <section class="px-14 pt-12 pb-9 border-b border-rule grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-y-5 gap-x-12 items-end">
+  <section class="px-5 md:px-10 lg:px-14 pt-10 lg:pt-12 pb-8 lg:pb-9 border-b border-rule grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-y-5 gap-x-12 items-end">
     <div>
       {{ partial:partials/breadcrumb }}
-      <h1 class="m-0 mt-[18px] text-[56px] font-semibold leading-[1.0] tracking-[-0.028em] text-ink">
+      <h1 class="m-0 mt-[18px] text-[40px] md:text-[48px] lg:text-[56px] font-semibold leading-[1.0] tracking-[-0.028em] text-ink">
         Saison
-        <span class="font-accent text-[62px] font-normal text-gules">{{ season_label }}</span>
+        <span class="font-accent text-[44px] md:text-[54px] lg:text-[62px] font-normal text-gules">{{ season_label }}</span>
       </h1>
     </div>
     {{ if intro }}
@@ -27,7 +27,7 @@
   {{# ════════════════════════════════════════════════════════════════
       Filter bar — Tout + 6 cats + iCal link
       ════════════════════════════════════════════════════════════════ #}}
-  <div class="px-14 py-5 border-b border-rule flex items-center gap-3 flex-wrap text-[13px]">
+  <div class="px-5 md:px-10 lg:px-14 py-4 lg:py-5 border-b border-rule flex items-center gap-3 flex-wrap text-[13px]">
     <span class="text-[11px] font-bold tracking-[0.14em] uppercase text-ink-mute mr-2">Filtrer</span>
 
     <button
@@ -66,17 +66,17 @@
       {{ event_categories }}
         <article
           x-show="filter === 'tout' || filter === '{{ slug }}'"
-          class="grid grid-cols-1 md:grid-cols-[120px_1fr_200px] gap-6 md:gap-8 px-14 py-8 border-b border-rule items-start"
+          class="grid grid-cols-1 md:grid-cols-[120px_1fr_200px] gap-4 md:gap-8 px-5 md:px-10 lg:px-14 py-7 md:py-8 border-b border-rule items-start"
         >
-          <div class="md:border-r md:border-rule-soft md:pr-6">
-            <div class="font-accent text-[56px] leading-[0.95] text-ink tracking-[-0.02em] font-medium">{{ day_num }}</div>
-            <div class="text-[13px] text-ink-soft mt-1.5 uppercase tracking-[0.1em]">{{ month_short }}</div>
-            <div class="text-[12px] text-ink-mute mt-1">{{ weekday }}</div>
+          <div class="md:border-r md:border-rule-soft md:pr-6 flex md:block items-baseline gap-3 md:gap-0">
+            <div class="font-accent text-[40px] md:text-[56px] leading-[0.95] text-ink tracking-[-0.02em] font-medium">{{ day_num }}</div>
+            <div class="text-[13px] text-ink-soft md:mt-1.5 uppercase tracking-[0.1em]">{{ month_short }}</div>
+            <div class="text-[12px] text-ink-mute md:mt-1">{{ weekday }}</div>
           </div>
 
           <div>
             <div class="inline-block text-[10px] font-bold tracking-[0.14em] uppercase pb-0.5 mb-2.5" style="color: {{ color ?? '#1a1d1a' }}; border-bottom: 2px solid {{ color ?? '#1a1d1a' }};">{{ title }}</div>
-            <h2 class="m-0 text-[26px] font-semibold leading-[1.15] tracking-[-0.015em] text-ink">{{ event_title }}</h2>
+            <h2 class="m-0 text-[22px] md:text-[26px] font-semibold leading-[1.15] tracking-[-0.015em] text-ink">{{ event_title }}</h2>
             {{ if content }}
               <div class="mt-2.5 text-[15px] leading-[1.5] text-ink-soft max-w-[62ch] [&_p]:m-0">{{ content }}</div>
             {{ /if }}

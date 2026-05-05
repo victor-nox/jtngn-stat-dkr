@@ -13,7 +13,7 @@
   {{# ════════════════════════════════════════════════════════════════
       Page header — manual 3-level breadcrumb + kicker + H1 + lead
       ════════════════════════════════════════════════════════════════ #}}
-  <section class="px-14 pt-11 pb-9 border-b border-rule">
+  <section class="px-5 md:px-10 lg:px-14 pt-10 lg:pt-11 pb-8 lg:pb-9 border-b border-rule">
     <nav aria-label="Fil d'Ariane" class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-medium uppercase tracking-[0.16em] text-ink-mute">
       <a href="/" class="text-ink-mute no-underline hover:text-ink">Accueil</a>
       <span aria-hidden="true" class="text-rule">/</span>
@@ -53,7 +53,7 @@
   {{# ════════════════════════════════════════════════════════════════
       Prose body — single column, max-width 72ch
       ════════════════════════════════════════════════════════════════ #}}
-  <section class="px-14 pt-14 pb-16">
+  <section class="px-5 md:px-10 lg:px-14 pt-12 lg:pt-14 pb-14 lg:pb-16">
     <div class="prose">
       {{ content }}
     </div>
@@ -64,7 +64,7 @@
       ════════════════════════════════════════════════════════════════ #}}
   {{ collection:articles sort="date:desc" filter="slug:not:{slug}" limit="3" as="related" }}
     {{ if related }}
-      <section class="px-14 pt-12 pb-14 border-t border-rule">
+      <section class="px-5 md:px-10 lg:px-14 pt-10 lg:pt-12 pb-12 lg:pb-14 border-t border-rule">
         <div class="eyebrow mb-6">À lire également</div>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-9">
           {{ related }}

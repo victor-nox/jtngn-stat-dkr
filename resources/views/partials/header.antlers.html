@@ -1,17 +1,18 @@
-{{# v3 — Heraldic header. Blason · wordmark · Geltige · microcopy · nav. No lang switcher. #}}
-<header class="bg-paper border-b border-rule">
-  <div class="h-[68px] flex items-center px-14">
+{{# v3 — Heraldic header. Blason · wordmark · Geltige · microcopy · nav. No lang switcher.
+    <lg: hamburger toggles a vertical mobile panel; <md: Geltige + microcopy hidden. #}}
+<header class="bg-paper border-b border-rule" x-data="{ open: false }" @keydown.escape.window="open = false">
+  <div class="h-[68px] flex items-center px-5 md:px-10 lg:px-14">
 
-    <a href="/" class="flex items-center gap-4 no-underline" aria-label="Jettingen — accueil">
-      <img src="/img/blason.png" alt="Armoiries de Jettingen" class="h-[46px] w-auto block" />
+    <a href="/" class="flex items-center gap-3 md:gap-4 no-underline" aria-label="Jettingen — accueil">
+      <img src="/img/blason.png" alt="Armoiries de Jettingen" class="h-[42px] md:h-[46px] w-auto block" />
       <div class="flex items-baseline gap-3">
-        <span class="text-[20px] font-bold text-ink tracking-[-0.02em] leading-none">Jettingen</span>
-        <span class="font-accent text-[17px] text-gules leading-none">Geltige</span>
-        <span class="text-[10px] font-medium text-ink-mute uppercase tracking-[0.08em] leading-none pl-3 ml-0.5 border-l border-rule">commune du Sundgau</span>
+        <span class="text-[18px] md:text-[20px] font-bold text-ink tracking-[-0.02em] leading-none">Jettingen</span>
+        <span class="hidden md:inline-block font-accent text-[17px] text-gules leading-none">Geltige</span>
+        <span class="hidden md:inline-block text-[10px] font-medium text-ink-mute uppercase tracking-[0.08em] leading-none pl-3 ml-0.5 border-l border-rule">commune du Sundgau</span>
       </div>
     </a>
 
-    <nav class="ml-auto flex items-center gap-7 text-[13px] self-stretch" aria-label="Navigation principale">
+    <nav class="hidden lg:flex ml-auto items-center gap-7 text-[13px] self-stretch" aria-label="Navigation principale">
       {{ nav:main_nav }}
         <a
           href="{{ url }}"
@@ -20,5 +21,38 @@
       {{ /nav:main_nav }}
     </nav>
 
+    <button
+      type="button"
+      class="lg:hidden ml-auto -mr-2 inline-flex items-center justify-center w-11 h-11 text-ink"
+      @click="open = !open"
+      :aria-expanded="open ? 'true' : 'false'"
+      aria-controls="mobile-nav"
+      aria-label="Menu"
+    >
+      <svg x-show="!open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+        <path d="M3 6h18M3 12h18M3 18h18" />
+      </svg>
+      <svg x-show="open" x-cloak width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+        <path d="M5 5l14 14M19 5L5 19" />
+      </svg>
+    </button>
+
+  </div>
+
+  <div
+    id="mobile-nav"
+    x-show="open"
+    x-cloak
+    x-transition.opacity.duration.150ms
+    class="lg:hidden border-t border-rule bg-paper"
+  >
+    <nav class="flex flex-col" aria-label="Navigation principale (mobile)">
+      {{ nav:main_nav }}
+        <a
+          href="{{ url }}"
+          class="px-5 md:px-10 py-4 border-b border-rule-soft text-[15px] no-underline {{ if is_current || is_parent }}text-ink font-semibold border-l-[3px] border-l-gules{{ else }}text-ink-soft font-medium hover:text-ink{{ /if }}"
+        >{{ title }}</a>
+      {{ /nav:main_nav }}
+    </nav>
   </div>
 </header>

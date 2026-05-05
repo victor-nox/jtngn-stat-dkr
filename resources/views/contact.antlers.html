@@ -5,12 +5,12 @@
   {{# ════════════════════════════════════════════════════════════════
       Page hero
       ════════════════════════════════════════════════════════════════ #}}
-  <section class="px-14 pt-12 pb-10 border-b border-rule">
+  <section class="px-5 md:px-10 lg:px-14 pt-10 lg:pt-12 pb-8 lg:pb-10 border-b border-rule">
     {{ partial:partials/breadcrumb }}
-    <h1 class="mt-[18px] mb-0 text-[56px] font-semibold leading-[1.0] tracking-[-0.028em] text-ink">
-      Nous <span class="font-accent text-[62px] font-normal text-gules">écrire.</span>
+    <h1 class="mt-[18px] mb-0 text-[40px] md:text-[48px] lg:text-[56px] font-semibold leading-[1.0] tracking-[-0.028em] text-ink">
+      Nous <span class="font-accent text-[44px] md:text-[54px] lg:text-[62px] font-normal text-gules">écrire.</span>
     </h1>
-    <p class="mt-5 mb-0 text-[17px] leading-[1.5] text-ink-soft max-w-[60ch]">
+    <p class="mt-5 mb-0 text-[16px] md:text-[17px] leading-[1.5] text-ink-soft max-w-[60ch]">
       Un message à la mairie, une remarque, un signalement de voirie. Réponse sous 5 jours
       ouvrés. Pour les démarches d'état civil, passez plutôt par
       <a href="/demarches" class="text-gules no-underline border-b border-gules pb-px">la page Démarches</a>.
@@ -20,11 +20,11 @@
   {{# ════════════════════════════════════════════════════════════════
       Form + sidebar
       ════════════════════════════════════════════════════════════════ #}}
-  <section class="px-14 py-12 grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-10 items-start">
+  <section class="px-5 md:px-10 lg:px-14 py-10 lg:py-12 grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-10 items-start">
 
     {{# Form #}}
     <div>
-      {{ form:create in="contact" class="bg-card border border-rule px-9 py-8 block" }}
+      {{ form:create in="contact" class="bg-card border border-rule px-5 md:px-9 py-7 md:py-8 block" }}
 
         {{ if success }}
           <div class="bg-card border border-rule border-l-[3px] border-l-gules px-5 py-4 mb-6">
@@ -101,7 +101,7 @@
 
         <div class="flex justify-between items-center gap-4 flex-wrap">
           <span class="text-[12px] text-ink-mute">Champs requis sauf mention contraire.</span>
-          <button type="submit" class="px-7 py-3.5 bg-gules text-paper border-0 text-[14px] font-semibold tracking-[0.04em] uppercase cursor-pointer rounded-none hover:bg-gules-deep transition-colors">Envoyer le message</button>
+          <button type="submit" class="w-full sm:w-auto px-7 py-3.5 bg-gules text-paper border-0 text-[14px] font-semibold tracking-[0.04em] uppercase cursor-pointer rounded-none hover:bg-gules-deep transition-colors">Envoyer le message</button>
         </div>
 
       {{ /form:create }}
@@ -151,9 +151,9 @@
       Plan d'accès — schematic SVG + directional copy
       Stylized village schematic, not real cartography.
       ════════════════════════════════════════════════════════════════ #}}
-  <section class="border-t border-rule px-14 pt-14 pb-16 grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-10">
+  <section class="border-t border-rule px-5 md:px-10 lg:px-14 pt-12 lg:pt-14 pb-14 lg:pb-16 grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-10">
 
-    <div class="bg-paper-warm border border-rule h-[380px] relative overflow-hidden">
+    <div class="bg-paper-warm border border-rule h-[280px] md:h-[380px] relative overflow-hidden">
       <svg width="100%" height="100%" viewBox="0 0 800 380" preserveAspectRatio="xMidYMid slice" class="block" aria-label="Plan schématique du village de Jettingen">
         {{# field backdrop — 30 diagonal furrows #}}
         <rect width="800" height="380" fill="#f7f5ee" />

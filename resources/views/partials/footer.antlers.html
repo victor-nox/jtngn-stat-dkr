@@ -3,7 +3,7 @@
     in the page's front-matter (Phase 4 will use this on /demarches). #}}
 
 {{ unless hide_demarches_band }}
-<div class="bg-paper-warm border-t border-rule px-14 py-4 flex flex-wrap items-center gap-x-7 gap-y-3 text-[13px]">
+<div class="bg-paper-warm border-t border-rule px-5 md:px-10 lg:px-14 py-4 flex flex-wrap items-center gap-x-7 gap-y-3 text-[13px]">
   <span class="text-[11px] font-bold uppercase tracking-[0.16em] text-gules flex items-center gap-2.5">
     <span aria-hidden="true" class="block w-4 h-px bg-gules"></span>
     Démarches courantes
@@ -13,12 +13,12 @@
   <a href="/demarches" class="text-ink font-medium no-underline tracking-[-0.005em]">État civil <span class="text-ink-mute">→</span></a>
   <a href="/demarches" class="text-ink font-medium no-underline tracking-[-0.005em]">Scolaire 2026 <span class="text-ink-mute">→</span></a>
   <a href="/contact" class="text-ink font-medium no-underline tracking-[-0.005em]">Signaler un problème <span class="text-ink-mute">→</span></a>
-  <a href="/demarches" class="ml-auto font-accent text-[12px] text-gules no-underline">Toutes les démarches en ligne →</a>
+  <a href="/demarches" class="md:ml-auto font-accent text-[12px] text-gules no-underline">Toutes les démarches en ligne →</a>
 </div>
 {{ /unless }}
 
 {{# Four-column directory band #}}
-<footer class="bg-paper border-t border-rule px-14 pt-5 pb-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 text-[12px] text-ink-mute">
+<footer class="bg-paper border-t border-rule px-5 md:px-10 lg:px-14 pt-5 pb-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 text-[12px] text-ink-mute">
 
   <div>
     <div class="text-[10px] font-bold uppercase tracking-[0.14em] text-ink mb-2">Mairie</div>
@@ -55,11 +55,11 @@
 </footer>
 
 {{# Civic baseline #}}
-<div class="bg-paper border-t border-rule-soft px-14 py-3 flex flex-wrap items-center gap-y-1 text-[10px] uppercase tracking-[0.18em] text-ink-mute font-medium">
+<div class="bg-paper border-t border-rule-soft px-5 md:px-10 lg:px-14 py-3 flex flex-wrap items-center gap-y-1 text-[10px] uppercase tracking-[0.18em] text-ink-mute font-medium">
   <span>Liberté</span>
   <span aria-hidden="true" class="mx-3 text-rule">·</span>
   <span>Égalité</span>
   <span aria-hidden="true" class="mx-3 text-rule">·</span>
   <span>Fraternité</span>
-  <span class="ml-auto font-accent text-[12px] text-ink-mute normal-case tracking-normal">jettingen.fr · © {{ now format='Y' }}</span>
+  <span class="w-full md:w-auto md:ml-auto font-accent text-[12px] text-ink-mute normal-case tracking-normal">jettingen.fr · © {{ now format='Y' }}</span>
 </div>
