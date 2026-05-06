@@ -1,0 +1,24 @@
+title: 'Catégorie de démarches'
+sections:
+  main:
+    display: Catégorie
+    fields:
+      -
+        handle: title
+        field:
+          type: text
+          display: Titre
+          validate:
+            - required
+      -
+        handle: description
+        field:
+          type: textarea
+          display: 'Description (Spectral italic)'
+          instructions: 'Phrase courte affichée sous le titre de la catégorie sur /demarches.'
+      -
+        handle: order
+        field:
+          type: integer
+          display: "Ordre d'affichage"
+          default: 100

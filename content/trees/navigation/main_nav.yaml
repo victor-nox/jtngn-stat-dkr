@@ -4,21 +4,29 @@ tree:
     entry: home
     title: Accueil
   -
-    id: 0f2fd3b6-4b8e-4952-8bb4-d3bafe4b2d7f
-    entry: commune
-    title: Commune
-  -
     id: 41c785c9-d1d8-4916-82e6-4b265401176c
     entry: mairie
     title: Mairie
   -
+    id: ee8aeb79-5454-4eaa-86a5-3e81d6cbb9b2
+    entry: demarches
+    title: Démarches
+  -
+    id: 0f2fd3b6-4b8e-4952-8bb4-d3bafe4b2d7f
+    entry: commune
+    title: 'La Commune'
+  -
     id: bf82708a-1450-4189-87be-62ee554e01cc
-    entry: vie-quotidienne
-    title: 'Vie Quotidienne'
+    entry: vie-locale
+    title: 'Vie locale'
+  -
+    id: 9b1a3c2e-7f4d-48a6-94b1-5c8e2f6a1d4b
+    entry: agenda
+    title: Agenda
   -
     id: f55144ac-57f5-4918-a93c-2d7cb5d97de9
     entry: actualites
-    title: Actualites
+    title: Actualités
   -
     id: 5d28fa8c-f1d4-410b-898c-76ef498f358b
     entry: contact

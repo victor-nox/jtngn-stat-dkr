@@ -10,5 +10,22 @@ opening_hours: |
   Mardi : 9h00 - 12h00
   Jeudi : 9h00 - 12h00
   Vendredi : 17h00 - 19h00
+opening_hours_grid:
+  -
+    iso_weekday: '1'
+    day_label: Lun
+    hours: '14h–17h'
+  -
+    iso_weekday: '2'
+    day_label: Mar
+    hours: '9h–12h'
+  -
+    iso_weekday: '4'
+    day_label: Jeu
+    hours: '9h–12h'
+  -
+    iso_weekday: '5'
+    day_label: Ven
+    hours: '17h–19h'
 facebook_url: 'https://www.facebook.com'
 instagram_url: 'https://www.instagram.com'

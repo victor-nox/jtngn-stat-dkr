@@ -2,11 +2,15 @@ tree:
   -
     entry: home
   -
-    entry: commune
-  -
     entry: mairie
   -
-    entry: vie-quotidienne
+    entry: demarches
+  -
+    entry: commune
+  -
+    entry: vie-locale
+  -
+    entry: agenda
   -
     entry: actualites
   -

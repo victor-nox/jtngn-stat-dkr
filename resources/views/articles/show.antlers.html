@@ -1,126 +1,98 @@
-<main id="main" role="main" class="max-w-[1400px] mx-auto px-5 lg:px-10">
+{{# v3 article single — page header + cover + prose body + related row. Source: extrapolated from mairie page-header + prose system. #}}
 
-  {{ partial:partials/breadcrumb }}
+{{ kicker = 'Commune' }}
+{{ if category == 'travaux' }}{{ kicker = 'Travaux' }}{{ /if }}
+{{ if category == 'education' }}{{ kicker = 'Éducation' }}{{ /if }}
+{{ if category == 'evenement' }}{{ kicker = 'Événement' }}{{ /if }}
+{{ if category == 'environnement' }}{{ kicker = 'Environnement' }}{{ /if }}
+{{ if category == 'loisirs' }}{{ kicker = 'Loisirs' }}{{ /if }}
+{{ if category == 'transport' }}{{ kicker = 'Transport' }}{{ /if }}
 
-  <article class="pt-8 pb-14">
+<main id="main" role="main">
 
-    {{# ═══ Article masthead ═══════════════════════════════════════ #}}
-    <header class="grid grid-cols-1 md:grid-cols-[1fr_200px] gap-8 items-start pb-8 border-b-[3px] border-ink">
+  {{# ════════════════════════════════════════════════════════════════
+      Page header — manual 3-level breadcrumb + kicker + H1 + lead
+      ════════════════════════════════════════════════════════════════ #}}
+  <section class="px-5 md:px-10 lg:px-14 pt-10 lg:pt-11 pb-8 lg:pb-9 border-b border-rule">
+    <nav aria-label="Fil d'Ariane" class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-medium uppercase tracking-[0.16em] text-ink-mute">
+      <a href="/" class="text-ink-mute no-underline hover:text-ink">Accueil</a>
+      <span aria-hidden="true" class="text-rule">/</span>
+      <a href="/actualites" class="text-ink-mute no-underline hover:text-ink">Actualités</a>
+      <span aria-hidden="true" class="text-rule">/</span>
+      <span class="text-ink normal-case tracking-normal" aria-current="page">{{ title | truncate:48 }}</span>
+    </nav>
 
-      <div>
-        <p class="alm-sc text-rubric mb-4">
-          Dépêche · {{ if category }}{{ category }}{{ /if }}
-          <span class="text-ink-mute mx-2">·</span>
-          <time>{{ date format="d F Y" }}</time>
-        </p>
+    <div class="mt-[18px] flex items-center gap-3 flex-wrap text-[10px] font-bold tracking-[0.14em] uppercase text-gules">
+      <span>{{ kicker }}</span>
+      <span aria-hidden="true" class="text-rule">·</span>
+      <span class="text-ink-mute font-medium normal-case tracking-normal text-[12px]">{{ date | format:'j F Y' | replace:'January':'janvier' | replace:'February':'février' | replace:'March':'mars' | replace:'April':'avril' | replace:'May':'mai' | replace:'June':'juin' | replace:'July':'juillet' | replace:'August':'août' | replace:'September':'septembre' | replace:'October':'octobre' | replace:'November':'novembre' | replace:'December':'décembre' }}</span>
+    </div>
 
-        <h1 class="alm-display text-ink text-[clamp(2.25rem,5vw,4.5rem)] leading-[1.02] tracking-[-0.015em]">
-          {{ title }}
-        </h1>
+    <h1 class="mt-3 mb-0 text-[40px] md:text-[48px] font-semibold leading-[1.08] tracking-[-0.022em] text-ink max-w-[26ch]">{{ title }}</h1>
 
-        {{ if lead }}
-          <p class="alm-display-italic text-ink-soft text-xl md:text-2xl leading-snug mt-5 max-w-3xl">
-            {{ lead }}
-          </p>
-        {{ /if }}
-
-        <div class="alm-byline italic mt-5">
-          par la rédaction · publié le <time class="tnum">{{ date format="j F Y" }}</time>
-        </div>
-      </div>
-
-      {{# Side data panel #}}
-      <aside class="border border-ink-mute p-4 space-y-3 alm-meta">
-        <div>
-          <p class="alm-sc text-ink-mute">Rubrique</p>
-          <p class="alm-display-italic text-ink text-lg leading-tight mt-1">{{ if category }}{{ category }}{{ else }}Commune{{ /if }}</p>
-        </div>
-        <hr class="rule-mute">
-        <div>
-          <p class="alm-sc text-ink-mute">Publiée</p>
-          <p class="text-ink"><time class="tnum">{{ date format="j.m.Y" }}</time></p>
-        </div>
-        <hr class="rule-mute">
-        <div>
-          <p class="alm-sc text-ink-mute">Folio</p>
-          <p class="text-ink alm-rubric">N°{{ date format="z" }}</p>
-        </div>
-      </aside>
-    </header>
-
-    {{# ═══ Cover figure ═══════════════════════════════════════════ #}}
-    {{ if cover }}
-      <figure class="my-10">
-        <div class="relative border border-ink overflow-hidden">
-          <img src="{{ cover }}" alt="{{ title }}" class="block w-full aspect-[21/9] object-cover">
-          {{# corner marks #}}
-          <div class="absolute top-2 left-2 w-4 h-4 border-t border-l border-paper-warm"></div>
-          <div class="absolute top-2 right-2 w-4 h-4 border-t border-r border-paper-warm"></div>
-          <div class="absolute bottom-2 left-2 w-4 h-4 border-b border-l border-paper-warm"></div>
-          <div class="absolute bottom-2 right-2 w-4 h-4 border-b border-r border-paper-warm"></div>
-        </div>
-        <figcaption class="alm-meta text-ink-mute mt-2 italic">Fig. — illustration en rapport avec la dépêche.</figcaption>
-      </figure>
-    {{ elseif cover_image }}
-      <figure class="my-10">
-        <div class="relative border border-ink overflow-hidden">
-          {{ cover_image }}
-            <img src="{{ glide:url width='1600' height='685' fit='crop' }}" alt="{{ title }}" class="block w-full aspect-[21/9] object-cover">
-          {{ /cover_image }}
-        </div>
-      </figure>
+    {{ if lead }}
+      <p class="mt-5 mb-0 text-[18px] leading-[1.5] text-ink-soft max-w-[62ch]">{{ lead }}</p>
     {{ /if }}
+  </section>
 
-    {{# ═══ Body - wide columns ═══════════════════════════════════ #}}
-    <div class="grid grid-cols-1 lg:grid-cols-[1fr_240px] gap-10 lg:gap-14 my-10">
+  {{# ════════════════════════════════════════════════════════════════
+      Cover image — full width, max-height 480
+      ════════════════════════════════════════════════════════════════ #}}
+  {{ if cover_image }}
+    <figure class="border-b border-rule m-0">
+      {{ cover_image }}
+        <img src="{{ glide:url width='1600' height='720' fit='crop' }}" alt="{{ title }}" class="block w-full max-h-[480px] object-cover" />
+      {{ /cover_image }}
+    </figure>
+  {{ elseif cover }}
+    <figure class="border-b border-rule m-0">
+      <img src="{{ cover }}" alt="{{ title }}" class="block w-full max-h-[480px] object-cover" />
+    </figure>
+  {{ /if }}
 
-      <div class="initial prose">
-        {{ content }}
-      </div>
-
-      {{# Marginalia column (right rail) #}}
-      <aside class="lg:border-l lg:border-ink-mute lg:pl-8 space-y-8">
-        <div>
-          <p class="alm-sc text-rubric mb-2">À savoir</p>
-          <p class="alm-byline italic leading-relaxed">
-            Les comptes-rendus, arrêtés et délibérations sont consultables à la mairie pendant les heures d&rsquo;ouverture, ou sur demande écrite.
-          </p>
-        </div>
-
-        <hr class="rule-mute">
-
-        <div>
-          <p class="alm-sc text-rubric mb-2">Dans la même rubrique</p>
-          {{ collection:articles sort="date:desc" filter="slug:not:{{ slug }}" limit="3" as="related" }}
-            <ul class="space-y-4">
-              {{ related }}
-                <li>
-                  <a href="{{ url }}" class="block group">
-                    <p class="alm-meta text-ink-mute mb-1"><time>{{ date format="j M" }}</time></p>
-                    <p class="alm-display-italic text-ink leading-tight group-hover:text-rubric transition-colors">{{ title }}</p>
-                  </a>
-                </li>
-              {{ /related }}
-            </ul>
-          {{ /collection:articles }}
-        </div>
-
-        <hr class="rule-mute">
-
-        <div>
-          <p class="alm-sc text-rubric mb-2">Partager</p>
-          <p class="alm-byline italic">L&rsquo;information au village se transmet encore mieux de vive voix. Mais si vous tenez au courriel :</p>
-          <a href="mailto:?subject={{ title }}&body=Une%20d%C3%A9p%C3%AAche%20de%20la%20commune%20de%20Jettingen%3A%20" class="btn mt-3 text-xs">Transmettre →</a>
-        </div>
-      </aside>
+  {{# ════════════════════════════════════════════════════════════════
+      Prose body — single column, max-width 72ch
+      ════════════════════════════════════════════════════════════════ #}}
+  <section class="px-5 md:px-10 lg:px-14 pt-12 lg:pt-14 pb-14 lg:pb-16">
+    <div class="prose">
+      {{ content }}
     </div>
+  </section>
 
-    {{# ═══ Bottom pagination ═══════════════════════════════════════ #}}
-    <div class="fleuron"><span>⁂</span></div>
+  {{# ════════════════════════════════════════════════════════════════
+      Related articles — 3 cards, excluding current
+      ════════════════════════════════════════════════════════════════ #}}
+  {{ collection:articles sort="date:desc" filter="slug:not:{slug}" limit="3" as="related" }}
+    {{ if related }}
+      <section class="px-5 md:px-10 lg:px-14 pt-10 lg:pt-12 pb-12 lg:pb-14 border-t border-rule">
+        <div class="eyebrow mb-6">À lire également</div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-9">
+          {{ related }}
+            {{ rel_kicker = 'Commune' }}
+            {{ if category == 'travaux' }}{{ rel_kicker = 'Travaux' }}{{ /if }}
+            {{ if category == 'education' }}{{ rel_kicker = 'Éducation' }}{{ /if }}
+            {{ if category == 'evenement' }}{{ rel_kicker = 'Événement' }}{{ /if }}
+            {{ if category == 'environnement' }}{{ rel_kicker = 'Environnement' }}{{ /if }}
+            {{ if category == 'loisirs' }}{{ rel_kicker = 'Loisirs' }}{{ /if }}
+            {{ if category == 'transport' }}{{ rel_kicker = 'Transport' }}{{ /if }}
+            <article class="flex flex-col gap-2.5">
+              <div class="text-[10px] font-bold tracking-[0.14em] uppercase text-gules flex items-center gap-2 flex-wrap">
+                <span>{{ rel_kicker }}</span>
+                <span aria-hidden="true" class="text-rule">·</span>
+                <span class="text-ink-mute font-medium normal-case tracking-normal text-[11px]">{{ date | format:'j F' | replace:'January':'janvier' | replace:'February':'février' | replace:'March':'mars' | replace:'April':'avril' | replace:'May':'mai' | replace:'June':'juin' | replace:'July':'juillet' | replace:'August':'août' | replace:'September':'septembre' | replace:'October':'octobre' | replace:'November':'novembre' | replace:'December':'décembre' }}</span>
+              </div>
+              <a href="{{ url }}" class="no-underline">
+                <h3 class="m-0 text-[20px] font-semibold leading-[1.2] tracking-[-0.018em] text-ink hover:text-gules">{{ title }}</h3>
+              </a>
+              {{ if lead }}
+                <p class="m-0 text-[14px] leading-[1.55] text-ink-soft">{{ lead | truncate:120 }}</p>
+              {{ /if }}
+              <a href="{{ url }}" class="self-start mt-1.5 text-[12px] font-semibold text-ink no-underline border-b border-ink pb-px">Lire →</a>
+            </article>
+          {{ /related }}
+        </div>
+      </section>
+    {{ /if }}
+  {{ /collection:articles }}
 
-    <div class="flex items-center justify-between border-t-[3px] border-ink pt-6 flex-wrap gap-4">
-      <a href="/actualites" class="btn">← Retour à la Gazette</a>
-      <span class="alm-meta text-ink-mute italic">Dépêche n°{{ date format="z" }} · année MMXXVI</span>
-    </div>
-  </article>
 </main>

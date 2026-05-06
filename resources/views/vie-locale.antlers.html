@@ -1,0 +1,82 @@
+{{# v3 vie locale — page hero + 4 section cards.
+    Source: ext/jtngn/site/vie-locale.html. #}}
+
+<main id="main" role="main">
+
+  {{# ════════════════════════════════════════════════════════════════
+      Page hero — 2-col, breadcrumb + H1 + lead, photo right
+      ════════════════════════════════════════════════════════════════ #}}
+  <section class="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] border-b border-rule">
+
+    <div class="px-5 lg:pl-14 lg:pr-11 pt-12 pb-11">
+      {{ partial:partials/breadcrumb }}
+      <h1 class="mt-[18px] mb-0 text-[40px] md:text-[48px] lg:text-[56px] font-semibold leading-[1.0] tracking-[-0.028em] text-ink max-w-[16ch]">
+        La <span class="font-accent text-[44px] md:text-[54px] lg:text-[62px] font-normal text-gules">vie</span> à Jettingen.
+      </h1>
+      {{ if intro }}
+        <p class="mt-5 mb-0 text-[17px] leading-[1.5] text-ink-soft max-w-[56ch]">{{ intro }}</p>
+      {{ /if }}
+    </div>
+
+    <div class="relative overflow-hidden min-h-[280px] lg:min-h-[360px]">
+      {{ alt_text = hero_caption ? hero_caption : "Vie locale à Jettingen" }}
+      {{ if hero_image }}
+        <img src="{{ glide:hero_image width='1200' height='900' fit='crop' }}" alt="{{ alt_text }}" class="absolute inset-0 w-full h-full object-cover" style="object-position: 45% 50%;" />
+      {{ else }}
+        <img src="/img/fountain.jpg" alt="{{ alt_text }}" class="absolute inset-0 w-full h-full object-cover" style="object-position: 45% 50%;" />
+      {{ /if }}
+      {{ if hero_caption }}
+        <div class="absolute left-5 bottom-4 right-5 font-accent text-[13px] italic text-paper drop-shadow-[0_1px_2px_rgba(0,0,0,0.55)]">{{ hero_caption }}</div>
+      {{ /if }}
+    </div>
+
+  </section>
+
+  {{# ════════════════════════════════════════════════════════════════
+      Sections — 2-col card grid
+      ════════════════════════════════════════════════════════════════ #}}
+  <section class="px-5 lg:px-14 pt-14 pb-6">
+    {{ if sections }}
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        {{ sections }}
+          <article class="bg-card border border-rule px-7 py-7">
+            <div class="text-[11px] font-bold tracking-[0.16em] uppercase text-gules mb-2">{{ title }}</div>
+            {{ if description }}
+              <div class="font-accent italic text-[15px] text-ink-soft mb-[18px]">{{ description }}</div>
+            {{ /if }}
+
+            {{ if items }}
+              <ul class="m-0 p-0 list-none flex flex-col">
+                {{ items }}
+                  {{ link_href = url }}
+                  {{ if !link_href }}{{ link_href = '#' }}{{ /if }}
+                  <li>
+                    <a
+                      href="{{ link_href }}"
+                      class="flex items-center justify-between py-2.5 text-[14px] text-ink no-underline border-b border-rule-soft {{ if first }}border-t{{ /if }} hover:text-gules"
+                    >
+                      <span>{{ label }}</span>
+                      <span aria-hidden="true" class="text-ink-mute">→</span>
+                    </a>
+                  </li>
+                {{ /items }}
+              </ul>
+            {{ /if }}
+          </article>
+        {{ /sections }}
+      </div>
+    {{ /if }}
+  </section>
+
+  {{# ════════════════════════════════════════════════════════════════
+      Optional rich body — rendered if a maintainer adds prose later
+      ════════════════════════════════════════════════════════════════ #}}
+  {{ if content }}
+    <section class="px-5 lg:px-14 pt-4 pb-14">
+      <div class="prose max-w-[72ch] text-[16px] leading-[1.6] text-ink">
+        {{ content }}
+      </div>
+    </section>
+  {{ /if }}
+
+</main>

@@ -1,0 +1,128 @@
+{{# v3 démarches — page header (with Alpine search) + category grid + help strip.
+    Source: ext/jtngn/site/demarches.html. #}}
+
+<main id="main" role="main" x-data="demarchesFilter">
+
+  {{# ════════════════════════════════════════════════════════════════
+      Page header — breadcrumb · H1 · lead · search
+      ════════════════════════════════════════════════════════════════ #}}
+  <section class="px-5 md:px-10 lg:px-14 pt-10 lg:pt-11 pb-8 lg:pb-9 border-b border-rule">
+    {{ partial:partials/breadcrumb }}
+
+    <div class="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-y-5 gap-x-14 items-end mt-[18px]">
+      <h1 class="m-0 text-[40px] md:text-[48px] lg:text-[56px] font-semibold leading-[1.0] tracking-[-0.028em] text-ink max-w-[16ch]">
+        Vos
+        <span class="font-accent text-[44px] md:text-[54px] lg:text-[62px] font-normal text-gules">démarches</span>,
+        simplifiées.
+      </h1>
+      {{ if intro }}
+        <p class="m-0 text-[16px] leading-[1.55] text-ink-soft pb-1.5">{{ intro }}</p>
+      {{ /if }}
+    </div>
+
+    {{# Search bar #}}
+    <label class="mt-8 bg-card border border-rule px-5 py-3.5 flex items-center gap-4 flex-wrap">
+      <span class="text-[11px] font-bold tracking-[0.16em] uppercase text-gules">Recherche</span>
+      <input
+        type="search"
+        x-model="q"
+        placeholder="{{ search_placeholder }}"
+        aria-label="Rechercher une démarche"
+        class="flex-1 border-0 outline-0 bg-transparent text-[16px] text-ink min-w-[200px]"
+      />
+      <span x-show="q === ''" class="font-accent text-[13px] text-ink-mute hidden md:inline">ou parcourez par catégorie ↓</span>
+    </label>
+  </section>
+
+  {{# ════════════════════════════════════════════════════════════════
+      Category grid — 6 cards
+      ════════════════════════════════════════════════════════════════ #}}
+  <section class="px-5 md:px-10 lg:px-14 pt-10 lg:pt-12 pb-12 lg:pb-14">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      {{ taxonomy:demarche_categories sort="order:asc" }}
+        {{ cat_slug = slug }}
+        {{ cat_title = title }}
+        {{ cat_desc = description }}
+
+        <article
+          class="bg-card border border-rule px-[26px] py-6 flex flex-col"
+          x-show="q === '' || Array.from($el.querySelectorAll('[data-search]')).some(el => el.dataset.search.toLowerCase().includes(q.toLowerCase()))"
+        >
+          <div class="text-[11px] font-bold tracking-[0.16em] uppercase text-gules mb-1.5">{{ cat_title }}</div>
+          {{ if cat_desc }}
+            <div class="font-accent text-[14px] text-ink-soft mb-[18px]">{{ cat_desc }}</div>
+          {{ /if }}
+
+          <ul class="m-0 p-0 list-none flex flex-col">
+            {{ collection:demarches taxonomy="demarche_categories::{cat_slug}" sort="order:asc" }}
+              {{ channel_label = 'en mairie' }}
+              {{ if channel == 'en_ligne' }}{{ channel_label = 'en ligne' }}{{ /if }}
+              {{ if channel == 'rendez_vous' }}{{ channel_label = 'rendez-vous' }}{{ /if }}
+              {{ link_href = target_url }}
+              {{ if !link_href }}
+                {{ if channel == 'en_ligne' }}{{ link_href = '#' }}{{ /if }}
+                {{ if channel == 'en_mairie' }}{{ link_href = '/contact' }}{{ /if }}
+                {{ if channel == 'rendez_vous' }}{{ link_href = '/contact' }}{{ /if }}
+              {{ /if }}
+
+              <li>
+                <a
+                  href="{{ link_href }}"
+                  data-search="{{ title }} {{ cat_title }}"
+                  x-show="q === '' || $el.dataset.search.toLowerCase().includes(q.toLowerCase())"
+                  class="grid grid-cols-[1fr_auto_auto] gap-3 items-center py-3 border-b border-rule-soft {{ if first }}border-t{{ /if }} text-[14px] text-ink no-underline tracking-[-0.005em]"
+                >
+                  <span>{{ title }}</span>
+                  {{ if channel == 'en_ligne' }}
+                    <span class="text-[10px] font-semibold tracking-[0.1em] uppercase text-gules">{{ channel_label }}</span>
+                  {{ else }}
+                    <span class="font-accent text-[12px] text-ink-mute italic">{{ channel_label }}</span>
+                  {{ /if }}
+                  <span aria-hidden="true" class="text-ink-mute">→</span>
+                </a>
+              </li>
+            {{ /collection:demarches }}
+          </ul>
+        </article>
+      {{ /taxonomy:demarche_categories }}
+
+    </div>
+
+    {{# Empty-state when no card matches the query #}}
+    <p
+      class="text-[14px] text-ink-mute mt-8"
+      x-show="q !== '' && !Array.from($el.parentElement.querySelectorAll('article')).some(c => Array.from(c.querySelectorAll('[data-search]')).some(el => el.dataset.search.toLowerCase().includes(q.toLowerCase())))"
+      x-cloak
+    >
+      Aucune démarche ne correspond à votre recherche. Essayez une autre formulation, ou <a href="/contact" class="text-gules no-underline border-b border-gules pb-px">contactez la mairie</a>.
+    </p>
+  </section>
+
+  {{# ════════════════════════════════════════════════════════════════
+      Help strip — 3 blocks
+      ════════════════════════════════════════════════════════════════ #}}
+  {{ phone = {site_settings:phone} ?? '03 89 40 60 20' }}
+  <section class="bg-paper-warm border-t border-rule px-5 md:px-10 lg:px-14 py-10 grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-9">
+
+    <div>
+      <div class="text-[16px] font-semibold text-ink mb-2 tracking-[-0.005em]">Vous ne trouvez pas&nbsp;?</div>
+      <p class="m-0 mb-3 text-[14px] leading-[1.55] text-ink-soft">Le secrétariat de mairie vous oriente vers la bonne procédure.</p>
+      <a href="tel:{{ phone | replace:' ':'' }}" class="text-[13px] font-semibold text-ink no-underline border-b border-ink pb-px">{{ phone }}</a>
+    </div>
+
+    <div>
+      <div class="text-[16px] font-semibold text-ink mb-2 tracking-[-0.005em]">France Services Altkirch</div>
+      <p class="m-0 mb-3 text-[14px] leading-[1.55] text-ink-soft">Pour les démarches qui dépassent le cadre communal — CAF, CPAM, Pôle emploi.</p>
+      <a href="https://www.france-services.gouv.fr/" target="_blank" rel="noopener noreferrer" class="text-[13px] font-semibold text-gules no-underline border-b border-gules pb-px">Voir l'agence →</a>
+    </div>
+
+    <div>
+      <div class="text-[16px] font-semibold text-ink mb-2 tracking-[-0.005em]">Aide numérique</div>
+      <p class="m-0 mb-3 text-[14px] leading-[1.55] text-ink-soft">Un agent vous accompagne sur les démarches en ligne, sur rendez-vous.</p>
+      <a href="/contact" class="text-[13px] font-semibold text-gules no-underline border-b border-gules pb-px">Prendre rendez-vous →</a>
+    </div>
+
+  </section>
+
+</main>

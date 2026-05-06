@@ -1,0 +1,35 @@
+title: 'Séance du conseil municipal'
+sections:
+  main:
+    display: Séance
+    fields:
+      -
+        handle: meeting_status
+        field:
+          type: select
+          display: Statut
+          options:
+            a_venir: 'À venir'
+            publie: 'Publié'
+          default: a_venir
+          validate:
+            - required
+      -
+        handle: agenda_pdf
+        field:
+          type: assets
+          display: 'Ordre du jour (PDF)'
+          container: assets
+          max_files: 1
+      -
+        handle: compte_rendu_pdf
+        field:
+          type: assets
+          display: 'Compte-rendu (PDF)'
+          container: assets
+          max_files: 1
+      -
+        handle: notes
+        field:
+          type: textarea
+          display: 'Notes internes'

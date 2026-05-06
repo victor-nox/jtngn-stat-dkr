@@ -1,0 +1,67 @@
+title: Élu
+sections:
+  main:
+    display: Identité
+    fields:
+      -
+        handle: role
+        field:
+          type: select
+          display: Rôle
+          options:
+            maire: Maire
+            premier_adjoint: '1er adjoint'
+            deuxieme_adjoint: '2e adjoint'
+            troisieme_adjoint: '3e adjoint'
+            quatrieme_adjoint: '4e adjoint'
+            conseiller: 'Conseiller·e municipal·e'
+          validate:
+            - required
+      -
+        handle: portfolio
+        field:
+          type: text
+          display: Délégation
+          instructions: 'Ex. « Travaux & voirie ». Laisser vide pour le Maire.'
+      -
+        handle: since
+        field:
+          type: text
+          display: 'En fonction depuis'
+          instructions: 'Ex. « depuis mai 2020 ».'
+      -
+        handle: bio
+        field:
+          type: textarea
+          display: 'Note de permanence ou présentation'
+          instructions: 'Phrase courte affichée sur la fiche du Maire (permanences, contact).'
+  visual:
+    display: Visuel
+    fields:
+      -
+        handle: photo
+        field:
+          type: assets
+          display: Photo
+          container: assets
+          max_files: 1
+      -
+        handle: initials
+        field:
+          type: text
+          display: Initiales
+          instructions: 'Deux lettres affichées sur le pictogramme si aucune photo (ex. « MB »).'
+          input_type: text
+          character_limit: 2
+      -
+        handle: accent_color
+        field:
+          type: text
+          display: 'Couleur d''accent'
+          instructions: 'Hex (ex. #c8b48a) — sert d''aplat derrière les initiales si aucune photo.'
+      -
+        handle: order
+        field:
+          type: integer
+          display: Ordre d'affichage
+          default: 100

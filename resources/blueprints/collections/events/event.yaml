@@ -1,0 +1,53 @@
+title: Événement
+sections:
+  main:
+    display: Événement
+    fields:
+      -
+        handle: event_categories
+        field:
+          type: terms
+          display: Catégorie
+          taxonomies:
+            - event_categories
+          mode: select
+          max_items: 1
+          create: false
+          validate:
+            - required
+      -
+        handle: end_date
+        field:
+          type: date
+          display: 'Date de fin (événement sur plusieurs jours)'
+          instructions: 'Laisser vide si l''événement ne dure qu''une journée.'
+      -
+        handle: time_start
+        field:
+          type: text
+          display: "Heure de début"
+          input_type: text
+          instructions: 'Format libre — par exemple « 20h00 » ou « 9h ».'
+          validate:
+            - required
+      -
+        handle: time_end
+        field:
+          type: text
+          display: "Heure de fin (optionnel)"
+          input_type: text
+          instructions: 'Format libre — par exemple « 17h ». Affiché en plage « 9h–17h ».'
+      -
+        handle: place
+        field:
+          type: text
+          display: Lieu
+          input_type: text
+          validate:
+            - required
+      -
+        handle: content
+        field:
+          type: markdown
+          display: 'Description'
+          instructions: 'Texte court affiché sous le titre dans la liste.'

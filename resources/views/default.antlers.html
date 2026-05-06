@@ -1,16 +1,19 @@
-<main id="main" role="main" class="max-w-[1400px] mx-auto px-5 lg:px-10">
-  {{ partial:partials/breadcrumb }}
+<main id="main" role="main">
 
-  <article class="max-w-3xl mx-auto py-14">
-    <header class="mb-10 pb-6 border-b-[3px] border-ink">
-      <h1 class="alm-display text-ink text-5xl md:text-6xl leading-[1.02] tracking-tight">{{ title }}</h1>
-      {{ if subtitle }}
-        <p class="alm-display-italic text-ink-soft text-2xl mt-3">{{ subtitle }}</p>
-      {{ /if }}
-    </header>
-    <div class="initial prose">
+  {{# v3 default fallback — page header + single-column prose. Used when no per-page template matches. #}}
+
+  <section class="px-5 lg:px-14 pt-11 pb-9 border-b border-rule">
+    {{ partial:partials/breadcrumb }}
+    <h1 class="mt-[18px] mb-0 text-[40px] md:text-[48px] lg:text-[56px] font-semibold leading-[1.0] tracking-[-0.028em] text-ink max-w-[20ch]">{{ title }}</h1>
+    {{ if subtitle }}
+      <p class="mt-5 mb-0 text-[17px] leading-[1.5] text-ink-soft max-w-[60ch]">{{ subtitle }}</p>
+    {{ /if }}
+  </section>
+
+  <section class="px-5 lg:px-14 pt-12 pb-16">
+    <article class="prose">
       {{ content }}
-    </div>
-  </article>
-  <div class="fleuron"><span>⸙</span></div>
+    </article>
+  </section>
+
 </main>

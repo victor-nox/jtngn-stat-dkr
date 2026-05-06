@@ -1,149 +1,248 @@
-<main id="main" role="main" class="max-w-[1400px] mx-auto px-5 lg:px-10">
+{{# v3 contact — page hero + 2-col form/sidebar + plan d'accès. Source: ext/jtngn/site/contact.html. #}}
 
-  {{ partial:partials/breadcrumb }}
+<main id="main" role="main">
 
-  <header class="pt-8 pb-10 border-b-[3px] border-ink">
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-end">
-      <div class="md:col-span-8">
-        <p class="alm-sc text-rubric mb-3">Folio VI · Correspondance</p>
-        <h1 class="alm-masthead text-ink text-[clamp(3rem,10vw,8rem)] leading-[0.82] tracking-[-0.04em]">
-          Schriiwe
-          <span class="alm-display-italic text-ink-soft text-4xl ml-4">— nous écrire</span>
-        </h1>
-        <p class="alm-display-italic text-ink-soft text-xl mt-3 max-w-2xl">
-          Question, suggestion, demande administrative, ou simple bonjour&#8239;: la mairie vous répond aux heures d&rsquo;ouverture. Le courrier est relevé quotidiennement.
-        </p>
-      </div>
-      <div class="md:col-span-4 md:text-right">
-        <img src="/img/almanach-ornament.svg" alt="" class="w-20 h-20 ml-auto opacity-70" aria-hidden="true">
-      </div>
-    </div>
-  </header>
+  {{# ════════════════════════════════════════════════════════════════
+      Page hero
+      ════════════════════════════════════════════════════════════════ #}}
+  <section class="px-5 md:px-10 lg:px-14 pt-10 lg:pt-12 pb-8 lg:pb-10 border-b border-rule">
+    {{ partial:partials/breadcrumb }}
+    <h1 class="mt-[18px] mb-0 text-[40px] md:text-[48px] lg:text-[56px] font-semibold leading-[1.0] tracking-[-0.028em] text-ink">
+      Nous <span class="font-accent text-[44px] md:text-[54px] lg:text-[62px] font-normal text-gules">écrire.</span>
+    </h1>
+    <p class="mt-5 mb-0 text-[16px] md:text-[17px] leading-[1.5] text-ink-soft max-w-[60ch]">
+      Un message à la mairie, une remarque, un signalement de voirie. Réponse sous 5 jours
+      ouvrés. Pour les démarches d'état civil, passez plutôt par
+      <a href="/demarches" class="text-gules no-underline border-b border-gules pb-px">la page Démarches</a>.
+    </p>
+  </section>
 
-  <div class="grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-10 lg:gap-14 py-10">
+  {{# ════════════════════════════════════════════════════════════════
+      Form + sidebar
+      ════════════════════════════════════════════════════════════════ #}}
+  <section class="px-5 md:px-10 lg:px-14 py-10 lg:py-12 grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-10 items-start">
 
-    {{# ─── Form column ─── #}}
-    <section>
-      <p class="alm-sc text-rubric mb-3">Formulaire · Article XII</p>
-      <h2 class="alm-display text-4xl text-ink leading-none mb-6">
-        Votre <em class="alm-display-italic text-rubric">dépêche</em>
-      </h2>
-
-      {{ form:create in="contact" }}
+    {{# Form #}}
+    <div>
+      {{ form:create in="contact" class="bg-card border border-rule px-5 md:px-9 py-7 md:py-8 block" }}
 
         {{ if success }}
-          <div class="border-l-4 border-forest bg-frame p-5 mb-8">
-            <p class="alm-sc text-forest mb-1">Message reçu</p>
-            <p class="alm-display-italic text-lg text-ink">Merci&#8239;! Votre dépêche a bien été transmise à la mairie.</p>
+          <div class="bg-card border border-rule border-l-[3px] border-l-gules px-5 py-4 mb-6">
+            <div class="text-[10px] font-bold tracking-[0.14em] uppercase text-gules mb-1">Message reçu</div>
+            <p class="m-0 text-[15px] leading-[1.5] text-ink">Merci ! Votre message a bien été transmis à la mairie. Vous recevrez une réponse sous 5 jours ouvrés.</p>
           </div>
         {{ /if }}
 
         {{ if errors }}
-          <div class="border-l-4 border-rubric bg-rubric-soft/40 p-5 mb-8">
-            <p class="alm-sc text-rubric mb-2">Quelques précisions nécessaires</p>
-            <ul class="alm-meta text-ink space-y-1">
-              {{ errors }}{{ messages }}<li>— {{ message }}</li>{{ /messages }}{{ /errors }}
+          <div class="bg-card border border-rule border-l-[3px] border-l-gules px-5 py-4 mb-6">
+            <div class="text-[10px] font-bold tracking-[0.14em] uppercase text-gules mb-2">Quelques précisions nécessaires</div>
+            <ul class="m-0 pl-5 list-disc text-[14px] leading-[1.5] text-ink-soft space-y-1">
+              {{ errors }}{{ messages }}<li>{{ message }}</li>{{ /messages }}{{ /errors }}
             </ul>
           </div>
         {{ /if }}
 
-        <div class="space-y-8">
+        <div class="text-[11px] font-bold tracking-[0.16em] uppercase text-gules mb-1.5">Formulaire de contact</div>
+        <h2 class="m-0 mb-7 text-[24px] font-semibold tracking-[-0.015em] text-ink">Adresser un message à la mairie</h2>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <div class="relative">
-              <label for="name" class="alm-sc text-ink-mute block mb-2">Article I · Nom complet *</label>
-              <input type="text" id="name" name="name" required value="{{ old:name }}"
-                placeholder="Prénom &amp; nom"
-                class="w-full border-b-2 border-ink bg-transparent px-0 py-2 alm-display-italic text-xl text-ink focus:outline-none focus:border-rubric placeholder:text-ink-mute/50">
-            </div>
-            <div>
-              <label for="email" class="alm-sc text-ink-mute block mb-2">Article II · Courriel *</label>
-              <input type="email" id="email" name="email" required value="{{ old:email }}"
-                placeholder="vous@email.fr"
-                class="w-full border-b-2 border-ink bg-transparent px-0 py-2 alm-display-italic text-xl text-ink focus:outline-none focus:border-rubric placeholder:text-ink-mute/50">
-            </div>
-          </div>
+        {{# honeypot — Statamic exposes the configured field name as {{ honeypot }} #}}
+        <input type="text" name="{{ honeypot }}" tabindex="-1" autocomplete="off" class="absolute -left-[9999px]" aria-hidden="true">
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <div>
-              <label for="phone" class="alm-sc text-ink-mute block mb-2">Article III · Téléphone</label>
-              <input type="tel" id="phone" name="phone" value="{{ old:phone }}"
-                placeholder="06 00 00 00 00"
-                class="w-full border-b-2 border-ink bg-transparent px-0 py-2 alm-display-italic text-xl text-ink focus:outline-none focus:border-rubric placeholder:text-ink-mute/50">
-            </div>
-            <div>
-              <label for="subject" class="alm-sc text-ink-mute block mb-2">Article IV · Objet *</label>
-              <input type="text" id="subject" name="subject" required value="{{ old:subject }}"
-                placeholder="Objet de votre message"
-                class="w-full border-b-2 border-ink bg-transparent px-0 py-2 alm-display-italic text-xl text-ink focus:outline-none focus:border-rubric placeholder:text-ink-mute/50">
-            </div>
-          </div>
-
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
           <div>
-            <label for="message" class="alm-sc text-ink-mute block mb-2">Article V · Message *</label>
-            <textarea id="message" name="message" rows="8" required
-              placeholder="Écrivez ici, à la manière d&rsquo;une lettre&#8239;: soyez clair, précis, et n&rsquo;oubliez pas de signer."
-              class="w-full border border-ink bg-paper-warm px-4 py-3 text-ink leading-relaxed focus:outline-none focus:border-rubric resize-vertical placeholder:text-ink-mute/60">{{ old:message }}</textarea>
+            <label for="prenom" class="block mb-2 text-[11px] font-semibold tracking-[0.14em] uppercase text-ink-mute">Prénom</label>
+            <input type="text" id="prenom" name="prenom" required value="{{ old:prenom }}" placeholder="Marie"
+              class="w-full px-3.5 py-3 text-[15px] text-ink bg-card border border-rule rounded-none focus:outline-2 focus:outline-gules focus:outline-offset-[-2px]">
           </div>
-
-          <label class="flex items-start gap-3 cursor-pointer alm-byline italic">
-            <input type="checkbox" id="rgpd_consent" name="rgpd_consent" required
-              class="mt-1.5 h-4 w-4 border border-ink accent-rubric">
-            <span>
-              Article VI · Par la présente, j&rsquo;accepte que mes données personnelles soient traitées par la mairie de Jettingen dans le cadre de cette demande. Non transmises à des tiers&#8239;; conservées douze mois au plus. *
-            </span>
-          </label>
-
-          <div class="pt-3 border-t-[3px] border-ink flex items-center gap-5 flex-wrap">
-            <button type="submit" class="btn btn-rubric">Envoyer la dépêche</button>
-            <span class="alm-byline italic text-ink-mute">Délai de réponse usuel&#8239;: 2 à 5 jours ouvrés.</span>
+          <div>
+            <label for="nom" class="block mb-2 text-[11px] font-semibold tracking-[0.14em] uppercase text-ink-mute">Nom</label>
+            <input type="text" id="nom" name="nom" required value="{{ old:nom }}" placeholder="Schmitt"
+              class="w-full px-3.5 py-3 text-[15px] text-ink bg-card border border-rule rounded-none focus:outline-2 focus:outline-gules focus:outline-offset-[-2px]">
           </div>
         </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
+          <div>
+            <label for="email" class="block mb-2 text-[11px] font-semibold tracking-[0.14em] uppercase text-ink-mute">Courriel</label>
+            <input type="email" id="email" name="email" required value="{{ old:email }}" placeholder="vous@exemple.fr"
+              class="w-full px-3.5 py-3 text-[15px] text-ink bg-card border border-rule rounded-none focus:outline-2 focus:outline-gules focus:outline-offset-[-2px]">
+          </div>
+          <div>
+            <label for="phone" class="block mb-2 text-[11px] font-semibold tracking-[0.14em] uppercase text-ink-mute">Téléphone <span class="font-accent normal-case tracking-normal text-ink-mute">(facultatif)</span></label>
+            <input type="tel" id="phone" name="phone" value="{{ old:phone }}" placeholder="06 ··"
+              class="w-full px-3.5 py-3 text-[15px] text-ink bg-card border border-rule rounded-none focus:outline-2 focus:outline-gules focus:outline-offset-[-2px]">
+          </div>
+        </div>
+
+        <div class="mb-5">
+          <label for="subject" class="block mb-2 text-[11px] font-semibold tracking-[0.14em] uppercase text-ink-mute">Sujet</label>
+          <select id="subject" name="subject" required
+            class="w-full px-3.5 py-3 text-[15px] text-ink bg-card border border-rule rounded-none focus:outline-2 focus:outline-gules focus:outline-offset-[-2px]">
+            <option value="">— Choisir un sujet —</option>
+            <option value="État civil"{{ if old:subject == 'État civil' }} selected{{ /if }}>État civil</option>
+            <option value="Urbanisme"{{ if old:subject == 'Urbanisme' }} selected{{ /if }}>Urbanisme</option>
+            <option value="Voirie / signalement"{{ if old:subject == 'Voirie / signalement' }} selected{{ /if }}>Voirie / signalement</option>
+            <option value="Vie associative"{{ if old:subject == 'Vie associative' }} selected{{ /if }}>Vie associative</option>
+            <option value="Location de salle"{{ if old:subject == 'Location de salle' }} selected{{ /if }}>Location de salle</option>
+            <option value="Autre"{{ if old:subject == 'Autre' }} selected{{ /if }}>Autre</option>
+          </select>
+        </div>
+
+        <div class="mb-6">
+          <label for="message" class="block mb-2 text-[11px] font-semibold tracking-[0.14em] uppercase text-ink-mute">Votre message</label>
+          <textarea id="message" name="message" rows="7" required placeholder="Décrivez votre demande en quelques lignes…"
+            class="w-full px-3.5 py-3 text-[15px] leading-[1.5] text-ink bg-card border border-rule rounded-none resize-y min-h-[160px] focus:outline-2 focus:outline-gules focus:outline-offset-[-2px]">{{ old:message }}</textarea>
+        </div>
+
+        <label for="rgpd_consent" class="flex gap-3 mb-7 cursor-pointer text-[13px] leading-[1.5] text-ink-soft">
+          <input type="checkbox" id="rgpd_consent" name="rgpd_consent" value="1" required class="mt-1 shrink-0 accent-gules w-4 h-4">
+          <span>J'accepte que mes données soient traitées par la mairie de Jettingen pour répondre à ma demande, conformément au RGPD. Elles ne sont communiquées à aucun tiers.</span>
+        </label>
+
+        <div class="flex justify-between items-center gap-4 flex-wrap">
+          <span class="text-[12px] text-ink-mute">Champs requis sauf mention contraire.</span>
+          <button type="submit" class="w-full sm:w-auto px-7 py-3.5 bg-gules text-paper border-0 text-[14px] font-semibold tracking-[0.04em] uppercase cursor-pointer rounded-none hover:bg-gules-deep transition-colors">Envoyer le message</button>
+        </div>
+
       {{ /form:create }}
-    </section>
+    </div>
 
-    {{# ─── Direct coordinates ─── #}}
-    <aside class="lg:border-l lg:border-ink-mute lg:pl-8 space-y-10">
+    {{# Sidebar — three contact cards #}}
+    <aside class="flex flex-col gap-5">
 
-      <div>
-        <p class="alm-sc text-rubric mb-3">Par la poste</p>
-        <address class="not-italic alm-display-italic text-xl text-ink leading-snug">
+      {{# Mairie — accent (3px gules top border) — pulls from site_settings (real address) #}}
+      {{ phone = {site_settings:phone} ?? '03 89 40 60 20' }}
+      {{ email = {site_settings:email} ?? 'mairie@jettingen.fr' }}
+      <div class="bg-card border border-rule border-t-[3px] border-t-gules px-7 py-6">
+        <div class="text-[11px] font-bold tracking-[0.16em] uppercase text-gules mb-3.5">Mairie</div>
+        <div class="text-[14px] leading-[1.55] text-ink font-semibold">
           {{ if {site_settings:address} }}{{ site_settings:address | nl2br }}{{ else }}Mairie de Jettingen<br>1, rue de la Mairie<br>68130 Jettingen{{ /if }}
-        </address>
+        </div>
+        <div class="mt-2 text-[14px] leading-[1.55] text-ink-soft flex flex-col">
+          <a href="tel:{{ phone | replace:' ':'' }}" class="text-ink-soft no-underline">{{ phone }}</a>
+          <a href="mailto:{{ email }}" class="text-ink-soft no-underline break-all">{{ email }}</a>
+        </div>
+        <div class="mt-2 text-[14px] leading-[1.55] text-ink-soft">
+          Lun &amp; Jeu : 9h–12h, 16h–18h<br>Mer : 9h–12h
+        </div>
       </div>
 
-      <div>
-        <p class="alm-sc text-rubric mb-3">Par téléphone</p>
-        {{ phone = {site_settings:phone} ?? '03 89 40 60 20' }}
-        <a href="tel:{{ phone | replace:' ':'' }}" class="alm-display tnum text-4xl text-ink link-grow">{{ phone }}</a>
+      {{# Urgences #}}
+      <div class="bg-card border border-rule px-7 py-6">
+        <div class="text-[11px] font-bold tracking-[0.16em] uppercase text-ink-mute mb-3.5">Urgences</div>
+        <div class="text-[14px] leading-[1.55] text-ink font-semibold">Astreinte élus · 06 12 34 56 78</div>
+        <div class="text-[14px] leading-[1.55] text-ink-soft">(soir, week-end, jours fériés)</div>
+        <div class="mt-2 text-[14px] leading-[1.55] text-ink-soft">Pompiers : 18 · SAMU : 15</div>
       </div>
 
-      <div>
-        <p class="alm-sc text-rubric mb-3">Par courriel</p>
-        {{ email = {site_settings:email} ?? 'mairie@jettingen.fr' }}
-        <a href="mailto:{{ email }}" class="alm-display-italic text-2xl text-ink link-grow break-all">{{ email }}</a>
+      {{# Services #}}
+      <div class="bg-card border border-rule px-7 py-6">
+        <div class="text-[11px] font-bold tracking-[0.16em] uppercase text-ink-mute mb-3.5">Services</div>
+        <div class="text-[14px] leading-[1.55] text-ink font-semibold">Périscolaire · 03 89 07 75 36</div>
+        <div class="text-[14px] leading-[1.55] text-ink-soft">École · 03 89 07 75 37</div>
+        <div class="mt-2 text-[14px] leading-[1.55] text-ink-soft">Communauté de communes Sundgau<br>03 89 08 36 20</div>
       </div>
 
-      <hr class="rule-double-clean">
-
-      <div>
-        <p class="alm-sc text-rubric mb-3">Heures d&rsquo;ouverture</p>
-        <dl class="alm-meta divide-y divide-ink-mute text-ink">
-          <div class="py-2 grid grid-cols-[5rem_1fr] items-baseline"><dt class="alm-display-italic text-lg">Lundi</dt><dd class="tnum text-right">14.00 → 17.00</dd></div>
-          <div class="py-2 grid grid-cols-[5rem_1fr] items-baseline"><dt class="alm-display-italic text-lg">Mardi</dt><dd class="tnum text-right">09.00 → 12.00</dd></div>
-          <div class="py-2 grid grid-cols-[5rem_1fr] items-baseline text-ink-mute"><dt class="alm-display-italic text-lg italic">Mercredi</dt><dd class="italic text-right">fermée</dd></div>
-          <div class="py-2 grid grid-cols-[5rem_1fr] items-baseline"><dt class="alm-display-italic text-lg">Jeudi</dt><dd class="tnum text-right">09.00 → 12.00</dd></div>
-          <div class="py-2 grid grid-cols-[5rem_1fr] items-baseline"><dt class="alm-display-italic text-lg">Vendredi</dt><dd class="tnum text-right">17.00 → 19.00</dd></div>
-        </dl>
-      </div>
-
-      <div class="frame-bracket">
-        <p class="alm-sc text-rubric text-center mb-3">Situer le village</p>
-        <img src="/img/sundgau-landscape.svg" alt="Paysage du Sundgau" class="w-full mb-2">
-        <p class="alm-meta text-center text-ink-mute">Jettingen · 47° 32′ N · 7° 18′ E</p>
-      </div>
     </aside>
-  </div>
 
-  <div class="fleuron"><span>⁂</span></div>
+  </section>
+
+  {{# ════════════════════════════════════════════════════════════════
+      Plan d'accès — schematic SVG + directional copy
+      Stylized village schematic, not real cartography.
+      ════════════════════════════════════════════════════════════════ #}}
+  <section class="border-t border-rule px-5 md:px-10 lg:px-14 pt-12 lg:pt-14 pb-14 lg:pb-16 grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-10">
+
+    <div class="bg-paper-warm border border-rule h-[280px] md:h-[380px] relative overflow-hidden">
+      <svg width="100%" height="100%" viewBox="0 0 800 380" preserveAspectRatio="xMidYMid slice" class="block" aria-label="Plan schématique du village de Jettingen">
+        {{# field backdrop — 30 diagonal furrows #}}
+        <rect width="800" height="380" fill="#f7f5ee" />
+        <g opacity="0.5" stroke="#e6e2d6" stroke-width="1">
+          <line x1="0" y1="0" x2="-60" y2="380" />
+          <line x1="30" y1="0" x2="-30" y2="380" />
+          <line x1="60" y1="0" x2="0" y2="380" />
+          <line x1="90" y1="0" x2="30" y2="380" />
+          <line x1="120" y1="0" x2="60" y2="380" />
+          <line x1="150" y1="0" x2="90" y2="380" />
+          <line x1="180" y1="0" x2="120" y2="380" />
+          <line x1="210" y1="0" x2="150" y2="380" />
+          <line x1="240" y1="0" x2="180" y2="380" />
+          <line x1="270" y1="0" x2="210" y2="380" />
+          <line x1="300" y1="0" x2="240" y2="380" />
+          <line x1="330" y1="0" x2="270" y2="380" />
+          <line x1="360" y1="0" x2="300" y2="380" />
+          <line x1="390" y1="0" x2="330" y2="380" />
+          <line x1="420" y1="0" x2="360" y2="380" />
+          <line x1="450" y1="0" x2="390" y2="380" />
+          <line x1="480" y1="0" x2="420" y2="380" />
+          <line x1="510" y1="0" x2="450" y2="380" />
+          <line x1="540" y1="0" x2="480" y2="380" />
+          <line x1="570" y1="0" x2="510" y2="380" />
+          <line x1="600" y1="0" x2="540" y2="380" />
+          <line x1="630" y1="0" x2="570" y2="380" />
+          <line x1="660" y1="0" x2="600" y2="380" />
+          <line x1="690" y1="0" x2="630" y2="380" />
+          <line x1="720" y1="0" x2="660" y2="380" />
+          <line x1="750" y1="0" x2="690" y2="380" />
+          <line x1="780" y1="0" x2="720" y2="380" />
+          <line x1="810" y1="0" x2="750" y2="380" />
+          <line x1="840" y1="0" x2="780" y2="380" />
+          <line x1="870" y1="0" x2="810" y2="380" />
+        </g>
+        {{# l'Ill — river ribbon #}}
+        <path d="M -20 90 Q 200 70 380 130 T 820 110" stroke="#a8c4c8" stroke-width="6" fill="none" opacity="0.6" />
+        {{# main roads — D9 east-west, D19 north-south #}}
+        <path d="M 0 220 L 800 200" stroke="#1a1d1a" stroke-width="3" fill="none" />
+        <path d="M 380 0 L 410 380" stroke="#1a1d1a" stroke-width="3" fill="none" />
+        {{# secondary roads #}}
+        <path d="M 200 380 L 240 220 L 280 100" stroke="#3f4540" stroke-width="2" fill="none" />
+        <path d="M 410 200 L 600 280 L 800 290" stroke="#3f4540" stroke-width="2" fill="none" />
+        {{# place de l'église #}}
+        <rect x="370" y="190" width="60" height="40" fill="#e6e2d6" stroke="#1a1d1a" stroke-width="1.5" />
+        {{# église #}}
+        <rect x="385" y="160" width="30" height="30" fill="#1a1d1a" />
+        <polygon points="385,160 415,160 400,140" fill="#1a1d1a" />
+        {{# mairie marker #}}
+        <circle cx="400" cy="210" r="14" fill="#a8202a" stroke="#fff" stroke-width="3" />
+        <circle cx="400" cy="210" r="4" fill="#fff" />
+        {{# labels #}}
+        <text x="400" y="248" font-size="11" font-family="Inter Tight, sans-serif" font-weight="700" fill="#1a1d1a" text-anchor="middle" letter-spacing="0.5">MAIRIE</text>
+        <text x="400" y="155" font-size="9" font-family="Inter Tight, sans-serif" fill="#3f4540" text-anchor="middle" letter-spacing="0.5">ÉGLISE</text>
+        <text x="60" y="215" font-size="10" font-family="Inter Tight, sans-serif" fill="#3f4540" letter-spacing="0.5">D9 → ALTKIRCH</text>
+        <text x="700" y="195" font-size="10" font-family="Inter Tight, sans-serif" fill="#3f4540" letter-spacing="0.5">D9 → BÂLE</text>
+        <text x="385" y="20" font-size="10" font-family="Inter Tight, sans-serif" fill="#3f4540" letter-spacing="0.5">D19</text>
+        <text x="60" y="100" font-size="11" font-family="Spectral, serif" font-style="italic" fill="#5a8085">l'Ill</text>
+        {{# compass #}}
+        <g transform="translate(740, 50)">
+          <circle r="22" fill="#fff" stroke="#d6d2c5" stroke-width="1" />
+          <polygon points="0,-14 5,4 0,0 -5,4" fill="#a8202a" />
+          <polygon points="0,14 5,-4 0,0 -5,-4" fill="#1a1d1a" />
+          <text y="-25" font-size="9" font-family="Inter Tight, sans-serif" font-weight="700" fill="#1a1d1a" text-anchor="middle">N</text>
+        </g>
+        {{# scale bar #}}
+        <g transform="translate(40, 340)">
+          <line x1="0" y1="0" x2="80" y2="0" stroke="#1a1d1a" stroke-width="2" />
+          <line x1="0" y1="-4" x2="0" y2="4" stroke="#1a1d1a" stroke-width="2" />
+          <line x1="80" y1="-4" x2="80" y2="4" stroke="#1a1d1a" stroke-width="2" />
+          <text x="40" y="18" font-size="10" font-family="Inter Tight, sans-serif" fill="#3f4540" text-anchor="middle">200 m</text>
+        </g>
+      </svg>
+    </div>
+
+    <div>
+      <div class="text-[11px] font-bold tracking-[0.16em] uppercase text-gules mb-2.5">Plan d'accès</div>
+      <h3 class="m-0 mb-4 text-[22px] font-semibold tracking-[-0.015em] leading-[1.2] text-ink">Au cœur du village,<br>place de l'Église</h3>
+      <div class="text-[14px] leading-[1.6] text-ink-soft">
+        <p class="m-0 mb-3">La mairie occupe l'ancien presbytère restauré en 1987, face à l'église Saint-Maurice. Stationnement libre place de l'Église.</p>
+        <p class="m-0 mb-3">
+          Depuis Altkirch (10 km) : D9 direction Bâle.<br>
+          Depuis Bâle (25 km) : D9 direction Altkirch.<br>
+          Depuis Mulhouse (22 km) : A36 sortie 15, puis D419.
+        </p>
+        <p class="m-0 text-[13px] text-ink-mute font-accent">Bus 711 (RTS) — arrêt « Jettingen Église ».</p>
+      </div>
+    </div>
+
+  </section>
+
 </main>

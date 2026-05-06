@@ -1,0 +1,53 @@
+title: Démarche
+sections:
+  main:
+    display: Démarche
+    fields:
+      -
+        handle: demarche_categories
+        field:
+          type: terms
+          display: Catégorie
+          taxonomies:
+            - demarche_categories
+          mode: select
+          max_items: 1
+          create: false
+          validate:
+            - required
+      -
+        handle: channel
+        field:
+          type: select
+          display: 'Canal de la démarche'
+          options:
+            en_ligne: 'En ligne'
+            en_mairie: 'En mairie'
+            rendez_vous: 'Sur rendez-vous'
+          validate:
+            - required
+      -
+        handle: target_url
+        field:
+          type: text
+          display: 'Lien (URL)'
+          instructions: 'URL externe (service-public.fr…) ou chemin interne (/contact). Laisser vide pour « # ».'
+          input_type: text
+      -
+        handle: short_description
+        field:
+          type: textarea
+          display: 'Description courte (optionnel)'
+          instructions: 'Affichée en sous-titre dans la liste si renseigné.'
+      -
+        handle: order
+        field:
+          type: integer
+          display: "Ordre d'affichage (au sein de la catégorie)"
+          default: 100
+      -
+        handle: content
+        field:
+          type: markdown
+          display: 'Contenu détaillé (optionnel)'
+          instructions: 'Réservé pour une éventuelle page de détail par démarche.'

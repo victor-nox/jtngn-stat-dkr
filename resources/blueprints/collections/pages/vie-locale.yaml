@@ -1,0 +1,77 @@
+title: 'Vie locale'
+sections:
+  main:
+    display: Page
+    fields:
+      -
+        handle: intro
+        field:
+          type: textarea
+          display: Lead (sous le H1)
+          instructions: "Phrase courte affichée sous le titre dans l'en-tête."
+      -
+        handle: hero_image
+        field:
+          type: assets
+          display: 'Photo (en-tête, droite)'
+          container: assets
+          max_files: 1
+          mode: list
+          instructions: "Si vide, /img/fountain.jpg est utilisée par défaut."
+      -
+        handle: hero_caption
+        field:
+          type: text
+          display: 'Légende de la photo (optionnelle)'
+          instructions: "Affichée discrètement sur la photo (Spectral italic)."
+      -
+        handle: sections
+        field:
+          type: replicator
+          display: Sections
+          collapse: accordion
+          add_row: 'Ajouter une section'
+          sets:
+            content:
+              display: Sections
+              sets:
+                section:
+                  display: Section
+                  fields:
+                    -
+                      handle: title
+                      field:
+                        type: text
+                        display: Titre
+                        instructions: 'Affiché en eyebrow rouge (gules), ex. « Associations ».'
+                        validate:
+                          - required
+                    -
+                      handle: description
+                      field:
+                        type: textarea
+                        display: Description
+                        instructions: 'Ligne italique Spectral sous le titre.'
+                    -
+                      handle: items
+                      field:
+                        type: grid
+                        display: Liens
+                        mode: stacked
+                        add_row: 'Ajouter un lien'
+                        fields:
+                          -
+                            handle: label
+                            field:
+                              type: text
+                              display: Libellé
+                              width: 50
+                              validate:
+                                - required
+                          -
+                            handle: url
+                            field:
+                              type: text
+                              display: URL (optionnelle)
+                              instructions: 'Laisser vide pour un lien temporaire (#).'
+                              width: 50
