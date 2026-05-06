@@ -155,7 +155,7 @@ Each phase ends in one atomic commit on `feature/redesign-v3`. Update the row to
 | 8 | `/contact` (form split + map SVG + sidebar) | **done** | `432c3fb` |
 | 9 | `/commune` redesign + 404 | **done** | `2d4088e` |
 | 10 | Mobile responsive sweep (390 / 768 / 1024 / 1440) | **done** | `f1c0974` |
-| 11 | Cleanup, dead-asset removal, deploy check | pending | |
+| 11 | Cleanup, dead-asset removal, deploy check | **done** | _resolved on commit_ |
 
 ---
 
